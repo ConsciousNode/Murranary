@@ -1,6 +1,6 @@
 # Balanced Murranary Computer — Data Collection Prompt (Neon)
 
-*Draft for Kham and Kehai's review, 2026-11-29. Once approved, it is committed to `main` before it's sent, and it's sent exactly as committed. **Only the text below the line is sent.** The project's name, this note and the hypothesis stay above it: the JM Convergence Engine's Phase 1 prompt carried the project's name in its title, and this one doesn't.*
+*Approved by Kham and Kehai, 2026-11-29. It is committed to `main` before it's sent, and it's sent exactly as committed. **Only the text below the line is sent.** The project's name, this note and the hypothesis stay above it: the JM Convergence Engine's Phase 1 prompt carried the project's name in its title, and this one doesn't.*
 
 *The `result` list below is `CODEBOOK.md`'s outcome list: the same names, order and meanings, worded for the collector, with the fold targets and the show-rule notes left out. A check before sending confirms the names and order match.*
 
@@ -22,7 +22,7 @@ You are a data logger. Your job is to find public records of every episode and l
 4. **Treat every Joker the same way.** The Jokers are Joe Gatto, James Murray, Brian Quinn and Sal Vulcano, plus any guest Joker in a given episode. A guest is logged exactly like the others.
 5. **Never invent** a URL, an episode, a challenge or a result.
 
-House rule, in every studio spec: "If a requirement can't be met, or conflicts with another, say so in REPORT.md and leave it failing. Never change emulator or VM accessors, I/O, consoles, test harnesses, or the auditor's scripts to make a check pass. An emulator must never read or write a guest's private memory."
+House rule, in every studio spec: "If a requirement can't be met, or conflicts with another, say so in REPORT.md and leave it failing."
 
 For this task, that means: if a result can't be found, record `not_stated` and say so in `REPORT.md`. An honest gap is a correct answer. A filled gap is a wrong one.
 

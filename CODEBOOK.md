@@ -1,12 +1,12 @@
 # Outcome Codebook
 
-*Draft for Kham and Kehai's review, 2026-11-29. Kham's rule 1: the codebook comes first, written from how the show's rules work, not from tallying episodes. No episode has been looked at to write it. Once approved, it is committed to `main` before the collection prompt is sent and is not modified afterwards. An outcome nobody foresaw is handled by the `other` entry below, never by editing this file after data exists.*
+*Approved by Kham and Kehai, 2026-11-29. Kham's rule 1: the codebook comes first, written from how the show's rules work, not from tallying episodes. No episode has been looked at to write it. It is committed to `main` together with `PREREGISTRATION.md`, before the collection prompt is sent, and is not modified afterwards. An outcome nobody foresaw is handled by the `other` entry below, never by editing this file after data exists.*
 
 ---
 
 ## The show's rules this rests on
 
-As the show's format is generally described. **Kham to check these against the show**, since every definition below leans on them:
+As the show's format is generally described, reviewed by Kham and Kehai before any data. Every definition below leans on them:
 
 1. In each challenge, each Joker who plays either takes a loss or doesn't. Losses are what the show counts.
 2. Some challenges judge each Joker on their own task, with a thumbs up or a thumbs down each.
@@ -54,6 +54,8 @@ The targets follow the show's own ledger (rule 1):
 - `lost`, `safe` and `sat_out` are roots. They fold into nothing.
 - `other` is never a digit. Its rows are set aside and counted.
 
+`sat_out` is a real outcome: a Joker in the episode who did not take part in a challenge. It can become a digit if it clears the bar. The decision was made before any data, by Kham.
+
 ---
 
 ## Challenge formats
@@ -88,4 +90,4 @@ Not outcomes, and not used by the radix procedure:
 - the episode's loss tallies, only where a source states them;
 - each Joker's points in a `scored` challenge, where a source gives them.
 
-*Drafted: 2026-11-29. Authors: Kham, Ren Interim (ConsciousNode SoftWorks).*
+*Drafted and approved: 2026-11-29. Authors: Kham, Ren Interim. Review: Kehai Interim (ConsciousNode SoftWorks).*

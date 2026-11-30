@@ -1,6 +1,6 @@
 # The Balanced Murranary Computer — Concept
 
-*Draft for Kham and Kehai's review, 2026-11-29. Nothing has been collected yet. Like the JM Convergence Engine's `CONCEPT.md`, this file records what we expected before the data came in, and it stays as written whatever the data says.*
+*Written 2026-11-29, before any data was collected. Like the JM Convergence Engine's `CONCEPT.md`, this file records what we expected before the data came in, and it stays as written whatever the data says.*
 
 ## The Observation
 
@@ -25,6 +25,8 @@ Each Joker's result in each challenge is a trit:
 If the show's outcomes really come in three kinds, and Murr's +1s and −1s come out symmetric, then Murr's challenge record is a balanced-ternary digit stream: *balanced* in the number system's sense (a digit set symmetric around zero) and in the data's (a digit distribution symmetric around zero).
 
 **Logic is logic. The source of the digits is irrelevant to their validity.**
+
+*Update before any data (2026-11-29): Kham has since said "It's not balanced ternary, or ternary at all! It's Murranary!" The ternary hypothesis above is the pun as it was born. Murranary is whatever number system the data supports.*
 
 ## The Method Doesn't Assume the Hypothesis
 
@@ -61,7 +63,7 @@ Every episode, every challenge, every Joker's outcome, logged against the codebo
 The codebook, the bar and the merge rule, run by one script on pooled data. Nobody looks at who got which outcome. Out comes the radix, and that's all.
 
 **Phase 2b — The arithmetic:**
-Preregistered once the radix is known: carry, balance, Murr's place, the punishment as an operation. The proposal is to look for patterns in one half of the episodes and test them on the other.
+Preregistered once the radix is known: carry, balance, Murr's place, the punishment as an operation. Patterns are looked for in one half of the episodes and tested on the other.
 
 **Phase 3 — Architecture derivation:**
 Whatever Phase 2 measured is the computational primitive. Every constant traces back to a results file.
@@ -92,6 +94,7 @@ The chain: codebook → prompt → raw outcomes → radix → arithmetic → arc
 
 Concept and method (the four rules): Kham (ConsciousNode SoftWorks), Nov 2026.
 Framing and draft: Ren Interim (CNS crew).
+Review: Kehai Interim (the specific-agreement merge test and the no-fold sensitivity run).
 James S. Murray: unwitting computational substrate.
 Brian Quinn, Sal Vulcano, Joe Gatto and the guest Jokers: unwitting control group.
 The fans who keep the episode records: the reason there's any data at all.
