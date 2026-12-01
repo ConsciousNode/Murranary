@@ -1,0 +1,1653 @@
+{
+  "series": "Impractical Jokers (US)",
+  "episodes": [
+    {
+      "season": 10,
+      "episode": 1,
+      "title": "Bret Michaels",
+      "air_date": "2023-02-09",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Bret_Michaels",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Can I get a Witness?",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Hide and Seek",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 2,
+        "Quinn": 0,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Bret Michaels and Paul Rudd appear in punishment only."
+    },
+    {
+      "season": 10,
+      "episode": 2,
+      "title": "Post Malone",
+      "air_date": "2023-02-16",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Post_Malone",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Mind Your Manners",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Go Live!",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 0,
+        "Quinn": 1,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Post Malone appears in punishment only."
+    },
+    {
+      "season": 10,
+      "episode": 3,
+      "title": "Anthony Davis",
+      "air_date": "2023-02-23",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Anthony_Davis",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Cover For Me",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Don't Get Byrne'd",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 0,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Steve Byrne disrupts challenge 2; Anthony Davis appears in punishment."
+    },
+    {
+      "season": 10,
+      "episode": 4,
+      "title": "John Mayer",
+      "air_date": "2023-03-02",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/John_Mayer",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "The Pretenders",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 0,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Single-challenge episode; John Mayer appears in meeting setup and punishment."
+    },
+    {
+      "season": 10,
+      "episode": 5,
+      "title": "Kesha",
+      "air_date": "2023-03-09",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Kesha",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Fall In Love",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named as loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named as loser"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Sudden Death Debate",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named as loser"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named as loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 1,
+        "Vulcano": 2
+      },
+      "conflicts": [],
+      "note": "MJF debates Jokers in challenge 2; Kesha appears in punishment."
+    },
+    {
+      "season": 10,
+      "episode": 7,
+      "title": "Paul Scheer",
+      "air_date": "2023-03-30",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Paul_Scheer",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Pickle Ballers",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Mark left lesson"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Coffee Crooks",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray",
+        "Vulcano"
+      ],
+      "punishment_basis": "multiple",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Joint punishment hosted by Paul Scheer."
+    },
+    {
+      "season": 10,
+      "episode": 8,
+      "title": "Kal Penn",
+      "air_date": "2023-04-06",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Kal_Penn",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Through the Window",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Fast Food",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Could not finish dish"
+            },
+            "Quinn": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Bailed out; took loss"
+            },
+            "Vulcano": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Bailed out; took loss"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 1,
+        "Vulcano": 2
+      },
+      "conflicts": [],
+      "note": "Challenge 2 aborted after Murr struggled; Kal Penn appears in punishment."
+    },
+    {
+      "season": 10,
+      "episode": 9,
+      "title": "Bruce Campbell",
+      "air_date": "2023-04-13",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Bruce_Campbell",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Rosanna On Your Side",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Wait For It!",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Quinn": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Gave up and lost"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 0,
+        "Quinn": 1,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Rosanna Scotto appears in challenge 1; Bruce Campbell appears in punishment."
+    },
+    {
+      "season": 10,
+      "episode": 10,
+      "title": "Blake Anderson",
+      "air_date": "2023-04-27",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Blake_Anderson",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Phony Fees",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Bad Ad, Bad Dad",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named as loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Given three thumbs down"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 0,
+        "Vulcano": 3
+      },
+      "conflicts": [],
+      "note": "Sal got three losses in challenge 2; Blake Anderson in punishment."
+    },
+    {
+      "season": 10,
+      "episode": 11,
+      "title": "Bobby Moynihan",
+      "air_date": "2024-02-08",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Bobby_Moynihan",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Phoning It In",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "I Kid You Not",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 0,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Bobby Moynihan appears in punishment only."
+    },
+    {
+      "season": 10,
+      "episode": 12,
+      "title": "Kim Fields",
+      "air_date": "2024-02-15",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Kim_Fields",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Party Animals",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Please Subscribe",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 0,
+        "Quinn": 1,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Kim Fields appears in punishment only."
+    },
+    {
+      "season": 10,
+      "episode": 13,
+      "title": "Paula Abdul",
+      "air_date": "2024-02-22",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Paula_Abdul",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Be in My Film",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "...And Stay Out!",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Did not lose"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Did not lose"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Given automatic loss"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 0,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Sal given automatic loss in challenge 2; Paula Abdul in punishment."
+    },
+    {
+      "season": 10,
+      "episode": 14,
+      "title": "Eric André Returns",
+      "air_date": "2024-02-29",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Eric_Andr%C3%A9_Returns",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Watch My Grandma",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Interview with a Joker",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 0,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Eric Andre appears in punishment only."
+    },
+    {
+      "season": 10,
+      "episode": 15,
+      "title": "ALF",
+      "air_date": "2024-03-07",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Alf",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Ticket Masters",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Did I Overreact?",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 0,
+        "Quinn": 2,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Fandom page titled Alf; ALF appears in punishment only."
+    },
+    {
+      "season": 10,
+      "episode": 16,
+      "title": "Michael Ian Black",
+      "air_date": "2024-03-07",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Michael_Ian_Black",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Stalk & Text",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Avant Guards",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "No one lost"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 0,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Michael Ian Black appears in punishment only."
+    },
+    {
+      "season": 10,
+      "episode": 17,
+      "title": "Harvey Guillen",
+      "air_date": "2024-04-06",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Harvey_Guillen",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Sign Here",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "No Disrespect",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named as loser"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named as loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 2,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Harvey Guillen appears in punishment only."
+    },
+    {
+      "season": 10,
+      "episode": 18,
+      "title": "Joey Fatone",
+      "air_date": "2024-07-11",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano",
+        "Joey Fatone"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        },
+        {
+          "index": 2,
+          "url": "https://transcripts.foreverdreaming.org/viewtopic.php?t=180343",
+          "kind": "other"
+        },
+        {
+          "index": 3,
+          "url": "https://episodehive.com/tv-shows/impractical-jokers/season-10/episode-18",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Bad Receptionists",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "passed",
+              "points": null,
+              "source": 2,
+              "note": "Completed receptionist turn"
+            },
+            "Quinn": {
+              "result": "passed",
+              "points": null,
+              "source": 2,
+              "note": "Completed receptionist turn"
+            },
+            "Vulcano": {
+              "result": "passed",
+              "points": null,
+              "source": 2,
+              "note": "Completed receptionist turn"
+            },
+            "Joey Fatone": {
+              "result": "lost",
+              "points": null,
+              "source": 2,
+              "note": "Smirked during name game"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Joker vs. Joey (Phone Call Waiters)",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not compete"
+            },
+            "Quinn": {
+              "result": "refused",
+              "points": null,
+              "source": 2,
+              "note": "Forfeited final turn"
+            },
+            "Vulcano": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not compete"
+            },
+            "Joey Fatone": {
+              "result": "passed",
+              "points": null,
+              "source": 2,
+              "note": "Got diner to answer"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Joey Fatone"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": null,
+      "conflicts": [],
+      "note": "Joey Fatone competed as bonus Joker; no Fandom episode page exists."
+    },
+    {
+      "season": 10,
+      "episode": 19,
+      "title": "Roy Wood Jr.",
+      "air_date": "2024-07-18",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Roy_Wood_Jr.",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_10",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Casting Clowns",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named as loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named as loser"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Product Jesters",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named sole loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not named as loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 2,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [
+        "Source 1 infobox lists Season 11 Episode 2, while Source 1 body text and Source 2 list Season 10 Episode 19."
+      ],
+      "note": "Roy Wood Jr. appears in punishment and challenge 2 support; not listed as competing Joker."
+    }
+  ]
+}

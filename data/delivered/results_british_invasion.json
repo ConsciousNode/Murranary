@@ -1,0 +1,172 @@
+{
+  "series": "Impractical Jokers (US)",
+  "episodes": [
+    {
+      "season": null,
+      "episode": null,
+      "title": "British Invasion",
+      "air_date": "2016-07-14",
+      "kind": "special",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/British_Invasion",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/List_of_Impractical_Jokers_episodes",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Cheers, Mates!",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Source states nobody lost."
+            },
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Source states nobody lost."
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Source states nobody lost."
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Source states nobody lost."
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Ticket Masters",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named loser."
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named loser."
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Named loser."
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": ""
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "Fish and Chaps",
+          "format": "team",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Losing team."
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Losing team."
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": ""
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": ""
+            }
+          }
+        },
+        {
+          "index": 4,
+          "label": "Megaphonies",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Source states all Jokers lost."
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Source states all Jokers lost."
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Source states all Jokers lost."
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Source states all Jokers lost."
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Gatto",
+        "Murray"
+      ],
+      "punishment_basis": "multiple",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 3,
+        "Murray": 3,
+        "Quinn": 2,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "One-hour London special; wiki trivia notes the on-screen Loser Board displayed two losses for Vulcano despite one challenge loss."
+    }
+  ]
+}

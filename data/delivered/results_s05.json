@@ -1,0 +1,3172 @@
+{
+  "series": "Impractical Jokers (US)",
+  "episodes": [
+    {
+      "season": 5,
+      "episode": 1,
+      "title": "HellCopter",
+      "air_date": "2016-02-11",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/HellCopter",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Bad Reception",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Refused receptionist prompt after extra chances"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Unplugged computer audio against instructions"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "House of Wacks",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray",
+        "Vulcano"
+      ],
+      "punishment_basis": "multiple",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 0,
+        "Murray": 1,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Joint helicopter punishment after tied losses"
+    },
+    {
+      "season": 5,
+      "episode": 2,
+      "title": "You're Cut Off",
+      "air_date": "2016-02-18",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/You%27re_Cut_Off",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Paper Pushers",
+          "format": "team",
+          "results": {
+            "Gatto": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Paired with Vulcano; neither team lost"
+            },
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Paired with Quinn; neither team lost"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Paired with Murray; neither team lost"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Paired with Gatto; neither team lost"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Impractical Interviews",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Could not deliver interview line"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "Lost Causes",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Failed to recruit protester in Joker vs. Joker"
+            },
+            "Murray": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            },
+            "Quinn": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Failed to recruit protester in Joker vs. Joker"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 1,
+        "Murray": 0,
+        "Quinn": 0,
+        "Vulcano": 2
+      },
+      "conflicts": [],
+      "note": "Vulcano cut off guests at a wine event"
+    },
+    {
+      "season": 5,
+      "episode": 3,
+      "title": "Ruffled Feathers",
+      "air_date": "2016-02-25",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Ruffled_Feathers",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Life's a Pitch",
+          "format": "scored",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": 1,
+              "source": 1,
+              "note": "Got one supporter; not named loser"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": 2,
+              "source": 1,
+              "note": "Got two supporters; not named loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": 1,
+              "source": 1,
+              "note": "Got one supporter; not named loser"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": 0,
+              "source": 1,
+              "note": "Got zero supporters for product"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Sole Brothers",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 0,
+        "Murray": 0,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Vulcano handled live animals with Quinn assisting"
+    },
+    {
+      "season": 5,
+      "episode": 4,
+      "title": "Stare Master",
+      "air_date": "2016-03-03",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Stare_Master",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Joker See, Joker Do",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Could not throw stranger's book"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Could not say line to mother"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Catch and Release",
+          "format": "other",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Beaten by Quinn in three rounds"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Beaten by Vulcano in two rounds"
+            },
+            "Quinn": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Won tournament without taking a loss"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Lost sudden-death final round"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Gatto"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 2,
+        "Murray": 1,
+        "Quinn": 1,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Gatto stared at gym patrons"
+    },
+    {
+      "season": 5,
+      "episode": 5,
+      "title": "Bidder Loser",
+      "air_date": "2016-03-10",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Bidder_Loser",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Help Me Bury This",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Could not get help burying goldfish bag"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Could not get help burying niece"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Vehicular Handslaughter",
+          "format": "other",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Pulled out from under car by security"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "Repeat After Me",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Competed in Joker vs. Joker; not named loser"
+            },
+            "Murray": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Lost Joker vs. Joker challenge"
+            },
+            "Vulcano": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 1,
+        "Murray": 1,
+        "Quinn": 2,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Quinn interrupted auctions and lost his Jeep tires"
+    },
+    {
+      "season": 5,
+      "episode": 6,
+      "title": "The Good, The Bad, and the Punished",
+      "air_date": "2016-03-24",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/The_Good,_The_Bad,_and_the_Punished",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Crappy Cabbies",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Source states all four won"
+            },
+            "Murray": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Source states all four won"
+            },
+            "Quinn": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Source states all four won"
+            },
+            "Vulcano": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Source states all four won"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Congratulations",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Forgot to ask for congratulations"
+            },
+            "Vulcano": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Explicitly noted as winning turn"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 0,
+        "Murray": 0,
+        "Quinn": 1,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Quinn acted as Western sheriff in Nevada"
+    },
+    {
+      "season": 5,
+      "episode": 7,
+      "title": "Putting the P in Pool",
+      "air_date": "2016-03-31",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Putting_the_P_in_Pool",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Impractical Grocers",
+          "format": "team",
+          "results": {
+            "Gatto": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Team with Murray refused line"
+            },
+            "Murray": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Team with Gatto refused line"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Paired with Vulcano; not listed as loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Paired with Quinn; not listed as loser"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Can't Touch This",
+          "format": "scored",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "Confess to Impress",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Gatto"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 3,
+        "Murray": 2,
+        "Quinn": 1,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Gatto announced urinating in a public pool"
+    },
+    {
+      "season": 5,
+      "episode": 8,
+      "title": "Statue of Limitations",
+      "air_date": "2016-04-07",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Statue_of_Limitations",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "The Four Amigos",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Refused to ask table a holiday question"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Guard My Grandpa",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 0,
+        "Murray": 0,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Vulcano faced staged Homeland Security prank"
+    },
+    {
+      "season": 5,
+      "episode": 9,
+      "title": "Brother of the Sisterhood",
+      "air_date": "2016-04-14",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Brother_of_the_Sisterhood",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Handing It Off",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Refused equal pay questionnaire answer"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Cash-holes",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Could not get bill; double-down loss counted twice"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 0,
+        "Murray": 0,
+        "Quinn": 2,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Quinn lost on a double-down challenge and disagreed at a feminist panel"
+    },
+    {
+      "season": 5,
+      "episode": 10,
+      "title": "Dark Side of the Moon",
+      "air_date": "2016-04-21",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Dark_Side_of_the_Moon",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Pass It On",
+          "format": "other",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser in relay challenge"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser in relay challenge"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Just Beat It",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Refused to say insulting reporter question"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 0,
+        "Murray": 2,
+        "Quinn": 1,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Murray received public prostate exams at a seminar"
+    },
+    {
+      "season": 5,
+      "episode": 11,
+      "title": "Whose Phone Is Ringing?",
+      "air_date": "2016-04-28",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Whose_Phone_Is_Ringing%3F",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Wheel of Faces",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Could not put money into stranger's pants"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Failed first dare; passed second dare later"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Sabotage The Seller",
+          "format": "other",
+          "results": {
+            "Gatto": {
+              "result": "passed",
+              "points": null,
+              "source": 1,
+              "note": "Successfully sabotaged Murray's pitch as assistant"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Got no focus-group support as inventor"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Served as assistant against Vulcano; win not explicitly stated"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Got no focus-group support as inventor"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 1,
+        "Murray": 1,
+        "Quinn": 0,
+        "Vulcano": 2
+      },
+      "conflicts": [],
+      "note": "Vulcano's phone rang repeatedly during an author talk"
+    },
+    {
+      "season": 5,
+      "episode": 12,
+      "title": "Centaur of Attention",
+      "air_date": "2016-05-05",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Centaur_of_Attention",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Weakest Link",
+          "format": "other",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Voted out in focus group"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Voted out in focus group"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Bagel Boyz",
+          "format": "team",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Lost team challenge with Vulcano"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Lost team challenge with Murray"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "Pass Clowns",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            },
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost Joker vs. Joker"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost Joker vs. Joker"
+            },
+            "Vulcano": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 1,
+        "Murray": 2,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Murray walked five miles in a centaur costume while hunted"
+    },
+    {
+      "season": 5,
+      "episode": 13,
+      "title": "Browbeaten",
+      "air_date": "2016-05-12",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Browbeaten",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "The Name Game",
+          "format": "scored",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": 6,
+              "source": 1,
+              "note": "Lost with six laughs"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Charity Cases",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Returned donation and received thumbs-down"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Failed to get a donation"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 0,
+        "Murray": 2,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Murray had eyebrows and hair shaved for a new license photo"
+    },
+    {
+      "season": 5,
+      "episode": 14,
+      "title": "The Coward",
+      "air_date": "2016-07-21",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/The_Coward",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Wing Dongs",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Wiki trivia states he won despite graphic error"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Changed prompted wording for customer"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "The Joker Whisperers",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            },
+            "Murray": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Stated as only winner"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 1,
+        "Murray": 0,
+        "Quinn": 1,
+        "Vulcano": 2
+      },
+      "conflicts": [],
+      "note": "Vulcano helped deliver a calf on a farm"
+    },
+    {
+      "season": 5,
+      "episode": 15,
+      "title": "Virtual Insanity",
+      "air_date": "2016-07-28",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Virtual_Insanity",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Pet Shop Boyz",
+          "format": "team",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Team loss caused by Vulcano's refusal"
+            },
+            "Vulcano": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Refused dog seminar line"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Over the Shoulder",
+          "format": "team",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Lost team grocery catch with Vulcano"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Lost team grocery catch with Gatto"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "Signature Moves",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost Joker vs. Joker"
+            },
+            "Murray": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost Joker vs. Joker"
+            },
+            "Vulcano": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 1,
+        "Murray": 0,
+        "Quinn": 1,
+        "Vulcano": 2
+      },
+      "conflicts": [],
+      "note": "Vulcano played a horror VR game in a staged room"
+    },
+    {
+      "season": 5,
+      "episode": 16,
+      "title": "Laundry Day",
+      "air_date": "2016-08-04",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Laundry_Day",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Be My Alibi",
+          "format": "other",
+          "results": {
+            "Gatto": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Romantic Comedy",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Gatto"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 1,
+        "Murray": 0,
+        "Quinn": 0,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Gatto shot his own clothes from a T-shirt cannon"
+    },
+    {
+      "season": 5,
+      "episode": 17,
+      "title": "Water Torture",
+      "air_date": "2016-08-11",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Water_Torture",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Wheel of Faces",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Did I Deserve That?",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "From Hero to Zero",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "no_decision",
+              "points": null,
+              "source": 1,
+              "note": "Challenge turned into Vulcano's surprise punishment"
+            },
+            "Murray": {
+              "result": "no_decision",
+              "points": null,
+              "source": 1,
+              "note": "Challenge turned into Vulcano's surprise punishment"
+            },
+            "Quinn": {
+              "result": "no_decision",
+              "points": null,
+              "source": 1,
+              "note": "Challenge turned into Vulcano's surprise punishment"
+            },
+            "Vulcano": {
+              "result": "no_decision",
+              "points": null,
+              "source": 1,
+              "note": "Turned into impromptu punishment during his turn"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 0,
+        "Murray": 0,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Third challenge converted into an impromptu punishment for Vulcano"
+    },
+    {
+      "season": 5,
+      "episode": 18,
+      "title": "Hitting the Wrong Note",
+      "air_date": "2016-08-18",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Hitting_the_Wrong_Note",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Well, that Went Badly",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Could not get stranger to relate"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Could not get stranger to relate"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Game Boyz",
+          "format": "scored",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": 0,
+              "source": 1,
+              "note": "Received zero votes against Quinn"
+            },
+            "Murray": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Received all votes against Vulcano"
+            },
+            "Quinn": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Received all votes against Gatto"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": 0,
+              "source": 1,
+              "note": "Received zero votes against Murray"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "Stump the Joker",
+          "format": "other",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Lost Joker vs. Joker against Murray"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Competed in Joker vs. Joker; not named loser"
+            },
+            "Quinn": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            },
+            "Vulcano": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Gatto"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 3,
+        "Murray": 0,
+        "Quinn": 0,
+        "Vulcano": 2
+      },
+      "conflicts": [],
+      "note": "Gatto disrupted a staged memorial service"
+    },
+    {
+      "season": 5,
+      "episode": 19,
+      "title": "Heckle and Hide",
+      "air_date": "2016-08-25",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Heckle_and_Hide",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Hold This, Please",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Risky Business",
+          "format": "team",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Lost team seminar vote with Quinn"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Lost team seminar vote with Murray"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 0,
+        "Murray": 1,
+        "Quinn": 2,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Quinn acted as an unruly little league parent"
+    },
+    {
+      "season": 5,
+      "episode": 20,
+      "title": "The Chairman",
+      "air_date": "2016-09-15",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/The_Chairman",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Feets of Strength",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Refused personal question to woman's son"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Convo Starters",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Could not deliver word explanation"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Could not deliver word explanation"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Could not deliver word explanation"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 1,
+        "Murray": 1,
+        "Quinn": 2,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Quinn rode a remote-controlled wheelchair"
+    },
+    {
+      "season": 5,
+      "episode": 21,
+      "title": "Wrapper's Delight",
+      "air_date": "2016-09-22",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Wrapper%27s_Delight",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Hooturds",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Refused to remove wedding ring"
+            },
+            "Murray": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Refused to pitch spinoff job to seniors"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Who Sings This?",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "Space Invaders",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost Joker vs. Joker"
+            },
+            "Murray": {
+              "result": "passed",
+              "points": null,
+              "source": 1,
+              "note": "Initially lost then earned thumbs-up"
+            },
+            "Quinn": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            },
+            "Vulcano": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Gatto"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 2,
+        "Murray": 1,
+        "Quinn": 0,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Gatto's house interior was gift-wrapped"
+    },
+    {
+      "season": 5,
+      "episode": 22,
+      "title": "Ash Clown",
+      "air_date": "2016-10-06",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Ash_Clown",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Spectacles",
+          "format": "team",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Refused question about gold teeth"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Team loss caused by Murray's refusal"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Pass It On",
+          "format": "other",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser in relay challenge"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser in relay challenge"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "Lost Causes",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Failed to recruit protester"
+            },
+            "Quinn": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Failed to recruit protester"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 1,
+        "Murray": 3,
+        "Quinn": 0,
+        "Vulcano": 2
+      },
+      "conflicts": [],
+      "note": "Murray presented a bizarre business at school career day"
+    },
+    {
+      "season": 5,
+      "episode": 23,
+      "title": "Spider Man",
+      "air_date": "2016-10-13",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Spider_Man",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Fishy Business",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Refused to eat sushi"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Power Tools",
+          "format": "team",
+          "results": {
+            "Gatto": {
+              "result": "won",
+              "points": 3,
+              "source": 1,
+              "note": "Won team workshop with Vulcano"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": 1,
+              "source": 1,
+              "note": "Lost team workshop with Quinn"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": 1,
+              "source": 1,
+              "note": "Lost team workshop with Murray"
+            },
+            "Vulcano": {
+              "result": "won",
+              "points": 3,
+              "source": 1,
+              "note": "Won team workshop with Gatto"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "Repeat After Me",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            },
+            "Murray": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Both participants explicitly won"
+            },
+            "Quinn": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            },
+            "Vulcano": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Both participants explicitly won"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 0,
+        "Murray": 1,
+        "Quinn": 2,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Quinn had tarantulas placed on him while strapped down"
+    },
+    {
+      "season": 5,
+      "episode": 24,
+      "title": "Stage Fright",
+      "air_date": "2016-10-20",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Stage_Fright",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "No Pawn Intended",
+          "format": "team",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Team loss caused by Vulcano's refusal"
+            },
+            "Vulcano": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Refused to take customer's used tissue"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Hug It Out",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "Tram Wreck",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 1,
+        "Murray": 0,
+        "Quinn": 2,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Quinn performed a musical in front of former FDNY colleagues"
+    },
+    {
+      "season": 5,
+      "episode": 25,
+      "title": "Training Day",
+      "air_date": "2016-10-27",
+      "kind": "regular",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Training_Day",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Vest Friends",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Caught flipping shopper's cart"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Caught placing sausages in backpack"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Don't I Know You?",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "Pass Clowns",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost Joker vs. Joker"
+            },
+            "Murray": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            },
+            "Quinn": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Did not participate in Joker vs. Joker"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost Joker vs. Joker"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Gatto",
+        "Murray",
+        "Vulcano"
+      ],
+      "punishment_basis": "multiple",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 1,
+        "Murray": 1,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Triple fire-academy punishment after three-way tie"
+    },
+    {
+      "season": 5,
+      "episode": 26,
+      "title": "Nitro Circus Spectacular",
+      "air_date": "2016-11-03",
+      "kind": "special",
+      "jokers": [
+        "Gatto",
+        "Murray",
+        "Quinn",
+        "Vulcano",
+        "Joey Fatone"
+      ],
+      "absent": [],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Nitro_Circus_Spectacular",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_5",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "House Sitters",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Listed as loser"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Joey Fatone": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Only substituted in live obstacle course"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Fast Fools",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Joey Fatone": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Only substituted in live obstacle course"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "label": "Wheel of Now",
+          "format": "pass_fail",
+          "results": {
+            "Gatto": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Nobody lost challenge"
+            },
+            "Joey Fatone": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Only substituted in live obstacle course"
+            }
+          }
+        },
+        {
+          "index": 4,
+          "label": "Obstacle Course",
+          "format": "scored",
+          "results": {
+            "Gatto": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Finished fourth (DNF)"
+            },
+            "Murray": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Finished first in 01:27.42 for charity"
+            },
+            "Quinn": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Injured in training; replaced by Joey Fatone"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Finished third in 02:32.15"
+            },
+            "Joey Fatone": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Finished second in 02:14.06 for Quinn"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray",
+        "Vulcano"
+      ],
+      "punishment_basis": "multiple",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Gatto": 0,
+        "Murray": 1,
+        "Quinn": 0,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Murray punished for regular challenge loss; Vulcano punished by public vote; live charity obstacle course included"
+    }
+  ]
+}

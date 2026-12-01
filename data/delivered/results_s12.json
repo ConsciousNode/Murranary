@@ -1,0 +1,1689 @@
+{
+  "series": "Impractical Jokers (US)",
+  "episodes": [
+    {
+      "season": 12,
+      "episode": 1,
+      "title": "The Endless Esophagus",
+      "air_date": "2025-07-10",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/The_Endless_Esophagus",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Vent Session",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Declined directed line in vent"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Order Up!",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Source states nobody lost"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Source states nobody lost"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Source states nobody lost"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 0,
+        "Quinn": 0,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Season premiere; fake sword-swallowing stage punishment"
+    },
+    {
+      "season": 12,
+      "episode": 2,
+      "title": "Call of the Wild",
+      "air_date": "2025-07-17",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Call_of_the_Wild",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Dirty Launders",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Refused discount joke on customer"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Lauren Order",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger declined casting role"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger declined casting role"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 2,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Concert ticket-taker animal-line punishment"
+    },
+    {
+      "season": 12,
+      "episode": 3,
+      "title": "Facial Awareness",
+      "air_date": "2025-07-24",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Facial_Awareness",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Talking Trash",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Declined directed voiceover insult"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Parental Advisory",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger rejected appeal letter"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Broadcast graphic omitted thumbs down"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger rejected appeal letter"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 2,
+        "Quinn": 1,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Microneedled face firehouse safety talk"
+    },
+    {
+      "season": 12,
+      "episode": 4,
+      "title": "Customer Disservice",
+      "air_date": "2025-07-31",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Customer_Disservice",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Interview with a Joker",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Laugh count not stated"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Laugh count not stated"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": 5,
+              "source": 1,
+              "note": "Most laughs during fake interview"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Did I Overreact?",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger judged reaction excessive"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger judged reaction excessive"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger judged reaction excessive"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 1,
+        "Vulcano": 2
+      },
+      "conflicts": [],
+      "note": "Joey Fatone conducted interviews; self-checkout punishment"
+    },
+    {
+      "season": 12,
+      "episode": 5,
+      "title": "Rage Baiter",
+      "air_date": "2025-08-08",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Rage_Baiter",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Surprise Disguise",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Forfeited turn out of respect"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Phoning It In",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "won",
+              "points": 5,
+              "source": 1,
+              "note": "Most telemarketing tips followed"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": 3,
+              "source": 1,
+              "note": "Three tips followed"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": 4,
+              "source": 1,
+              "note": "Four tips followed"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 0,
+        "Quinn": 2,
+        "Vulcano": 1
+      },
+      "conflicts": [
+        "air_date: source 1 (wiki) states 2025-08-08; source 2 (guide) states 2025-08-07"
+      ],
+      "note": "Fake brain-emotion study punishment"
+    },
+    {
+      "season": 12,
+      "episode": 6,
+      "title": "Mind, Body, Swole",
+      "air_date": "2025-08-14",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Mind,_Body,_Swole",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Snickering Snackers",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Most laughs or smirks; count unstated"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Ad-verse Reactions",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": 0,
+              "source": 1,
+              "note": "Zero hands raised; all lost"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": 0,
+              "source": 1,
+              "note": "Zero hands raised; all lost"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": 0,
+              "source": 1,
+              "note": "Zero hands raised; all lost"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 1,
+        "Vulcano": 2
+      },
+      "conflicts": [],
+      "note": "Obnoxious gym livestreamer punishment"
+    },
+    {
+      "season": 12,
+      "episode": 7,
+      "title": "Meat Cute",
+      "air_date": "2025-08-21",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Meat_Cute",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Snap Judgement",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Shopper rejected photo explanation"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Unsatisfied Customers",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": 10,
+              "source": 1,
+              "note": "Scored 10 twice; highest loses"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": 5,
+              "source": 1,
+              "note": "Rated 5; not listed as loser"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": 3,
+              "source": 1,
+              "note": "Rated 3; not listed as loser"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 2,
+        "Quinn": 0,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Waiter feeding diners by hand punishment"
+    },
+    {
+      "season": 12,
+      "episode": 8,
+      "title": "Dopamine Denier",
+      "air_date": "2025-08-28",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Dopamine_Denier",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Commercial Crashers",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Declined directed insult to co-star"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "You're The Type Of Person",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger disagreed with assumption"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger disagreed with assumption"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 0,
+        "Vulcano": 2
+      },
+      "conflicts": [],
+      "note": "Gym security guard punishment with Tyler Hoechlin"
+    },
+    {
+      "season": 12,
+      "episode": 9,
+      "title": "Hoop! There It Is!",
+      "air_date": "2025-09-04",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Hoop!_There_It_Is!",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "What's Up Doc",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": 0,
+              "source": 1,
+              "note": "Patient declined rating; given zero"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Score not stated"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Score not stated"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Gimme a Hand",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Patrons did not applaud"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Patrons did not applaud"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Patrons did not applaud"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 2,
+        "Quinn": 1,
+        "Vulcano": 1
+      },
+      "conflicts": [],
+      "note": "Mid-season finale; boxing-ring hula hoop punishment"
+    },
+    {
+      "season": 12,
+      "episode": 10,
+      "title": "Haunting of the Joker House",
+      "air_date": "2025-01-15",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Haunting_of_the_Joker_House",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Lie to My Mom",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger declined date scenario"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger declined date scenario"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger declined date scenario"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Pet Eulogy",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger rejected pet eulogy"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 1,
+        "Vulcano": 2
+      },
+      "conflicts": [
+        "air_date: source 1 (wiki) states 2025-01-15; source 2 (guide) states 2026-01-15"
+      ],
+      "note": "Haunted house cable-cancellation punishment with Lou Ferrigno"
+    },
+    {
+      "season": 12,
+      "episode": 11,
+      "title": "Revenge of the Joker",
+      "air_date": "2025-01-22",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Revenge_of_the_Joker",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Sign Here",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Signature count not stated"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": 4,
+              "source": 1,
+              "note": "Four signatures obtained"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": 4,
+              "source": 1,
+              "note": "Four signatures obtained"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Ad Space Disgrace",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger rejected radio ad"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger rejected radio ad"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger rejected radio ad"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn",
+        "Vulcano"
+      ],
+      "punishment_basis": "multiple",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 2,
+        "Vulcano": 2
+      },
+      "conflicts": [
+        "air_date: source 1 (wiki) states 2025-01-22; source 2 (guide) states 2026-01-22"
+      ],
+      "note": "Double punishment orchestrated solely by Murray"
+    },
+    {
+      "season": 12,
+      "episode": 12,
+      "title": "Vac Attack",
+      "air_date": "2025-01-29",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Vac_Attack",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Dinner Disruption",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Source states nobody lost"
+            },
+            "Quinn": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Source states nobody lost"
+            },
+            "Vulcano": {
+              "result": "safe",
+              "points": null,
+              "source": 1,
+              "note": "Source states nobody lost"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Bad Reviews",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Customer declined writing positive review"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 0,
+        "Vulcano": 0
+      },
+      "conflicts": [
+        "air_date: source 1 (wiki) states 2025-01-29; source 2 (guide) states 2026-01-29"
+      ],
+      "note": "Outdoor screening vacuum bingo punishment"
+    },
+    {
+      "season": 12,
+      "episode": 13,
+      "title": "Subscribe to Survive",
+      "air_date": "2025-02-05",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano",
+        "Justin Long"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Subscribe_to_Survive",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Product Jesters",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Lost head-to-head vote; count unstated"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Lost head-to-head against Justin Long"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Justin Long": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Guest Joker vs Quinn; not listed as loser"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Can I Get a Witness?",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger denied gift card"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Justin Long": {
+              "result": "sat_out",
+              "points": null,
+              "source": 1,
+              "note": "Guest Joker in challenge 1 only"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Quinn"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 2,
+        "Vulcano": 0
+      },
+      "conflicts": [
+        "air_date: source 1 (wiki) states 2025-02-05; source 2 (guide) states 2026-02-05"
+      ],
+      "note": "Justin Long guest Joker in challenge 1; fake app park punishment"
+    },
+    {
+      "season": 12,
+      "episode": 14,
+      "title": "Me, My Selfie, and Eye",
+      "air_date": "2025-02-19",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Me,_My_Selfie,_and_Eye",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Bell-Slops",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "Declined calling hotel guests rude"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Ticket Masters",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger declined free show tickets"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger declined free show tickets"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 0,
+        "Vulcano": 2
+      },
+      "conflicts": [
+        "air_date: source 1 (wiki) states 2025-02-19; source 2 (guide) states 2026-02-19"
+      ],
+      "note": "Impromptu pink-eye fan selfie punishment"
+    },
+    {
+      "season": 12,
+      "episode": 15,
+      "title": "The Founding Joker",
+      "air_date": "2025-02-26",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/The_Founding_Joker",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Meal or No Meal",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "No diner ordered fake special"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Stuck Under a Bike",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Potash Twins did not help him up"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Broadcast graphic erroneously showed thumbs down"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 2,
+        "Quinn": 0,
+        "Vulcano": 0
+      },
+      "conflicts": [
+        "air_date: source 1 (wiki) states 2025-02-26; source 2 (guide) states 2026-02-26"
+      ],
+      "note": "George Washington leeches reenactment punishment"
+    },
+    {
+      "season": 12,
+      "episode": 16,
+      "title": "A Tight Spot",
+      "air_date": "2026-03-05",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/A_Tight_Spot",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Payback",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Temp rejected revenge plan"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            },
+            "Vulcano": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Temp rejected revenge plan"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Home Unimprovement",
+          "format": "single_loser",
+          "results": {
+            "Murray": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Tag-in challenge ended on Vulcano refusal"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Tag-in challenge ended on Vulcano refusal"
+            },
+            "Vulcano": {
+              "result": "refused",
+              "points": null,
+              "source": 1,
+              "note": "First to refuse directed story"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Vulcano"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 1,
+        "Quinn": 0,
+        "Vulcano": 2
+      },
+      "conflicts": [],
+      "note": "Source 1 prose typos March 1st while infobox and source 2 state 2026-03-05"
+    },
+    {
+      "season": 12,
+      "episode": 17,
+      "title": "Let's Get Crackin'",
+      "air_date": "2026-03-19",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Let%27s_Get_Crackin%27",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Not in My Store",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Failed to eject planted customer"
+            },
+            "Quinn": {
+              "result": "passed",
+              "points": null,
+              "source": 1,
+              "note": "Successfully ejected planted customer"
+            },
+            "Vulcano": {
+              "result": "passed",
+              "points": null,
+              "source": 1,
+              "note": "Successfully ejected gospel choir"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Couldn't Help But Overhear",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Given two losses in this challenge"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger did not side with him"
+            },
+            "Vulcano": {
+              "result": "won",
+              "points": null,
+              "source": 1,
+              "note": "Explicitly named only winner"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 3,
+        "Quinn": 1,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Lobster-eating book signing punishment with Brad Meltzer"
+    },
+    {
+      "season": 12,
+      "episode": 18,
+      "title": "Happily Never After",
+      "air_date": "2026-03-20",
+      "kind": "regular",
+      "jokers": [
+        "Murray",
+        "Quinn",
+        "Vulcano"
+      ],
+      "absent": [
+        "Gatto"
+      ],
+      "order_known": true,
+      "sources": [
+        {
+          "index": 1,
+          "url": "https://impracticaljokers.fandom.com/wiki/Happily_Never_After",
+          "kind": "wiki"
+        },
+        {
+          "index": 2,
+          "url": "https://en.wikipedia.org/wiki/Impractical_Jokers_season_12",
+          "kind": "guide"
+        }
+      ],
+      "challenges": [
+        {
+          "index": 1,
+          "label": "Text For Me",
+          "format": "scored",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": 2,
+              "source": 1,
+              "note": "Fewest texts sent by stranger"
+            },
+            "Quinn": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Text count not stated"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Text count not stated"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "label": "Have You Seen My Kid?",
+          "format": "pass_fail",
+          "results": {
+            "Murray": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger did not confirm sighting"
+            },
+            "Quinn": {
+              "result": "lost",
+              "points": null,
+              "source": 1,
+              "note": "Stranger did not confirm sighting"
+            },
+            "Vulcano": {
+              "result": "not_stated",
+              "points": null,
+              "source": 1,
+              "note": "Not listed among losers"
+            }
+          }
+        }
+      ],
+      "punished": [
+        "Murray"
+      ],
+      "punishment_basis": "most_losses",
+      "punishment_source": 1,
+      "loss_tally_as_stated": {
+        "Murray": 2,
+        "Quinn": 1,
+        "Vulcano": 0
+      },
+      "conflicts": [],
+      "note": "Season finale; wedding videographer cake punishment"
+    }
+  ]
+}
