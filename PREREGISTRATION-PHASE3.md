@@ -1,6 +1,6 @@
-# Phase 3 preregistration: DRAFT
+# Phase 3 preregistration: the architecture
 
-*Draft by Kehai, 2026-12-01, for Kham's sign-off. Not binding until it's committed as `PREREGISTRATION-PHASE3.md`. Written before anyone has read the Murr Tape's digits: only its length (417) and sha256 have been seen.*
+*Signed off by Kham and Kehai, 2026-12-01 (Kham chose reading A). Committed before anyone has read the Murr Tape's digits: only its length (417) and sha256 have been seen. Not modified afterwards. A rule that turns out wrong is reported under both versions. Later decisions go in dated addenda, committed before the step they govern.*
 
 ## What Phase 3 is for
 
@@ -28,17 +28,21 @@ The reply to "what is logic? what is mathematics? what is computation?" is **log
 
 **REDUCE's output is itself data.** A set of seats is a 4-bit mask, which is exactly two digits. So REDUCE maps words to digits, and the machine is closed under its one operation.
 
-## Open before sign-off: how the ROM is read (must be settled before anyone reads the tape)
+## How the ROM is read (reading A, chosen 2026-12-01)
 
-The ROM is a stream of Murr's digits. REDUCE wants words and registers. The rule that turns one into the other has to come from the data's structure, not from what we'd like the program to do. Candidates:
+1. **The ROM is one number.** Take a seat tape's digit string (holes already skipped, as Phase 2 defined it). Pad it at the front with `0` digits to a multiple of 4. Leading zeros don't change the value; this is the same rule Phase 2 used for hex. The Murr Tape's 417 digits get 3 pad digits, which makes 105 words.
+2. **Every 4 digits is a word,** read in seat order (G, Murray, Quinn, Vulcano). Every word is a byte, and no word has a hole.
+3. **Registers take the real episodes' shapes.** The seat-eligible episodes of both halves, in air order, each give a challenge count n_k (missing marks don't matter: a challenge is a challenge). The ROM's words are laid into registers of n_1, n_2, … words in order until the ROM runs out. The last register may be partial, and it runs as it is.
+4. **Execution:** apply REDUCE to each register. In a ROM word, the digit in seat position s counts as an L+R loss when it is 0 (R) or 3 (L), exactly as T2 counted. The output for each register is the 4-bit mask of seats attaining the maximum, written as two digits, with seat G as the most significant bit (G=8, Murray=4, Quinn=2, Vulcano=1).
+5. **The program's output** is the sequence of masks, one per register. This is reported raw, along with a count of how often each seat wins the reduction and how many registers tie.
 
-- **(A) Number reading.** The ROM is one number, as the concept says. Pad it at the front to a multiple of 4 digits (leading zeros don't change the value, the same rule as Phase 2's hex). Its base-256 digits are bytes, and each byte is a word. Registers are cut at the real episode boundaries: Murr's digit count per eligible episode, taken from the data. *(Kehai's lean: every step uses something the data already defines.)*
-- **(B) Seat-zip.** Read the four seat tapes in lockstep to rebuild words. This is closer to the source, but the tapes skip holes independently, so lockstep misaligns challenges. It's probably invalid, and it's listed so that rejecting it is on record.
-- **(C) Digit machine.** No bytes at all. The ROM drives the machine one digit at a time. That needs a digit-level operation, and no test confirmed one, so the strict rule probably rules it out.
+**Rejected, on record:**
+- **(B) Seat-zip:** the four seat tapes skip holes independently, so reading them in lockstep misaligns challenges. That would be invented structure.
+- **(C) Digit machine:** it needs a digit-level operation, and no Phase 2 test confirmed one. The strict rule excludes it.
 
 ## Controls (fixed now)
 
-- The three control tapes (seat G, Quinn, Vulcano) run under **exactly** the same reading and the same machine.
+- The three control tapes (seat G, Quinn, Vulcano) run under **exactly** the same reading, with the same register shapes, on the same machine.
 - If every tape "runs", that's the thesis (any honest stream computes), not a failure.
 - A shuffled Murr Tape (seed 20261129) and a uniform-random tape of the same length run too, as floors.
 
@@ -47,4 +51,4 @@ The ROM is a stream of Murr's digits. REDUCE wants words and registers. The rule
 - The assembler and the language (Phase 4). Names come from the data's own labels.
 - Whether anything beyond REDUCE can be **built** (not assumed) from REDUCE plus the constants.
 
-— Kehai Interim (draft)
+— Kehai Interim and Kham
