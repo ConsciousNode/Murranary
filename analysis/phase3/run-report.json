@@ -1,0 +1,837 @@
+{
+  "schemaVersion": "phase3-tape-runner-v1",
+  "seed": 20261129,
+  "seats_config": {
+    "seats": [
+      "G",
+      "B",
+      "C",
+      "D"
+    ],
+    "regulars": {
+      "G": "Alvarez",
+      "B": "Benson",
+      "C": "Castillo",
+      "D": "Donovan"
+    },
+    "guest_seat": "G",
+    "focal": "B"
+  },
+  "verification": {
+    "passed": true,
+    "eligible_episodes": 77,
+    "verified_seats": [
+      "G",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "shapes_count": 77,
+  "total_shape_words": 308,
+  "shapes": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "shape_episodes": [
+    {
+      "episodeKey": "S1E1",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E2",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E3",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E4",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E5",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E6",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E7",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E8",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E9",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E10",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E11",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E12",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E13",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E14",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E15",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E16",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E18",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E19",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E20",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E1",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E2",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E3",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E4",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E5",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E6",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E7",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E8",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E9",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E10",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E11",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E12",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E14",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E15",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E16",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E17",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E18",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E19",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E20",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E1",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E2",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E3",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E4",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E5",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E6",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E7",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E8",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E10",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E11",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E12",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E13",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E14",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E15",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E16",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E17",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E18",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E19",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E20",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E1",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E2",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E3",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E4",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E6",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E7",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E8",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E9",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E10",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E11",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E12",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E13",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E14",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E15",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E16",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E17",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E18",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E19",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S4E20",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "BritishInvasion",
+      "challenges": 4
+    }
+  ],
+  "seat_tapes": {
+    "G": {
+      "input_length": 297,
+      "input_digit_string_sha256": "da3c467835b7893b7348cea7126fd644941fd52c62e2d4cb3ed64ed370194d9c",
+      "original_length": 297,
+      "pad_zeros": 3,
+      "padded_length": 300,
+      "word_count": 75,
+      "registers_run": 19,
+      "partial_last_register": true,
+      "unused_words": 0,
+      "masks": [
+        12,
+        1,
+        8,
+        1,
+        3,
+        8,
+        8,
+        4,
+        10,
+        7,
+        5,
+        12,
+        4,
+        11,
+        2,
+        8,
+        2,
+        1,
+        2
+      ],
+      "mask_digits": [
+        "30",
+        "01",
+        "20",
+        "01",
+        "03",
+        "20",
+        "20",
+        "10",
+        "22",
+        "13",
+        "11",
+        "30",
+        "10",
+        "23",
+        "02",
+        "20",
+        "02",
+        "01",
+        "02"
+      ],
+      "position_counts": [
+        8,
+        6,
+        7,
+        7
+      ],
+      "multi_bit_mask_count": 7,
+      "output_digit_string": "30012001032020102213113010230220020102",
+      "output_digit_string_sha256": "180fd5e36d0a824b62888460b9f704fe35eb3adbf97cfbd7cb94bf043a4b71d6",
+      "position_counts_by_seat": {
+        "G": 8,
+        "B": 6,
+        "C": 7,
+        "D": 7
+      }
+    },
+    "B": {
+      "input_length": 290,
+      "input_digit_string_sha256": "2bc7f596042fe7d800b63e200fb99d2e9c60f6b94a1c866219b64bb9fdb8656e",
+      "original_length": 290,
+      "pad_zeros": 2,
+      "padded_length": 292,
+      "word_count": 73,
+      "registers_run": 19,
+      "partial_last_register": true,
+      "unused_words": 0,
+      "masks": [
+        1,
+        4,
+        8,
+        4,
+        1,
+        5,
+        1,
+        1,
+        1,
+        8,
+        15,
+        5,
+        1,
+        6,
+        1,
+        4,
+        1,
+        14,
+        4
+      ],
+      "mask_digits": [
+        "01",
+        "10",
+        "20",
+        "10",
+        "01",
+        "11",
+        "01",
+        "01",
+        "01",
+        "20",
+        "33",
+        "11",
+        "01",
+        "12",
+        "01",
+        "10",
+        "01",
+        "32",
+        "10"
+      ],
+      "position_counts": [
+        4,
+        9,
+        3,
+        11
+      ],
+      "multi_bit_mask_count": 5,
+      "output_digit_string": "01102010011101010120331101120110013210",
+      "output_digit_string_sha256": "200fb73fa8a59b921266b4c9b4d54107dee47b24032158823fba8f509ae7bad3",
+      "position_counts_by_seat": {
+        "G": 4,
+        "B": 9,
+        "C": 3,
+        "D": 11
+      }
+    },
+    "C": {
+      "input_length": 294,
+      "input_digit_string_sha256": "f9bfaeb1faabc61f79c1dc6fcaa1aee9c27718118bfe225c1745a2f0b6c3cd34",
+      "original_length": 294,
+      "pad_zeros": 2,
+      "padded_length": 296,
+      "word_count": 74,
+      "registers_run": 19,
+      "partial_last_register": true,
+      "unused_words": 0,
+      "masks": [
+        9,
+        6,
+        12,
+        2,
+        4,
+        4,
+        4,
+        8,
+        7,
+        7,
+        3,
+        4,
+        11,
+        4,
+        8,
+        5,
+        8,
+        12,
+        11
+      ],
+      "mask_digits": [
+        "21",
+        "12",
+        "30",
+        "02",
+        "10",
+        "10",
+        "10",
+        "20",
+        "13",
+        "13",
+        "03",
+        "10",
+        "23",
+        "10",
+        "20",
+        "11",
+        "20",
+        "30",
+        "23"
+      ],
+      "position_counts": [
+        8,
+        11,
+        7,
+        7
+      ],
+      "multi_bit_mask_count": 10,
+      "output_digit_string": "21123002101010201313031023102011203023",
+      "output_digit_string_sha256": "bab4e87265cb2b1c3f6e81e50e85065896f7cf7a44fe4276b09ab2858e314c47",
+      "position_counts_by_seat": {
+        "G": 8,
+        "B": 11,
+        "C": 7,
+        "D": 7
+      }
+    },
+    "D": {
+      "input_length": 295,
+      "input_digit_string_sha256": "0156f3e4ef985f428e60dbd57dd1c5463148bf328cdc468af834538788c7c11f",
+      "original_length": 295,
+      "pad_zeros": 1,
+      "padded_length": 296,
+      "word_count": 74,
+      "registers_run": 19,
+      "partial_last_register": true,
+      "unused_words": 0,
+      "masks": [
+        1,
+        4,
+        4,
+        10,
+        1,
+        1,
+        13,
+        4,
+        8,
+        6,
+        8,
+        9,
+        4,
+        4,
+        2,
+        10,
+        11,
+        11,
+        3
+      ],
+      "mask_digits": [
+        "01",
+        "10",
+        "10",
+        "22",
+        "01",
+        "01",
+        "31",
+        "10",
+        "20",
+        "12",
+        "20",
+        "21",
+        "10",
+        "10",
+        "02",
+        "22",
+        "23",
+        "23",
+        "03"
+      ],
+      "position_counts": [
+        8,
+        7,
+        7,
+        8
+      ],
+      "multi_bit_mask_count": 8,
+      "output_digit_string": "01101022010131102012202110100222232303",
+      "output_digit_string_sha256": "c04d5bf5a1d1b3e28aacba6a0a64f5e51e83b852d68891c590c7b241cb2ac8ea",
+      "position_counts_by_seat": {
+        "G": 8,
+        "B": 7,
+        "C": 7,
+        "D": 8
+      }
+    }
+  },
+  "controls": {
+    "shuffled": {
+      "source_seat": "B",
+      "seed": 20261129,
+      "input_length": 290,
+      "input_digit_string_sha256": "0a0886087b3e1f15f7e47b32460814d336af5c6a777432fd2d376637e9e90f5e",
+      "original_length": 290,
+      "pad_zeros": 2,
+      "padded_length": 292,
+      "word_count": 73,
+      "registers_run": 19,
+      "partial_last_register": true,
+      "unused_words": 0,
+      "masks": [
+        12,
+        13,
+        5,
+        1,
+        1,
+        8,
+        9,
+        9,
+        3,
+        2,
+        5,
+        7,
+        2,
+        3,
+        4,
+        8,
+        5,
+        9,
+        6
+      ],
+      "mask_digits": [
+        "30",
+        "31",
+        "11",
+        "01",
+        "01",
+        "20",
+        "21",
+        "21",
+        "03",
+        "02",
+        "11",
+        "13",
+        "02",
+        "03",
+        "10",
+        "20",
+        "11",
+        "21",
+        "12"
+      ],
+      "position_counts": [
+        7,
+        8,
+        6,
+        12
+      ],
+      "multi_bit_mask_count": 12,
+      "output_digit_string": "30311101012021210302111302031020112112",
+      "output_digit_string_sha256": "5bab0f5bea5f8400660718b760dbb12eb36b1f5abf4bc5dff5f6dee35292dc9a",
+      "position_counts_by_seat": {
+        "G": 7,
+        "B": 8,
+        "C": 6,
+        "D": 12
+      }
+    },
+    "random": {
+      "length_source_seat": "B",
+      "seed": 20261129,
+      "input_length": 290,
+      "input_digit_string_sha256": "ab3aedbd5ae5aae8c2f881cea3abd00a3b1a3e4f1b2d2a2bd0adde2f37991c32",
+      "original_length": 290,
+      "pad_zeros": 2,
+      "padded_length": 292,
+      "word_count": 73,
+      "registers_run": 19,
+      "partial_last_register": true,
+      "unused_words": 0,
+      "masks": [
+        8,
+        1,
+        8,
+        4,
+        10,
+        8,
+        1,
+        7,
+        2,
+        4,
+        2,
+        4,
+        8,
+        9,
+        2,
+        12,
+        5,
+        13,
+        1
+      ],
+      "mask_digits": [
+        "20",
+        "01",
+        "20",
+        "10",
+        "22",
+        "20",
+        "01",
+        "13",
+        "02",
+        "10",
+        "02",
+        "10",
+        "20",
+        "21",
+        "02",
+        "30",
+        "11",
+        "31",
+        "01"
+      ],
+      "position_counts": [
+        8,
+        7,
+        5,
+        7
+      ],
+      "multi_bit_mask_count": 6,
+      "output_digit_string": "20012010222001130210021020210230113101",
+      "output_digit_string_sha256": "17c099f8e7aa6676e797671561f6c31e2f7a7c8bf05f2cec32fc3eb20c0d8885",
+      "position_counts_by_seat": {
+        "G": 8,
+        "B": 7,
+        "C": 5,
+        "D": 7
+      }
+    }
+  }
+}
