@@ -1,0 +1,1658 @@
+{
+  "schemaVersion": "phase3-tape-runner-v1",
+  "seed": 20261129,
+  "seats_config": {
+    "seats": [
+      "G",
+      "B",
+      "C",
+      "D"
+    ],
+    "regulars": {
+      "G": "Gatto",
+      "B": "Murray",
+      "C": "Quinn",
+      "D": "Vulcano"
+    },
+    "guest_seat": "G",
+    "focal": "B"
+  },
+  "verification": {
+    "passed": true,
+    "eligible_episodes": 222,
+    "verified_seats": [
+      "G",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "shapes_count": 222,
+  "total_shape_words": 574,
+  "shapes": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    4,
+    5,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    4,
+    4,
+    4,
+    6,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    3,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    3,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    3,
+    2,
+    5,
+    2,
+    2,
+    3,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+  ],
+  "shape_episodes": [
+    {
+      "episodeKey": "S1E1",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E2",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E3",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E4",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E5",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E6",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E7",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E8",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E9",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E10",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E11",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E12",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E13",
+      "challenges": 5
+    },
+    {
+      "episodeKey": "S1E14",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S1E15",
+      "challenges": 5
+    },
+    {
+      "episodeKey": "S1E16",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E1",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E3",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E5",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E6",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E7",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E8",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E9",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E10",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E11",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E12",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E13",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E14",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S2E15",
+      "challenges": 6
+    },
+    {
+      "episodeKey": "S2E16",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E17",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E18",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S2E19",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E20",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E21",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E22",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E23",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E24",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E25",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E26",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S2E27",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S2E28",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E1",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E2",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S3E3",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E4",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E7",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S3E9",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E10",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E11",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S3E13",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S3E14",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E15",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E16",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E18",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E19",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E20",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S3E21",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E22",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E23",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E24",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E25",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S3E26",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S3E27",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S3E28",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E29",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S3E30",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S3E31",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E1",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S4E2",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E3",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E4",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E5",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S4E6",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E7",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E8",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E9",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E10",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E11",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S4E12",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E13",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E14",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E15",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E16",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E17",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E18",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E19",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S4E20",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S4E21",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S4E22",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S4E23",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S4E24",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E25",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S4E26",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E1",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E2",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S5E3",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E4",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E5",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S5E6",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E7",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S5E8",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E9",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E10",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E11",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E12",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S5E13",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E14",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E15",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S5E16",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E17",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S5E18",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S5E19",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E20",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S5E21",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S5E22",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S5E23",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S5E24",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S5E25",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S6E1",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E2",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E3",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S6E4",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E5",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E6",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E7",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S6E8",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E9",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E10",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E11",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S6E12",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E14",
+      "challenges": 5
+    },
+    {
+      "episodeKey": "S6E15",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E16",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E17",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S6E18",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E19",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S6E20",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S6E21",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E22",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E23",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S6E24",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S6E25",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S6E26",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S7E1",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E2",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E3",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E4",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E5",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E6",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S7E7",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E8",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S7E9",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S7E10",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E11",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E12",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E13",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E14",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E15",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E16",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E17",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E18",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S7E19",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E20",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E21",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E22",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E23",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S7E24",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S7E25",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S7E26",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S8E1",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E2",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E3",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E4",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E5",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E6",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E7",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E8",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S8E9",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E10",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E11",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E12",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E13",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E14",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E15",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E16",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E17",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E18",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E19",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E20",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E21",
+      "challenges": 3
+    },
+    {
+      "episodeKey": "S8E22",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E23",
+      "challenges": 4
+    },
+    {
+      "episodeKey": "S8E24",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E25",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S8E26",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E1",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E2",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E3",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E4",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E5",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E6",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E7",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E8",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E9",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E10",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E11",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E12",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E13",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E14",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E15",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E16",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E17",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S9E26",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S10E18",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S11E1",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S11E3",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S11E10",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S11E12",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S12E13",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "S13E1",
+      "challenges": 2
+    },
+    {
+      "episodeKey": "BritishInvasion",
+      "challenges": 4
+    }
+  ],
+  "seat_tapes": {
+    "G": {
+      "input_length": 388,
+      "input_digit_string_sha256": "9b8a376ab4379be03496f85ebb16c11f7151360674bab42f53c9237301e6382f",
+      "original_length": 388,
+      "pad_zeros": 0,
+      "padded_length": 388,
+      "word_count": 97,
+      "registers_run": 26,
+      "partial_last_register": true,
+      "unused_words": 0,
+      "masks": [
+        1,
+        6,
+        14,
+        12,
+        1,
+        1,
+        1,
+        11,
+        6,
+        2,
+        4,
+        8,
+        4,
+        7,
+        1,
+        4,
+        5,
+        6,
+        8,
+        8,
+        1,
+        13,
+        12,
+        7,
+        12,
+        7
+      ],
+      "mask_digits": [
+        "01",
+        "12",
+        "32",
+        "30",
+        "01",
+        "01",
+        "01",
+        "23",
+        "12",
+        "02",
+        "10",
+        "20",
+        "10",
+        "13",
+        "01",
+        "10",
+        "11",
+        "12",
+        "20",
+        "20",
+        "01",
+        "31",
+        "30",
+        "13",
+        "30",
+        "13"
+      ],
+      "position_counts": [
+        9,
+        15,
+        9,
+        12
+      ],
+      "multi_bit_mask_count": 13,
+      "output_digit_string": "0112323001010123120210201013011011122020013130133013",
+      "output_digit_string_sha256": "23837df35be47b2870b486a616f35b9f58415e8569c53f99b45a83e1eddc279c",
+      "position_counts_by_seat": {
+        "G": 9,
+        "B": 15,
+        "C": 9,
+        "D": 12
+      }
+    },
+    "B": {
+      "input_length": 417,
+      "input_digit_string_sha256": "46b55a5972404e6003f2c7f6eb85191e6119b16c8c74c8f9df238d84a2467cba",
+      "original_length": 417,
+      "pad_zeros": 3,
+      "padded_length": 420,
+      "word_count": 105,
+      "registers_run": 28,
+      "partial_last_register": true,
+      "unused_words": 0,
+      "masks": [
+        2,
+        8,
+        5,
+        11,
+        4,
+        4,
+        4,
+        9,
+        2,
+        2,
+        7,
+        8,
+        10,
+        5,
+        15,
+        1,
+        9,
+        1,
+        6,
+        2,
+        15,
+        9,
+        4,
+        14,
+        15,
+        4,
+        12,
+        7
+      ],
+      "mask_digits": [
+        "02",
+        "20",
+        "11",
+        "23",
+        "10",
+        "10",
+        "10",
+        "21",
+        "02",
+        "02",
+        "13",
+        "20",
+        "22",
+        "11",
+        "33",
+        "01",
+        "21",
+        "01",
+        "12",
+        "02",
+        "33",
+        "21",
+        "10",
+        "32",
+        "33",
+        "10",
+        "30",
+        "13"
+      ],
+      "position_counts": [
+        12,
+        15,
+        13,
+        13
+      ],
+      "multi_bit_mask_count": 15,
+      "output_digit_string": "02201123101010210202132022113301210112023321103233103013",
+      "output_digit_string_sha256": "424d6960ebc4c76782ac1700d72ce46040b940d4e2a97761b034ddf9b493fc57",
+      "position_counts_by_seat": {
+        "G": 12,
+        "B": 15,
+        "C": 13,
+        "D": 13
+      }
+    },
+    "C": {
+      "input_length": 390,
+      "input_digit_string_sha256": "5fbfad66e1bca322b7861f2f851cf0e927b53e31728ed92b798678deb5aae74f",
+      "original_length": 390,
+      "pad_zeros": 2,
+      "padded_length": 392,
+      "word_count": 98,
+      "registers_run": 26,
+      "partial_last_register": true,
+      "unused_words": 0,
+      "masks": [
+        2,
+        12,
+        8,
+        10,
+        2,
+        1,
+        1,
+        8,
+        6,
+        6,
+        4,
+        9,
+        2,
+        3,
+        4,
+        1,
+        14,
+        11,
+        15,
+        8,
+        8,
+        14,
+        4,
+        5,
+        2,
+        4
+      ],
+      "mask_digits": [
+        "02",
+        "30",
+        "20",
+        "22",
+        "02",
+        "01",
+        "01",
+        "20",
+        "12",
+        "12",
+        "10",
+        "21",
+        "02",
+        "03",
+        "10",
+        "01",
+        "32",
+        "23",
+        "33",
+        "20",
+        "20",
+        "32",
+        "10",
+        "11",
+        "02",
+        "10"
+      ],
+      "position_counts": [
+        11,
+        11,
+        12,
+        8
+      ],
+      "multi_bit_mask_count": 11,
+      "output_digit_string": "0230202202010120121210210203100132233320203210110210",
+      "output_digit_string_sha256": "5bedad405a3f6820e60bfb3fae13ad0b9dc0ecd1f147e27af80af1eb65a57ed7",
+      "position_counts_by_seat": {
+        "G": 11,
+        "B": 11,
+        "C": 12,
+        "D": 8
+      }
+    },
+    "D": {
+      "input_length": 390,
+      "input_digit_string_sha256": "5c5ffdd1af956d479660d6cfb19029e1db0d91c5095ad007ee6dfd1322607a22",
+      "original_length": 390,
+      "pad_zeros": 2,
+      "padded_length": 392,
+      "word_count": 98,
+      "registers_run": 26,
+      "partial_last_register": true,
+      "unused_words": 0,
+      "masks": [
+        9,
+        4,
+        6,
+        8,
+        8,
+        1,
+        4,
+        10,
+        12,
+        9,
+        1,
+        4,
+        2,
+        4,
+        15,
+        5,
+        2,
+        7,
+        5,
+        1,
+        13,
+        13,
+        8,
+        4,
+        9,
+        13
+      ],
+      "mask_digits": [
+        "21",
+        "10",
+        "12",
+        "20",
+        "20",
+        "01",
+        "10",
+        "22",
+        "30",
+        "21",
+        "01",
+        "10",
+        "02",
+        "10",
+        "33",
+        "11",
+        "02",
+        "13",
+        "11",
+        "01",
+        "31",
+        "31",
+        "20",
+        "10",
+        "21",
+        "31"
+      ],
+      "position_counts": [
+        12,
+        14,
+        6,
+        13
+      ],
+      "multi_bit_mask_count": 13,
+      "output_digit_string": "2110122020011022302101100210331102131101313120102131",
+      "output_digit_string_sha256": "49c26c96646cce980af12f09df7ba1ef1d2fdcd2aee41666280792c65f5e3330",
+      "position_counts_by_seat": {
+        "G": 12,
+        "B": 14,
+        "C": 6,
+        "D": 13
+      }
+    }
+  },
+  "controls": {
+    "shuffled": {
+      "source_seat": "B",
+      "seed": 20261129,
+      "input_length": 417,
+      "input_digit_string_sha256": "ef76021952d83d8dd485b133d277b2045ed403489ac16466e6615b0b9d00d144",
+      "original_length": 417,
+      "pad_zeros": 3,
+      "padded_length": 420,
+      "word_count": 105,
+      "registers_run": 28,
+      "partial_last_register": true,
+      "unused_words": 0,
+      "masks": [
+        2,
+        4,
+        4,
+        5,
+        5,
+        10,
+        3,
+        14,
+        1,
+        8,
+        3,
+        6,
+        8,
+        8,
+        4,
+        4,
+        5,
+        1,
+        1,
+        6,
+        1,
+        2,
+        7,
+        2,
+        10,
+        4,
+        4,
+        15
+      ],
+      "mask_digits": [
+        "02",
+        "10",
+        "10",
+        "11",
+        "11",
+        "22",
+        "03",
+        "32",
+        "01",
+        "20",
+        "03",
+        "12",
+        "20",
+        "20",
+        "10",
+        "10",
+        "11",
+        "01",
+        "01",
+        "12",
+        "01",
+        "02",
+        "13",
+        "02",
+        "22",
+        "10",
+        "10",
+        "33"
+      ],
+      "position_counts": [
+        7,
+        14,
+        12,
+        11
+      ],
+      "multi_bit_mask_count": 12,
+      "output_digit_string": "02101011112203320120031220201010110101120102130222101033",
+      "output_digit_string_sha256": "57f47bf6c4257feeb89d76187d91f2492db1ae5eb24e64ba02ed9e3cf9e47e05",
+      "position_counts_by_seat": {
+        "G": 7,
+        "B": 14,
+        "C": 12,
+        "D": 11
+      }
+    },
+    "random": {
+      "length_source_seat": "B",
+      "seed": 20261129,
+      "input_length": 417,
+      "input_digit_string_sha256": "a947975634014303879a10b11fcb2f60248f603659051382cc5185fdebcd9321",
+      "original_length": 417,
+      "pad_zeros": 3,
+      "padded_length": 420,
+      "word_count": 105,
+      "registers_run": 28,
+      "partial_last_register": true,
+      "unused_words": 0,
+      "masks": [
+        12,
+        14,
+        4,
+        2,
+        5,
+        4,
+        10,
+        11,
+        9,
+        2,
+        1,
+        2,
+        4,
+        8,
+        1,
+        10,
+        10,
+        8,
+        13,
+        6,
+        1,
+        12,
+        8,
+        6,
+        2,
+        15,
+        8,
+        4
+      ],
+      "mask_digits": [
+        "30",
+        "32",
+        "10",
+        "02",
+        "11",
+        "10",
+        "22",
+        "23",
+        "21",
+        "02",
+        "01",
+        "02",
+        "10",
+        "20",
+        "01",
+        "22",
+        "22",
+        "20",
+        "31",
+        "12",
+        "01",
+        "30",
+        "20",
+        "12",
+        "02",
+        "33",
+        "20",
+        "10"
+      ],
+      "position_counts": [
+        14,
+        12,
+        12,
+        8
+      ],
+      "multi_bit_mask_count": 13,
+      "output_digit_string": "30321002111022232102010210200122222031120130201202332010",
+      "output_digit_string_sha256": "e323c21f227541619407b0a559b0a93f592b66c1a882ead807d1c1302026f8ad",
+      "position_counts_by_seat": {
+        "G": 14,
+        "B": 12,
+        "C": 12,
+        "D": 8
+      }
+    }
+  }
+}
