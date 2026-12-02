@@ -1,0 +1,58 @@
+{
+ "bizarre": {
+  "control": "bizarre_episode",
+  "passed": true,
+  "chosenEpisodeKey": "S8E20",
+  "chosenEpisodeChallenges": 2,
+  "denominatorChallenges": 704,
+  "chosenEpisodeShare": 0.002840909090909091,
+  "singleEpisodeCanClearBar": false,
+  "baselineRadix": 4,
+  "modifiedRadix": 4,
+  "note": "Planted bizarre episode was set aside; radix unchanged."
+ },
+ "blur": {
+  "control": "planted_blur",
+  "passed": true,
+  "targetX": "lost",
+  "pairStats": {
+   "saI": 0.5045045045045045,
+   "saJ": 0.5299145299145299,
+   "merged": true
+  },
+  "mergedBack": true,
+  "baselineRadix": 4,
+  "modifiedRadix": 4
+ },
+ "sharp": {
+  "control": "planted_sharp_split",
+  "passed": true,
+  "targetX": "lost",
+  "pairStats": {
+   "saI": 1,
+   "saJ": 1,
+   "merged": false
+  },
+  "stayedApart": true,
+  "baselineRadix": 4,
+  "modifiedRadix": 5
+ },
+ "determinism": {
+  "control": "determinism",
+  "passed": true,
+  "jsonIdentical": true,
+  "mdIdentical": true,
+  "jsonlIdentical": true,
+  "reportJsonSha256": "3e5d2286deb702cbb538b8a2340543ff78cebb4216cb0eabf56dc8cf149fe42f",
+  "reportMarkdownSha256": "97561edf8db56485a9d22cca847d45142ac8b77d5639f50d5a45c720e093292f",
+  "resultsJsonlSha256": "590be43800fe956e9b5a03d447e7b95fdc9c4ce1929932b4911ee77095630027"
+ },
+ "blindness": {
+  "control": "blindness",
+  "passed": true,
+  "cleanPassed": true,
+  "cleanViolations": [],
+  "brokenCaught": true,
+  "brokenViolationsCount": 2
+ }
+}

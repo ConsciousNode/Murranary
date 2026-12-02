@@ -1,0 +1,1000 @@
+{
+  "schemaVersion": "phase2a-radix-v1",
+  "provenance": {
+    "codeSha256": "ac00ffb61e1bb41db149e2d7f380b4e4cc71e6d5d22bbdf1adbcc953483c297d",
+    "firstCollectionHashes": [
+      {
+        "file": "results_british_invasion.json",
+        "sha256": "0d8bf84a37b18dab9766d3a3a844d7f3f006e9631f6e39225114ccc09d70aa9f"
+      },
+      {
+        "file": "results_s03.json",
+        "sha256": "7636a6e306acfb42bbb51fc390411274ea935428bfb492c03baa6a8c0566e2d2"
+      },
+      {
+        "file": "results_s04.json",
+        "sha256": "99965a7640a14509b613967af9343f48986ef7fdb20f41f0742b7bb5440472c4"
+      },
+      {
+        "file": "results_s05.json",
+        "sha256": "3b530553f713bd310fb62ed5b5273b52ff143190114afb4c475510669b031b80"
+      },
+      {
+        "file": "results_s06.json",
+        "sha256": "5ed0d1d280e05d4925559b9e61f82a3119c2e8333046b1417d926cc4c114d007"
+      },
+      {
+        "file": "results_s07.json",
+        "sha256": "3d0c008c3fbd006af6998c978c16e6a6d8ed91b5b52b7e356640533ef52561a3"
+      },
+      {
+        "file": "results_s08.json",
+        "sha256": "e68114d9c9c8446f4f18642f2ff2adb3b1eba15ea8747d38b86a41f93903a2b3"
+      },
+      {
+        "file": "results_s09.json",
+        "sha256": "94995d8252a989d6b8d22f2194178cf6a2ccbd9351882e64be02e2200f52c4a2"
+      },
+      {
+        "file": "results_s10.json",
+        "sha256": "e2d9b4655114ea314279109ac3f0870341ff6576a8ac834681c9d5e9d484d98d"
+      },
+      {
+        "file": "results_s11.json",
+        "sha256": "8a137de85572adc2f68ce1dd09f5e2c6b373edb467cd330a86b3301687a09842"
+      },
+      {
+        "file": "results_s12.json",
+        "sha256": "f0a04d7c53ff34beacf6dcbc643b8777c22a6047aa0b01d41e35dce769c0a210"
+      },
+      {
+        "file": "results_s13.json",
+        "sha256": "210c927955b58c6f8494b13664bae36da3062aec317080d64834e25c96fd4974"
+      },
+      {
+        "file": "s1 results.json",
+        "sha256": "c91264848ce77fcc3428b684eede6a8d1136c156fbd879c5410bf602ca33dce8"
+      },
+      {
+        "file": "s2 results.json",
+        "sha256": "42f480aa6c58cbf3d7d92e9cde2890ce05977920db5422b1657677e241179209"
+      }
+    ],
+    "recollectionHashes": [
+      {
+        "file": "results.json",
+        "sha256": "6a936a630300f3dcdc2cfb501e02992c65c818589ee1a830660be9db0ee5e610"
+      }
+    ],
+    "duplicateIdenticalFirstEpisodes": 0,
+    "duplicateIdenticalRecolEpisodes": 0
+  },
+  "constants": {
+    "ROW_KEY_SALT": "phase2a-radix-v1-salt-20261129",
+    "MERGE_SA_THRESHOLD": 0.8,
+    "MIN_MATCHED_ROWS_PER_OUTCOME": 10,
+    "REAL_DIGIT_BAR": 0.01,
+    "BOOTSTRAP_RESAMPLES": 2000,
+    "BOOTSTRAP_SEED": 20261129,
+    "CI_ALPHA": 0.05,
+    "DERIVED_SAFE_FORMATS": [
+      "single_loser",
+      "scored",
+      "team"
+    ],
+    "VALID_FORMATS": [
+      "pass_fail",
+      "single_loser",
+      "scored",
+      "team",
+      "other",
+      "not_stated"
+    ]
+  },
+  "codebook": [
+    {
+      "order": 1,
+      "name": "refused",
+      "foldTarget": "failed",
+      "isRoot": false,
+      "neverDigit": false
+    },
+    {
+      "order": 2,
+      "name": "tied",
+      "foldTarget": "no_decision",
+      "isRoot": false,
+      "neverDigit": false
+    },
+    {
+      "order": 3,
+      "name": "no_decision",
+      "foldTarget": "safe",
+      "isRoot": false,
+      "neverDigit": false
+    },
+    {
+      "order": 4,
+      "name": "sat_out",
+      "foldTarget": null,
+      "isRoot": true,
+      "neverDigit": false
+    },
+    {
+      "order": 5,
+      "name": "won",
+      "foldTarget": "passed",
+      "isRoot": false,
+      "neverDigit": false
+    },
+    {
+      "order": 6,
+      "name": "lost",
+      "foldTarget": null,
+      "isRoot": true,
+      "neverDigit": false
+    },
+    {
+      "order": 7,
+      "name": "passed",
+      "foldTarget": "safe",
+      "isRoot": false,
+      "neverDigit": false
+    },
+    {
+      "order": 8,
+      "name": "failed",
+      "foldTarget": "lost",
+      "isRoot": false,
+      "neverDigit": false
+    },
+    {
+      "order": 9,
+      "name": "safe",
+      "foldTarget": null,
+      "isRoot": true,
+      "neverDigit": false
+    },
+    {
+      "order": 10,
+      "name": "other",
+      "foldTarget": null,
+      "isRoot": false,
+      "neverDigit": true
+    }
+  ],
+  "step1": {
+    "firstCollection": {
+      "episodeCount": 287,
+      "challengeCount": 706,
+      "totalRawRows": 2712,
+      "missingRows": 829,
+      "otherRowsCount": 0,
+      "statedSafeRows": 311,
+      "derivedSafeRows": 263
+    },
+    "recollection": {
+      "episodeCount": 39,
+      "challengeCount": 100,
+      "totalRawRows": 384,
+      "missingRows": 105,
+      "otherRowsCount": 0,
+      "statedSafeRows": 29,
+      "derivedSafeRows": 30
+    },
+    "otherRows": [],
+    "otherChallengeCount": 0,
+    "totalNonEmptyChallenges": 704,
+    "otherChallengeShare": 0,
+    "codebookFailureOther": false
+  },
+  "step2": {
+    "matching": {
+      "recollectionEpisodeCount": 39,
+      "matchedEpisodeCount": 38,
+      "unmatchedEpisodeCount": 1,
+      "recollectionOnlyEpisodeCount": 0,
+      "unmatchedEpisodes": [
+        {
+          "episodeKey": "S2E8",
+          "firstChallengeCount": 3,
+          "recollectionChallengeCount": 1
+        }
+      ],
+      "matchedRowCount": 378,
+      "unmatchedRowsFirstInMatchedEps": 0,
+      "unmatchedRowsRecolInMatchedEps": 2,
+      "unmatchedRowsKeyMismatchTotal": 2
+    },
+    "overallAgreement": {
+      "beforeMerge": {
+        "n": 243,
+        "exactAgreement": 0.9423868312757202,
+        "kappa": 0.918063583815029
+      },
+      "afterMergeAndFold": {
+        "n": 243,
+        "exactAgreement": 0.9794238683127572,
+        "kappa": 0.967980814842144
+      }
+    },
+    "mergeLog": [
+      {
+        "pair": [
+          "refused",
+          "tied"
+        ],
+        "n_ii": 11,
+        "n_jj": 8,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 19,
+        "countIEither": 11,
+        "countJEither": 8,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "refused",
+          "no_decision"
+        ],
+        "n_ii": 11,
+        "n_jj": 1,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 12,
+        "countIEither": 11,
+        "countJEither": 1,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "refused",
+          "sat_out"
+        ],
+        "n_ii": 11,
+        "n_jj": 34,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 45,
+        "countIEither": 11,
+        "countJEither": 34,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": true,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "distinct_above_threshold"
+      },
+      {
+        "pair": [
+          "refused",
+          "won"
+        ],
+        "n_ii": 11,
+        "n_jj": 6,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 17,
+        "countIEither": 11,
+        "countJEither": 6,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "refused",
+          "lost"
+        ],
+        "n_ii": 11,
+        "n_jj": 114,
+        "n_ij": 2,
+        "n_ji": 0,
+        "totalMatchedPairRows": 127,
+        "countIEither": 13,
+        "countJEither": 116,
+        "saI": 0.9166666666666666,
+        "saJ": 0.991304347826087,
+        "kappa": 0.9080376538740046,
+        "testable": true,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "distinct_above_threshold"
+      },
+      {
+        "pair": [
+          "refused",
+          "passed"
+        ],
+        "n_ii": 11,
+        "n_jj": 7,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 18,
+        "countIEither": 11,
+        "countJEither": 7,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "refused",
+          "safe"
+        ],
+        "n_ii": 11,
+        "n_jj": 48,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 59,
+        "countIEither": 11,
+        "countJEither": 48,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": true,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "distinct_above_threshold"
+      },
+      {
+        "pair": [
+          "tied",
+          "no_decision"
+        ],
+        "n_ii": 8,
+        "n_jj": 1,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 9,
+        "countIEither": 8,
+        "countJEither": 1,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": true,
+        "merged": true,
+        "reason": "untestable_fold_target_merge"
+      },
+      {
+        "pair": [
+          "tied",
+          "sat_out"
+        ],
+        "n_ii": 8,
+        "n_jj": 34,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 42,
+        "countIEither": 8,
+        "countJEither": 34,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "tied",
+          "won"
+        ],
+        "n_ii": 8,
+        "n_jj": 6,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 14,
+        "countIEither": 8,
+        "countJEither": 6,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "tied",
+          "lost"
+        ],
+        "n_ii": 8,
+        "n_jj": 114,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 122,
+        "countIEither": 8,
+        "countJEither": 114,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "tied",
+          "passed"
+        ],
+        "n_ii": 8,
+        "n_jj": 7,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 15,
+        "countIEither": 8,
+        "countJEither": 7,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "tied",
+          "safe"
+        ],
+        "n_ii": 8,
+        "n_jj": 48,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 56,
+        "countIEither": 8,
+        "countJEither": 48,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "no_decision",
+          "sat_out"
+        ],
+        "n_ii": 1,
+        "n_jj": 34,
+        "n_ij": 3,
+        "n_ji": 0,
+        "totalMatchedPairRows": 38,
+        "countIEither": 4,
+        "countJEither": 37,
+        "saI": 0.4,
+        "saJ": 0.9577464788732394,
+        "kappa": 0.3736263736263735,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "no_decision",
+          "won"
+        ],
+        "n_ii": 1,
+        "n_jj": 6,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 7,
+        "countIEither": 1,
+        "countJEither": 6,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "no_decision",
+          "lost"
+        ],
+        "n_ii": 1,
+        "n_jj": 114,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 115,
+        "countIEither": 1,
+        "countJEither": 114,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "no_decision",
+          "passed"
+        ],
+        "n_ii": 1,
+        "n_jj": 7,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 8,
+        "countIEither": 1,
+        "countJEither": 7,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "no_decision",
+          "safe"
+        ],
+        "n_ii": 1,
+        "n_jj": 48,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 49,
+        "countIEither": 1,
+        "countJEither": 48,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": true,
+        "merged": true,
+        "reason": "untestable_fold_target_merge"
+      },
+      {
+        "pair": [
+          "sat_out",
+          "won"
+        ],
+        "n_ii": 34,
+        "n_jj": 6,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 40,
+        "countIEither": 34,
+        "countJEither": 6,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "sat_out",
+          "lost"
+        ],
+        "n_ii": 34,
+        "n_jj": 114,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 148,
+        "countIEither": 34,
+        "countJEither": 114,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": true,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "distinct_above_threshold"
+      },
+      {
+        "pair": [
+          "sat_out",
+          "passed"
+        ],
+        "n_ii": 34,
+        "n_jj": 7,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 41,
+        "countIEither": 34,
+        "countJEither": 7,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "sat_out",
+          "safe"
+        ],
+        "n_ii": 34,
+        "n_jj": 48,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 82,
+        "countIEither": 34,
+        "countJEither": 48,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": true,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "distinct_above_threshold"
+      },
+      {
+        "pair": [
+          "won",
+          "lost"
+        ],
+        "n_ii": 6,
+        "n_jj": 114,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 120,
+        "countIEither": 6,
+        "countJEither": 114,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "won",
+          "passed"
+        ],
+        "n_ii": 6,
+        "n_jj": 7,
+        "n_ij": 0,
+        "n_ji": 1,
+        "totalMatchedPairRows": 14,
+        "countIEither": 7,
+        "countJEither": 8,
+        "saI": 0.9230769230769231,
+        "saJ": 0.9333333333333333,
+        "kappa": 0.8571428571428572,
+        "testable": false,
+        "isFoldTargetPair": true,
+        "merged": true,
+        "reason": "untestable_fold_target_merge"
+      },
+      {
+        "pair": [
+          "won",
+          "safe"
+        ],
+        "n_ii": 6,
+        "n_jj": 48,
+        "n_ij": 0,
+        "n_ji": 7,
+        "totalMatchedPairRows": 61,
+        "countIEither": 13,
+        "countJEither": 55,
+        "saI": 0.631578947368421,
+        "saJ": 0.9320388349514563,
+        "kappa": 0.5742771684945164,
+        "testable": true,
+        "isFoldTargetPair": false,
+        "merged": true,
+        "reason": "blurred_below_threshold"
+      },
+      {
+        "pair": [
+          "lost",
+          "passed"
+        ],
+        "n_ii": 114,
+        "n_jj": 7,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 121,
+        "countIEither": 114,
+        "countJEither": 7,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": false,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "untestable_no_merge"
+      },
+      {
+        "pair": [
+          "lost",
+          "safe"
+        ],
+        "n_ii": 114,
+        "n_jj": 48,
+        "n_ij": 0,
+        "n_ji": 0,
+        "totalMatchedPairRows": 162,
+        "countIEither": 114,
+        "countJEither": 48,
+        "saI": 1,
+        "saJ": 1,
+        "kappa": 1,
+        "testable": true,
+        "isFoldTargetPair": false,
+        "merged": false,
+        "reason": "distinct_above_threshold"
+      },
+      {
+        "pair": [
+          "passed",
+          "safe"
+        ],
+        "n_ii": 7,
+        "n_jj": 48,
+        "n_ij": 0,
+        "n_ji": 1,
+        "totalMatchedPairRows": 56,
+        "countIEither": 8,
+        "countJEither": 49,
+        "saI": 0.9333333333333333,
+        "saJ": 0.9896907216494846,
+        "kappa": 0.9230769230769229,
+        "testable": false,
+        "isFoldTargetPair": true,
+        "merged": true,
+        "reason": "untestable_fold_target_merge"
+      }
+    ]
+  },
+  "step3": {
+    "bar": 0.01,
+    "absentOutcomes": [
+      "failed"
+    ],
+    "foldLog": [],
+    "setAsideGroups": [],
+    "setAsideRowCount": 0,
+    "denominatorChallenges": 704,
+    "totalCountedRows": 1883
+  },
+  "step4": {
+    "radix": 4,
+    "machine": "a machine the pun never imagined",
+    "digits": [
+      {
+        "name": "lost",
+        "members": [
+          "lost"
+        ],
+        "challengeCount": 519,
+        "challengeShare": 0.7372159090909091,
+        "challengeShareCI": [
+          0.7030331297175316,
+          0.7682407954381058
+        ],
+        "rowCount": 848,
+        "rowShare": 0.45034519383961763,
+        "rowShareCI": [
+          0.42263149216267454,
+          0.47855685893604305
+        ]
+      },
+      {
+        "name": "no_decision/passed/safe/tied/won",
+        "members": [
+          "tied",
+          "no_decision",
+          "won",
+          "passed",
+          "safe"
+        ],
+        "challengeCount": 290,
+        "challengeShare": 0.4119318181818182,
+        "challengeShareCI": [
+          0.3740870217372897,
+          0.4497871179039301
+        ],
+        "rowCount": 693,
+        "rowShare": 0.3680297397769517,
+        "rowShareCI": [
+          0.3391131992856037,
+          0.3980438895292937
+        ]
+      },
+      {
+        "name": "sat_out",
+        "members": [
+          "sat_out"
+        ],
+        "challengeCount": 113,
+        "challengeShare": 0.16051136363636365,
+        "challengeShareCI": [
+          0.1297362440241638,
+          0.1916083916083916
+        ],
+        "rowCount": 203,
+        "rowShare": 0.10780669144981413,
+        "rowShareCI": [
+          0.08864846215642394,
+          0.12694480865464688
+        ]
+      },
+      {
+        "name": "refused",
+        "members": [
+          "refused"
+        ],
+        "challengeCount": 110,
+        "challengeShare": 0.15625,
+        "challengeShareCI": [
+          0.12939309617343228,
+          0.18571428571428572
+        ],
+        "rowCount": 139,
+        "rowShare": 0.07381837493361657,
+        "rowShareCI": [
+          0.05953031130529765,
+          0.09009082372274554
+        ]
+      }
+    ],
+    "stability": {
+      "resamples": 2000,
+      "seed": 20261129,
+      "radixDistribution": {
+        "2": {
+          "count": 6,
+          "proportion": 0.003
+        },
+        "3": {
+          "count": 156,
+          "proportion": 0.078
+        },
+        "4": {
+          "count": 1424,
+          "proportion": 0.712
+        },
+        "5": {
+          "count": 357,
+          "proportion": 0.1785
+        },
+        "6": {
+          "count": 53,
+          "proportion": 0.0265
+        },
+        "7": {
+          "count": 4,
+          "proportion": 0.002
+        }
+      },
+      "mergeFrequencies": {
+        "no_decision + safe": {
+          "count": 1251,
+          "proportion": 0.6255
+        },
+        "no_decision + sat_out": {
+          "count": 150,
+          "proportion": 0.075
+        },
+        "passed + safe": {
+          "count": 1380,
+          "proportion": 0.69
+        },
+        "refused + lost": {
+          "count": 56,
+          "proportion": 0.028
+        },
+        "tied + no_decision": {
+          "count": 1244,
+          "proportion": 0.622
+        },
+        "won + passed": {
+          "count": 1844,
+          "proportion": 0.922
+        },
+        "won + safe": {
+          "count": 1210,
+          "proportion": 0.605
+        }
+      },
+      "foldFrequencies": {
+        "tied -> passed/safe": {
+          "count": 1,
+          "proportion": 0.0005
+        },
+        "tied -> passed/safe/won": {
+          "count": 515,
+          "proportion": 0.2575
+        },
+        "tied -> safe": {
+          "count": 70,
+          "proportion": 0.035
+        },
+        "tied -> safe/won": {
+          "count": 31,
+          "proportion": 0.0155
+        }
+      }
+    },
+    "noFoldSensitivity": {
+      "radix": 4,
+      "digits": [
+        {
+          "name": "lost",
+          "members": [
+            "lost"
+          ],
+          "challengeShare": 0.7372159090909091,
+          "rowShare": 0.45034519383961763
+        },
+        {
+          "name": "no_decision/passed/safe/tied/won",
+          "members": [
+            "tied",
+            "no_decision",
+            "won",
+            "passed",
+            "safe"
+          ],
+          "challengeShare": 0.4119318181818182,
+          "rowShare": 0.3680297397769517
+        },
+        {
+          "name": "sat_out",
+          "members": [
+            "sat_out"
+          ],
+          "challengeShare": 0.16051136363636365,
+          "rowShare": 0.10780669144981413
+        },
+        {
+          "name": "refused",
+          "members": [
+            "refused"
+          ],
+          "challengeShare": 0.15625,
+          "rowShare": 0.07381837493361657
+        }
+      ],
+      "setAsideGroups": [],
+      "setAsideRowCount": 0,
+      "radixDifference": 0,
+      "note": "Official and no-fold radixes are identical."
+    }
+  }
+}
