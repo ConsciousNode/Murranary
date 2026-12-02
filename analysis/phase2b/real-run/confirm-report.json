@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "phase2b-confirm-v1",
+  "mode": "confirm",
+  "kept_episodes_confirmation": 143,
+  "dropped_episodes_for_t1_t3": 144,
+  "kept_keys_sha256": "fe5b27061664414023d48bfa6cbe0afbd9dedec2615df13125c1f7a23175f9f8",
+  "t4_total_episodes": 222,
+  "explore_report_sha256": "c8d9b9ef3911945ec1452f36cc54855d8bef1e97e5703bb3d078899a524d1ce8",
+  "balance_point_from_explore": {
+    "R": 0.10454545454545454,
+    "N": 0.3090909090909091,
+    "S": 0.10909090909090909,
+    "L": 0.4772727272727273
+  },
+  "seats_config": {
+    "seats": [
+      "G",
+      "B",
+      "C",
+      "D"
+    ],
+    "regulars": {
+      "G": "Gatto",
+      "B": "Murray",
+      "C": "Quinn",
+      "D": "Vulcano"
+    },
+    "guest_seat": "G",
+    "focal": "B"
+  },
+  "tests": {
+    "T1": {
+      "status": "ok",
+      "n_challenges": 281,
+      "observed": 0.03248730964467005,
+      "p_value": 0.7035296470352965,
+      "null_ge_count": 7035,
+      "permutations": 10000,
+      "focal_distribution": {
+        "R": 0.06091370558375635,
+        "N": 0.40609137055837563,
+        "S": 0.1065989847715736,
+        "L": 0.4263959390862944
+      },
+      "rest_distribution": {
+        "R": 0.0817391304347826,
+        "N": 0.37565217391304345,
+        "S": 0.11826086956521739,
+        "L": 0.42434782608695654
+      }
+    },
+    "T2": {
+      "status": "ok",
+      "n_episodes": 143,
+      "hits": 140,
+      "excluded_episodes": [],
+      "observed": 0.9790209790209791,
+      "p_value": 0.00009999000099990002,
+      "null_ge_count": 0,
+      "null_mean": 0.29492727272727676,
+      "null_95_range": [
+        0.22377622377622378,
+        0.3706293706293706
+      ],
+      "permutations": 10000,
+      "ci_95": [
+        0.951048951048951,
+        1
+      ],
+      "bootstrap_resamples": 2000,
+      "descriptive": {
+        "flagged": {
+          "n": 12,
+          "share": 0.9166666666666666
+        },
+        "unflagged": {
+          "n": 131,
+          "share": 0.9847328244274809
+        },
+        "seat_eligible": {
+          "n": 109,
+          "share": 0.981651376146789
+        }
+      }
+    },
+    "T3": {
+      "status": "ok",
+      "n_pairs": 69,
+      "punished_rows": 121,
+      "punished_lost": 47,
+      "not_punished_rows": 324,
+      "not_punished_lost": 166,
+      "p_lost_given_punished": 0.3884297520661157,
+      "p_lost_given_not_punished": 0.5123456790123457,
+      "observed": -0.12391592694623005,
+      "p_value": 0.9961003899610039,
+      "null_ge_count": 9961,
+      "undefined_null_draws": 0,
+      "permutations": 10000
+    },
+    "T4": {
+      "status": "ok",
+      "n_episodes": 222,
+      "n_seasons": 14,
+      "observed": 0.09700046146746655,
+      "p_value": 0.1371862813718628,
+      "null_ge_count": 1371,
+      "permutations": 10000,
+      "exploration_focal_distribution": {
+        "R": 0.10454545454545454,
+        "N": 0.3090909090909091,
+        "S": 0.10909090909090909,
+        "L": 0.4772727272727273
+      },
+      "confirmation_focal_distribution": {
+        "R": 0.06091370558375635,
+        "N": 0.40609137055837563,
+        "S": 0.1065989847715736,
+        "L": 0.4263959390862944
+      }
+    }
+  },
+  "holm": [
+    {
+      "id": "T1",
+      "raw_p": 0.7035296470352965,
+      "adjusted_p": 1,
+      "significant": false
+    },
+    {
+      "id": "T2",
+      "raw_p": 0.00009999000099990002,
+      "adjusted_p": 0.00039996000399960006,
+      "significant": true
+    },
+    {
+      "id": "T3",
+      "raw_p": 0.9961003899610039,
+      "adjusted_p": 1,
+      "significant": false
+    },
+    {
+      "id": "T4",
+      "raw_p": 0.1371862813718628,
+      "adjusted_p": 0.4115588441155884,
+      "significant": false
+    }
+  ],
+  "shuffle_control": {
+    "seed": 20261129,
+    "T1": {
+      "status": "ok",
+      "n_challenges": 281,
+      "observed": 0.04698129251700682,
+      "p_value": 0.410958904109589,
+      "null_ge_count": 4109,
+      "permutations": 10000,
+      "focal_distribution": {
+        "R": 0.10204081632653061,
+        "N": 0.39285714285714285,
+        "S": 0.11224489795918367,
+        "L": 0.39285714285714285
+      },
+      "rest_distribution": {
+        "R": 0.06770833333333333,
+        "N": 0.3802083333333333,
+        "S": 0.11631944444444445,
+        "L": 0.4357638888888889
+      }
+    },
+    "T3": {
+      "status": "ok",
+      "n_pairs": 69,
+      "punished_rows": 123,
+      "punished_lost": 61,
+      "not_punished_rows": 322,
+      "not_punished_lost": 152,
+      "p_lost_given_punished": 0.4959349593495935,
+      "p_lost_given_not_punished": 0.4720496894409938,
+      "observed": 0.023885269908599682,
+      "p_value": 0.3114688531146885,
+      "null_ge_count": 3114,
+      "undefined_null_draws": 0,
+      "permutations": 10000
+    }
+  }
+}
