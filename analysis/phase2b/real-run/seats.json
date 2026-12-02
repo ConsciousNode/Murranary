@@ -1,0 +1,16 @@
+{
+  "seats": [
+    "G",
+    "B",
+    "C",
+    "D"
+  ],
+  "regulars": {
+    "G": "Gatto",
+    "B": "Murray",
+    "C": "Quinn",
+    "D": "Vulcano"
+  },
+  "guest_seat": "G",
+  "focal": "B"
+}
