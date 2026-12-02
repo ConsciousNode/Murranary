@@ -1,0 +1,4037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murranary — All-REDUCE Fantasy Computer</title>
+<style>
+  :root {
+    --bg: #0e131d;
+    --panel: #161d2b;
+    --panel-alt: #1d2638;
+    --border: #2c3a54;
+    --text: #e6edf5;
+    --dim: #8b9bb4;
+    --accent: #eba834;
+    --ok: #5cd68d;
+    --err: #f06a6a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 14px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  header h1 { margin: 0; font-size: 16px; letter-spacing: 1px; color: var(--accent); }
+  #status-bar { color: var(--ok); font-size: 12px; }
+  .desktop-grid {
+    display: grid;
+    grid-template-columns: 504px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .desktop-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+  .card h2 {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--dim);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+  #screen {
+    display: block;
+    width: 480px;
+    height: 360px;
+    image-rendering: pixelated;
+    background: #10141f;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    margin: 0 auto;
+  }
+  .controls-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  button, select, input {
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.primary { background: #26354d; border-color: var(--accent); color: var(--accent); font-weight: bold; }
+  .key-legend {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--dim);
+    line-height: 1.5;
+  }
+  .regs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .reg-cell {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 6px;
+    display: flex;
+    flex-direction: column;
+  }
+  .reg-name { font-size: 10px; color: var(--dim); }
+  .reg-quyte { font-size: 13px; color: var(--accent); font-weight: bold; }
+  .reg-hex { font-size: 11px; color: var(--text); }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    border-bottom: 1px dashed #232f45;
+  }
+  .flag {
+    display: inline-block;
+    padding: 1px 5px;
+    margin-right: 3px;
+    border-radius: 3px;
+    background: #232c3d;
+    color: #5d6e87;
+  }
+  .flag.on { background: var(--accent); color: #10141f; font-weight: bold; }
+  .mono-dim { color: var(--dim); font-size: 11px; }
+  .prog-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .prog-btn.boot { border-color: var(--ok); color: var(--ok); }
+  .prog-btn.saved { border-style: dashed; }
+  #code-editor {
+    width: 100%;
+    height: 250px;
+    background: #0b0f17;
+    color: #dce6f2;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    resize: vertical;
+  }
+  #editor-error { color: var(--err); margin-top: 6px; font-size: 12px; min-height: 16px; }
+  details summary { cursor: pointer; color: var(--dim); font-size: 11px; margin-top: 6px; }
+  #asm-preview, #mem-dump, #console-out {
+    background: #0b0f17;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 11px;
+    overflow-x: auto;
+    max-height: 200px;
+    white-space: pre;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>MURRANARY // ALL-REDUCE FANTASY COMPUTER</h1>
+  <div id="status-bar">Booting...</div>
+</header>
+
+<div class="desktop-grid">
+  <div>
+    <div class="card">
+      <h2>Screen (160x120, 1 Quait/Pixel: R N S L)</h2>
+      <canvas id="screen" width="160" height="120"></canvas>
+      <div class="controls-row">
+        <button id="btn-run" class="primary">Run</button>
+        <button id="btn-step">Step</button>
+        <button id="btn-reset">Reset</button>
+      </div>
+      <div class="key-legend">
+        SafeFall keys (click outside editor): Arrows move/soft-drop, Space hard drop, X/Up CW, Z CCW, C/Shift hold, P pause, Esc restart.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Front Panel (Quytes &amp; REDUCE Telemetry)</h2>
+      <div id="panel-regs" class="regs-grid"></div>
+      <div class="stat-row"><span>Flags</span><span id="panel-flags"></span></div>
+      <div class="stat-row"><span>PC</span><span id="panel-pc"></span></div>
+      <div class="stat-row"><span>SP</span><span id="panel-sp"></span></div>
+      <div class="stat-row"><span>Total REDUCEs</span><span id="panel-reduce-total">0</span></div>
+      <div class="stat-row"><span>REDUCEs / last instr</span><span id="panel-reduce-instr">0</span></div>
+      <div class="stat-row"><span>Speed</span><span id="panel-ips">0 instr/s</span></div>
+      <div class="stat-row"><span>Console MMIO (0xAF0C)</span><span id="console-out">(empty)</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>Program List</h2>
+      <div id="program-list" class="prog-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>Editor (SafePass &amp; Murranary Assembly)</h2>
+      <div class="controls-row" style="margin-top:0; margin-bottom:6px;">
+        <select id="lang-select">
+          <option value="safepass">SafePass Language</option>
+          <option value="asm">Murranary Assembly</option>
+        </select>
+        <button id="btn-build" class="primary">Compile / Assemble &amp; Run</button>
+        <button id="btn-save">Save Program</button>
+      </div>
+      <textarea id="code-editor" spellcheck="false"></textarea>
+      <div id="editor-error"></div>
+      <details>
+        <summary>Show Generated Assembly</summary>
+        <pre id="asm-preview"></pre>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>Memory Viewer (64 Ki Quytes)</h2>
+      <div class="controls-row" style="margin-top:0;">
+        <input id="mem-addr" type="text" value="0x0000" style="width:80px;">
+        <button id="btn-mem-go">Go</button>
+        <button id="btn-mem-prev">-256</button>
+        <button id="btn-mem-next">+256</button>
+        <button class="mem-quick" data-addr="0000">Code</button>
+        <button class="mem-quick" data-addr="8000">RAM</button>
+        <button class="mem-quick" data-addr="AE00">Stack</button>
+        <button class="mem-quick" data-addr="AF00">MMIO</button>
+        <button class="mem-quick" data-addr="B000">Screen</button>
+      </div>
+      <pre id="mem-dump"></pre>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+// ============================================================================
+// 01_reduce_and_gates.js — REDUCE engine, SHA-256, Gates, and ALU/Address Netlists
+// ============================================================================
+
+// --- Pure JS SHA-256 (FIPS 180-4, zero dependencies, synchronous, offline) ---
+const SHA256_K = new Uint32Array([
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+]);
+
+function sha256Hex(str) {
+  const bytes = [];
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    if (c < 128) {
+      bytes.push(c);
+    } else if (c < 2048) {
+      bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+    } else {
+      bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+  }
+  const bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while ((bytes.length % 64) !== 56) bytes.push(0);
+  const hiLen = Math.floor(bitLen / 0x100000000);
+  const loLen = bitLen >>> 0;
+  bytes.push((hiLen >>> 24) & 255, (hiLen >>> 16) & 255, (hiLen >>> 8) & 255, hiLen & 255);
+  bytes.push((loLen >>> 24) & 255, (loLen >>> 16) & 255, (loLen >>> 8) & 255, loLen & 255);
+
+  let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+  let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+  const w = new Uint32Array(64);
+
+  for (let off = 0; off < bytes.length; off += 64) {
+    for (let i = 0; i < 16; i++) {
+      w[i] = ((bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) |
+              (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3]) >>> 0;
+    }
+    for (let i = 16; i < 64; i++) {
+      const s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+      const s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+    let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+    for (let i = 0; i < 64; i++) {
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const ch = (e & f) ^ (~e & g);
+      const temp1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + temp1) >>> 0;
+      d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+    }
+    h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+    h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+  }
+  return [h0, h1, h2, h3, h4, h5, h6, h7]
+    .map(v => v.toString(16).padStart(8, '0'))
+    .join('');
+}
+
+// --- Quait & Quyte Helpers ---
+const QUAIT_R = 0;
+const QUAIT_N = 1;
+const QUAIT_S = 2;
+const QUAIT_L = 3;
+const QUAIT_CHARS = ['R', 'N', 'S', 'L'];
+
+function quyteToStr(val) {
+  const v = val & 255;
+  return QUAIT_CHARS[(v >> 6) & 3] + QUAIT_CHARS[(v >> 4) & 3] +
+         QUAIT_CHARS[(v >> 2) & 3] + QUAIT_CHARS[v & 3];
+}
+
+function strToQuyte(str) {
+  if (typeof str !== 'string' || str.length !== 4) {
+    throw new Error('Quyte literal must be 4 quait letters (R, N, S, L): ' + str);
+  }
+  let v = 0;
+  for (let i = 0; i < 4; i++) {
+    const idx = QUAIT_CHARS.indexOf(str[i].toUpperCase());
+    if (idx < 0) throw new Error('Invalid quait letter: ' + str[i]);
+    v = (v << 2) | idx;
+  }
+  return v;
+}
+
+// --- REDUCE Primitive ---
+// LIFT: recompute.js BIT_WEIGHTS, unchanged
+const BIT_WEIGHTS = Object.freeze([8, 4, 2, 1]);
+
+let totalReduceCount = 0;
+
+// LIFT: recompute.js tallyMask, changed: renamed to REDUCE and increments totalReduceCount
+function REDUCE(registerQuads) {
+  totalReduceCount += 1;
+  let h0 = 0, h1 = 0, h2 = 0, h3 = 0;
+  for (let r = 0; r < registerQuads.length; r++) {
+    const q = registerQuads[r];
+    if (q[0] === 0 || q[0] === 3) h0 += 1;
+    if (q[1] === 0 || q[1] === 3) h1 += 1;
+    if (q[2] === 0 || q[2] === 3) h2 += 1;
+    if (q[3] === 0 || q[3] === 3) h3 += 1;
+  }
+  let top = h0;
+  if (h1 > top) top = h1;
+  if (h2 > top) top = h2;
+  if (h3 > top) top = h3;
+
+  let bitmask = 0;
+  if (h0 === top) bitmask |= 8;
+  if (h1 === top) bitmask |= 4;
+  if (h2 === top) bitmask |= 2;
+  if (h3 === top) bitmask |= 1;
+  return bitmask;
+}
+
+function getReduceCount() { return totalReduceCount; }
+function resetReduceCount() { totalReduceCount = 0; }
+
+// --- Single-REDUCE Logic Gates ---
+// Pre-allocated register buffers (zero GC pressure per gate evaluation).
+// Binary encoding: 1 -> L (3), 0 -> N (1).
+const REG_NOT    = [[1, 1, 1, 1]];
+const REG_NAND   = [[1, 1, 1, 3], [1, 1, 1, 1]];
+const REG_AND    = [[1, 1, 1, 3], [1, 1, 1, 3]];
+const REG_OR     = [[1, 1, 1, 3], [1, 1, 1, 1]];
+const REG_NOR    = [[1, 1, 1, 1], [1, 1, 1, 1]];
+const REG_NIMPLY = [[1, 1, 1, 3], [1, 1, 1, 1], [1, 1, 1, 1]];
+const REG_MAJ    = [[1, 1, 1, 3], [1, 1, 1, 3], [1, 1, 1, 1]];
+
+const GATE_TYPES = ['NOT', 'NAND', 'AND', 'OR', 'NOR', 'NIMPLY', 'MAJ'];
+
+function evalGate(op, a, b, c) {
+  const qa = a ? 3 : 1;
+  if (op === 'NOT') {
+    REG_NOT[0][0] = qa;
+    return REDUCE(REG_NOT) & 1;
+  }
+  const qb = b ? 3 : 1;
+  if (op === 'NAND') {
+    REG_NAND[0][0] = qa;
+    REG_NAND[1][0] = qb;
+    return REDUCE(REG_NAND) & 1;
+  }
+  if (op === 'AND') {
+    REG_AND[0][0] = qa;
+    REG_AND[1][0] = qb;
+    return (REDUCE(REG_AND) >> 3) & 1;
+  }
+  if (op === 'OR') {
+    REG_OR[0][0] = qa;
+    REG_OR[1][0] = qb;
+    return (REDUCE(REG_OR) >> 3) & 1;
+  }
+  if (op === 'NOR') {
+    REG_NOR[0][0] = qa;
+    REG_NOR[1][0] = qb;
+    return REDUCE(REG_NOR) & 1;
+  }
+  if (op === 'NIMPLY') {
+    REG_NIMPLY[0][0] = qa; REG_NIMPLY[0][1] = qb;
+    REG_NIMPLY[1][0] = qa; REG_NIMPLY[1][1] = qb;
+    REG_NIMPLY[2][1] = qb;
+    return (REDUCE(REG_NIMPLY) >> 3) & 1;
+  }
+  if (op === 'MAJ') {
+    const qc = c ? 3 : 1;
+    REG_MAJ[0][0] = qa;
+    REG_MAJ[1][0] = qb;
+    REG_MAJ[2][0] = qc;
+    return (REDUCE(REG_MAJ) >> 3) & 1;
+  }
+  throw new Error('Unknown gate op: ' + op);
+}
+
+// --- Netlist Builder & Evaluator ---
+class NetlistBuilder {
+  constructor(name, numInputs) {
+    this.name = name;
+    this.numInputs = numInputs;
+    this.nextWire = numInputs;
+    this.gates = [];
+  }
+  gate(op, inputs) {
+    const out = this.nextWire++;
+    this.gates.push({ op, inputs: inputs.slice(), out });
+    return out;
+  }
+  NOT(a) { return this.gate('NOT', [a]); }
+  NAND(a, b) { return this.gate('NAND', [a, b]); }
+  AND(a, b) { return this.gate('AND', [a, b]); }
+  OR(a, b) { return this.gate('OR', [a, b]); }
+  NOR(a, b) { return this.gate('NOR', [a, b]); }
+  NIMPLY(a, b) { return this.gate('NIMPLY', [a, b]); }
+  MAJ(a, b, c) { return this.gate('MAJ', [a, b, c]); }
+
+  XOR(a, b) {
+    const o = this.OR(a, b);
+    const n = this.NAND(a, b);
+    return this.AND(o, n);
+  }
+  fullAdder(a, b, cin) {
+    const p = this.XOR(a, b);
+    const sum = this.XOR(p, cin);
+    const cout = this.MAJ(a, b, cin);
+    return { sum, cout };
+  }
+  zeroFlag8(bits) {
+    const o01 = this.OR(bits[0], bits[1]);
+    const o23 = this.OR(bits[2], bits[3]);
+    const o45 = this.OR(bits[4], bits[5]);
+    const o67 = this.OR(bits[6], bits[7]);
+    const o03 = this.OR(o01, o23);
+    const o47 = this.OR(o45, o67);
+    return this.NOR(o03, o47);
+  }
+  build(outputs) {
+    return {
+      name: this.name,
+      numInputs: this.numInputs,
+      numWires: this.nextWire,
+      gates: this.gates,
+      outputs,
+      wires: new Uint8Array(this.nextWire)
+    };
+  }
+}
+
+function evalNetlist(net) {
+  const wires = net.wires;
+  const gates = net.gates;
+  for (let i = 0; i < gates.length; i++) {
+    const g = gates[i];
+    const inp = g.inputs;
+    wires[g.out] = evalGate(g.op, wires[inp[0]], inp.length > 1 ? wires[inp[1]] : 0, inp.length > 2 ? wires[inp[2]] : 0);
+  }
+}
+
+// --- Construct ALU Netlists (8-bit & 16-bit) ---
+function buildAdd8Netlist() {
+  const nb = new NetlistBuilder('ADD8', 17);
+  const res = [];
+  let c = 16;
+  for (let i = 0; i < 8; i++) {
+    const fa = nb.fullAdder(i, 8 + i, c);
+    res.push(fa.sum);
+    c = fa.cout;
+  }
+  const z = nb.zeroFlag8(res);
+  const both1 = nb.AND(7, 15);
+  const ov1 = nb.NIMPLY(both1, res[7]);
+  const both0 = nb.NOR(7, 15);
+  const ov2 = nb.AND(both0, res[7]);
+  const v = nb.OR(ov1, ov2);
+  return nb.build({ res, Z: z, C: c, N: res[7], V: v });
+}
+
+function buildSub8Netlist() {
+  const nb = new NetlistBuilder('SUB8', 17);
+  const res = [];
+  let c = nb.NOT(16);
+  for (let i = 0; i < 8; i++) {
+    const bi = nb.NOT(8 + i);
+    const fa = nb.fullAdder(i, bi, c);
+    res.push(fa.sum);
+    c = fa.cout;
+  }
+  const borrowOut = nb.NOT(c);
+  const z = nb.zeroFlag8(res);
+  const aNotB = nb.NIMPLY(7, 15);
+  const ov1 = nb.NIMPLY(aNotB, res[7]);
+  const bNotA = nb.NIMPLY(15, 7);
+  const ov2 = nb.AND(bNotA, res[7]);
+  const v = nb.OR(ov1, ov2);
+  return nb.build({ res, Z: z, C: borrowOut, N: res[7], V: v });
+}
+
+function buildAnd8Netlist() {
+  const nb = new NetlistBuilder('AND8', 16);
+  const res = [];
+  for (let i = 0; i < 8; i++) res.push(nb.AND(i, 8 + i));
+  const z = nb.zeroFlag8(res);
+  return nb.build({ res, Z: z, C: -1, N: res[7], V: -1 });
+}
+
+function buildOr8Netlist() {
+  const nb = new NetlistBuilder('OR8', 16);
+  const res = [];
+  for (let i = 0; i < 8; i++) res.push(nb.OR(i, 8 + i));
+  const z = nb.zeroFlag8(res);
+  return nb.build({ res, Z: z, C: -1, N: res[7], V: -1 });
+}
+
+function buildXor8Netlist() {
+  const nb = new NetlistBuilder('XOR8', 16);
+  const res = [];
+  for (let i = 0; i < 8; i++) res.push(nb.XOR(i, 8 + i));
+  const z = nb.zeroFlag8(res);
+  return nb.build({ res, Z: z, C: -1, N: res[7], V: -1 });
+}
+
+function buildNot8Netlist() {
+  const nb = new NetlistBuilder('NOT8', 8);
+  const res = [];
+  for (let i = 0; i < 8; i++) res.push(nb.NOT(i));
+  const z = nb.zeroFlag8(res);
+  return nb.build({ res, Z: z, C: -1, N: res[7], V: -1 });
+}
+
+function buildShl8Netlist() {
+  const nb = new NetlistBuilder('SHL8', 9);
+  const res = [8, 0, 1, 2, 3, 4, 5, 6];
+  const z = nb.zeroFlag8(res);
+  return nb.build({ res, Z: z, C: 7, N: res[7], V: -1 });
+}
+
+function buildShr8Netlist() {
+  const nb = new NetlistBuilder('SHR8', 9);
+  const res = [1, 2, 3, 4, 5, 6, 7, 8];
+  const z = nb.zeroFlag8(res);
+  return nb.build({ res, Z: z, C: 0, N: res[7], V: -1 });
+}
+
+function buildAdd16Netlist() {
+  const nb = new NetlistBuilder('ADD16', 33);
+  const res = [];
+  let c = 32;
+  for (let i = 0; i < 16; i++) {
+    const fa = nb.fullAdder(i, 16 + i, c);
+    res.push(fa.sum);
+    c = fa.cout;
+  }
+  return nb.build({ res, resLo: res.slice(0, 8), resHi: res.slice(8, 16), C: c });
+}
+
+function buildSub16Netlist() {
+  const nb = new NetlistBuilder('SUB16', 33);
+  const res = [];
+  let c = nb.NOT(32);
+  for (let i = 0; i < 16; i++) {
+    const bi = nb.NOT(16 + i);
+    const fa = nb.fullAdder(i, bi, c);
+    res.push(fa.sum);
+    c = fa.cout;
+  }
+  return nb.build({ res, resLo: res.slice(0, 8), resHi: res.slice(8, 16), C: nb.NOT(c) });
+}
+
+const ALU_NETLISTS = {
+  ADD: buildAdd8Netlist(),
+  SUB: buildSub8Netlist(),
+  AND: buildAnd8Netlist(),
+  OR:  buildOr8Netlist(),
+  XOR: buildXor8Netlist(),
+  NOT: buildNot8Netlist(),
+  SHL: buildShl8Netlist(),
+  SHR: buildShr8Netlist(),
+  ADD16: buildAdd16Netlist(),
+  SUB16: buildSub16Netlist(),
+};
+
+function pack8(wires, indices) {
+  return wires[indices[0]] | (wires[indices[1]] << 1) | (wires[indices[2]] << 2) | (wires[indices[3]] << 3) |
+         (wires[indices[4]] << 4) | (wires[indices[5]] << 5) | (wires[indices[6]] << 6) | (wires[indices[7]] << 7);
+}
+
+function unpack8(wires, offset, val) {
+  wires[offset]     = val & 1;
+  wires[offset + 1] = (val >> 1) & 1;
+  wires[offset + 2] = (val >> 2) & 1;
+  wires[offset + 3] = (val >> 3) & 1;
+  wires[offset + 4] = (val >> 4) & 1;
+  wires[offset + 5] = (val >> 5) & 1;
+  wires[offset + 6] = (val >> 6) & 1;
+  wires[offset + 7] = (val >> 7) & 1;
+}
+
+function aluAdd8(a, b, cin) {
+  const net = ALU_NETLISTS.ADD;
+  unpack8(net.wires, 0, a);
+  unpack8(net.wires, 8, b);
+  net.wires[16] = cin ? 1 : 0;
+  evalNetlist(net);
+  const o = net.outputs;
+  return {
+    result: pack8(net.wires, o.res),
+    Z: net.wires[o.Z],
+    C: net.wires[o.C],
+    N: net.wires[o.N],
+    V: net.wires[o.V]
+  };
+}
+
+function aluSub8(a, b, bin) {
+  const net = ALU_NETLISTS.SUB;
+  unpack8(net.wires, 0, a);
+  unpack8(net.wires, 8, b);
+  net.wires[16] = bin ? 1 : 0;
+  evalNetlist(net);
+  const o = net.outputs;
+  return {
+    result: pack8(net.wires, o.res),
+    Z: net.wires[o.Z],
+    C: net.wires[o.C],
+    N: net.wires[o.N],
+    V: net.wires[o.V]
+  };
+}
+
+function aluBitwise8(opName, a, b) {
+  const net = ALU_NETLISTS[opName];
+  unpack8(net.wires, 0, a);
+  if (opName !== 'NOT') unpack8(net.wires, 8, b);
+  evalNetlist(net);
+  const o = net.outputs;
+  return {
+    result: pack8(net.wires, o.res),
+    Z: net.wires[o.Z],
+    C: 0,
+    N: net.wires[o.N],
+    V: 0
+  };
+}
+
+function aluShift8(opName, a, cin) {
+  const net = ALU_NETLISTS[opName];
+  unpack8(net.wires, 0, a);
+  net.wires[8] = cin ? 1 : 0;
+  evalNetlist(net);
+  const o = net.outputs;
+  return {
+    result: pack8(net.wires, o.res),
+    Z: net.wires[o.Z],
+    C: net.wires[o.C],
+    N: net.wires[o.N],
+    V: 0
+  };
+}
+
+function aluAdd16(a16, b16) {
+  const net = ALU_NETLISTS.ADD16;
+  unpack8(net.wires, 0, a16 & 255);
+  unpack8(net.wires, 8, (a16 >> 8) & 255);
+  unpack8(net.wires, 16, b16 & 255);
+  unpack8(net.wires, 24, (b16 >> 8) & 255);
+  net.wires[32] = 0;
+  evalNetlist(net);
+  const o = net.outputs;
+  return (pack8(net.wires, o.resHi) << 8) | pack8(net.wires, o.resLo);
+}
+
+function aluSub16(a16, b16) {
+  const net = ALU_NETLISTS.SUB16;
+  unpack8(net.wires, 0, a16 & 255);
+  unpack8(net.wires, 8, (a16 >> 8) & 255);
+  unpack8(net.wires, 16, b16 & 255);
+  unpack8(net.wires, 24, (b16 >> 8) & 255);
+  net.wires[32] = 0;
+  evalNetlist(net);
+  const o = net.outputs;
+  return (pack8(net.wires, o.resHi) << 8) | pack8(net.wires, o.resLo);
+}
+
+
+// ============================================================================
+// 02_cpu_and_boot.js — Murranary CPU Emulator, MMIO, and Boot ROM
+// ============================================================================
+
+// --- Memory-Mapped I/O Constants ---
+const MMIO_BASE       = 0xAF00;
+const MMIO_KEY_ST_LO  = 0xAF00; // R: bits 0..7 (Left,Right,Down,Up,Space,Z,X,C)
+const MMIO_KEY_ST_HI  = 0xAF01; // R: bits 0..3 (Shift,P,Esc,Enter)
+const MMIO_KEY_EV_LO  = 0xAF02; // R: edge flags 0..7; W: clear
+const MMIO_KEY_EV_HI  = 0xAF03; // R: edge flags 0..3; W: clear
+const MMIO_FRAME_LO   = 0xAF04; // R: frame counter low quyte
+const MMIO_FRAME_HI   = 0xAF05; // R: frame counter high quyte
+const MMIO_ENTROPY_0  = 0xAF06; // R: seed quyte 0
+const MMIO_ENTROPY_1  = 0xAF07; // R: seed quyte 1
+const MMIO_ENTROPY_2  = 0xAF08; // R: seed quyte 2
+const MMIO_ENTROPY_3  = 0xAF09; // R: seed quyte 3
+const MMIO_HISCORE_LO = 0xAF0A; // R/W: high score low quyte
+const MMIO_HISCORE_HI = 0xAF0B; // R/W: high score high quyte
+const MMIO_CONSOLE    = 0xAF0C; // W: output char/byte to console buffer
+const SCREEN_BASE     = 0xB000; // 160x120 = 19,200 quytes (0xB000..0xFAFF)
+const SCREEN_W        = 160;
+const SCREEN_H        = 120;
+const SCREEN_SIZE     = SCREEN_W * SCREEN_H; // 19200 (0x4B00)
+const STACK_INIT      = 0xAEFF;
+
+// Key bit definitions
+const KEY_BITS_LO = {
+  ArrowLeft:  0x01,
+  ArrowRight: 0x02,
+  ArrowDown:  0x04,
+  ArrowUp:    0x08,
+  Space:      0x10,
+  KeyZ:       0x20,
+  KeyX:       0x40,
+  KeyC:       0x80
+};
+const KEY_BITS_HI = {
+  ShiftLeft:  0x01,
+  ShiftRight: 0x01,
+  KeyP:       0x02,
+  Escape:     0x04,
+  Enter:      0x08
+};
+
+// Palette: 4 quait colors (R, N, S, L) — crisp dark-navy retro terminal aesthetic
+const PALETTE_RGBA = [
+  [16,  20,  31, 255], // R (0): deep midnight background
+  [78, 107, 138, 255], // N (1): slate blue (borders, ghost, grid)
+  [235, 168,  52, 255], // S (2): warm amber (active accents, HUD)
+  [236, 244, 248, 255]  // L (3): crisp ice-white (blocks, text)
+];
+
+// --- Opcodes ---
+const OP = Object.freeze({
+  SAT_OUT:    0x00,
+  SAT_OUT_N:  0x01,
+  SAT_OUT_F:  0x02,
+  PASS:       0x10,
+  PASS_I:     0x11,
+  PASS_LD:    0x12,
+  PASS_ST:    0x13,
+  PASS_PI:    0x14,
+  PASS_LDP:   0x15,
+  PASS_STP:   0x16,
+  PASS_LDO:   0x17,
+  PASS_STO:   0x18,
+  PASS_LDI:   0x19,
+  PASS_STI:   0x1A,
+  PASS_PUSH:  0x1B,
+  PASS_POP:   0x1C,
+  WON:        0x20,
+  WON_C:      0x21,
+  WON_I:      0x22,
+  WON_P:      0x23,
+  WON_PI:     0x24,
+  LOST:       0x30,
+  LOST_C:     0x31,
+  LOST_I:     0x32,
+  TIED:       0x40,
+  TIED_I:     0x41,
+  OTHER:      0x42,
+  OTHER_I:    0x43,
+  REFUSED:    0x44,
+  REFUSED_I:  0x45,
+  NOT_STATED: 0x46,
+  NO_DEC_L:   0x50,
+  NO_DEC_R:   0x51,
+  NO_DEC_LC:  0x52,
+  NO_DEC_RC:  0x53,
+  FAILED:     0x60,
+  FAILED_I:   0x61,
+  SAFE:       0x70,
+  SAFE_Z:     0x71,
+  SAFE_NZ:    0x72,
+  SAFE_C:     0x73,
+  SAFE_NC:    0x74,
+  SAFE_N:     0x75,
+  SAFE_NN:    0x76,
+  SAFE_GT:    0x77,
+  SAFE_LE:    0x78,
+  SAFE_CALL:  0x79,
+  SAFE_RET:   0x7A
+});
+
+class MurranaryCPU {
+  constructor(options) {
+    this.opts = options || {};
+    this.mem = new Uint8Array(65536);
+    this.R = new Uint8Array(8);
+    this.PC = 0;
+    this.SP = STACK_INIT;
+    this.F = { Z: 0, C: 0, N: 0, V: 0 };
+    this.halted = false;
+    this.waitingFrame = false;
+    this.instrCount = 0;
+    this.lastInstrReduces = 0;
+    this.consoleBuf = [];
+
+    // MMIO backing state
+    this.keyStateLo = 0;
+    this.keyStateHi = 0;
+    this.keyEventLo = 0;
+    this.keyEventHi = 0;
+    this.frameCount = 0;
+    this.entropy = new Uint8Array(4);
+    this.highScoreLo = 0;
+    this.highScoreHi = 0;
+
+    this.loadHighScoreFromStorage();
+    this.refreshEntropy();
+  }
+
+  loadHighScoreFromStorage() {
+    if (this.opts.disableStorage) return;
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const raw = localStorage.getItem('murranary_hiscore');
+        if (raw !== null) {
+          const v = parseInt(raw, 10) & 0xFFFF;
+          if (!isNaN(v)) {
+            this.highScoreLo = v & 255;
+            this.highScoreHi = (v >> 8) & 255;
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  saveHighScoreToStorage() {
+    if (this.opts.disableStorage) return;
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const v = (this.highScoreHi << 8) | this.highScoreLo;
+        localStorage.setItem('murranary_hiscore', String(v));
+      }
+    } catch (_) {}
+  }
+
+  refreshEntropy(injectedSeed) {
+    if (injectedSeed !== undefined && injectedSeed !== null) {
+      const s = injectedSeed >>> 0;
+      this.entropy[0] = s & 255;
+      this.entropy[1] = (s >>> 8) & 255;
+      this.entropy[2] = (s >>> 16) & 255;
+      this.entropy[3] = (s >>> 24) & 255;
+    } else if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+      crypto.getRandomValues(this.entropy);
+    } else {
+      // Fallback for non-browser environments without injected seed
+      const t = (Date.now() ^ (Math.random() * 0xFFFFFFFF)) >>> 0;
+      this.entropy[0] = t & 255;
+      this.entropy[1] = (t >>> 8) & 255;
+      this.entropy[2] = (t >>> 16) & 255;
+      this.entropy[3] = (t >>> 24) & 255;
+    }
+    this.mem[MMIO_ENTROPY_0] = this.entropy[0];
+    this.mem[MMIO_ENTROPY_1] = this.entropy[1];
+    this.mem[MMIO_ENTROPY_2] = this.entropy[2];
+    this.mem[MMIO_ENTROPY_3] = this.entropy[3];
+  }
+
+  reset(keepProgram) {
+    if (!keepProgram) {
+      this.mem.fill(0);
+    } else {
+      // Clear RAM, stack, MMIO, screen; preserve 0x0000..0x7FFF
+      this.mem.fill(0, 0x8000, 0x10000);
+    }
+    this.R.fill(0);
+    this.PC = 0;
+    this.SP = STACK_INIT;
+    this.F = { Z: 0, C: 0, N: 0, V: 0 };
+    this.halted = false;
+    this.waitingFrame = false;
+    this.instrCount = 0;
+    this.lastInstrReduces = 0;
+    this.consoleBuf = [];
+    this.keyStateLo = 0;
+    this.keyStateHi = 0;
+    this.keyEventLo = 0;
+    this.keyEventHi = 0;
+    this.frameCount = 0;
+    this.mem[MMIO_ENTROPY_0] = this.entropy[0];
+    this.mem[MMIO_ENTROPY_1] = this.entropy[1];
+    this.mem[MMIO_ENTROPY_2] = this.entropy[2];
+    this.mem[MMIO_ENTROPY_3] = this.entropy[3];
+    this.mem[MMIO_HISCORE_LO] = this.highScoreLo;
+    this.mem[MMIO_HISCORE_HI] = this.highScoreHi;
+  }
+
+  loadProgram(bytes, origin) {
+    const base = origin || 0;
+    this.reset(false);
+    for (let i = 0; i < bytes.length; i++) {
+      this.mem[(base + i) & 0xFFFF] = bytes[i] & 255;
+    }
+    this.PC = base & 0xFFFF;
+  }
+
+  setKeyDown(code) {
+    if (KEY_BITS_LO[code]) {
+      const bit = KEY_BITS_LO[code];
+      if ((this.keyStateLo & bit) === 0) {
+        this.keyEventLo |= bit;
+      }
+      this.keyStateLo |= bit;
+    }
+    if (KEY_BITS_HI[code]) {
+      const bit = KEY_BITS_HI[code];
+      if ((this.keyStateHi & bit) === 0) {
+        this.keyEventHi |= bit;
+      }
+      this.keyStateHi |= bit;
+    }
+  }
+
+  setKeyUp(code) {
+    if (KEY_BITS_LO[code]) {
+      this.keyStateLo &= ~KEY_BITS_LO[code];
+    }
+    if (KEY_BITS_HI[code]) {
+      this.keyStateHi &= ~KEY_BITS_HI[code];
+    }
+  }
+
+  advanceFrame() {
+    this.frameCount = (this.frameCount + 1) & 0xFFFF;
+    this.waitingFrame = false;
+  }
+
+  readMem(addr) {
+    const a = addr & 0xFFFF;
+    if (a >= 0xAF00 && a <= 0xAF0F) {
+      if (a === MMIO_KEY_ST_LO)  return this.keyStateLo;
+      if (a === MMIO_KEY_ST_HI)  return this.keyStateHi;
+      if (a === MMIO_KEY_EV_LO)  return this.keyEventLo;
+      if (a === MMIO_KEY_EV_HI)  return this.keyEventHi;
+      if (a === MMIO_FRAME_LO)   return this.frameCount & 255;
+      if (a === MMIO_FRAME_HI)   return (this.frameCount >> 8) & 255;
+      if (a === MMIO_ENTROPY_0)  return this.entropy[0];
+      if (a === MMIO_ENTROPY_1)  return this.entropy[1];
+      if (a === MMIO_ENTROPY_2)  return this.entropy[2];
+      if (a === MMIO_ENTROPY_3)  return this.entropy[3];
+      if (a === MMIO_HISCORE_LO) return this.highScoreLo;
+      if (a === MMIO_HISCORE_HI) return this.highScoreHi;
+    }
+    return this.mem[a];
+  }
+
+  writeMem(addr, val) {
+    const a = addr & 0xFFFF;
+    const v = val & 255;
+    if (a >= 0xAF00 && a <= 0xAF0F) {
+      if (a === MMIO_KEY_EV_LO) { this.keyEventLo = 0; return; }
+      if (a === MMIO_KEY_EV_HI) { this.keyEventHi = 0; return; }
+      if (a === MMIO_HISCORE_LO) {
+        this.highScoreLo = v;
+        this.mem[a] = v;
+        this.saveHighScoreToStorage();
+        return;
+      }
+      if (a === MMIO_HISCORE_HI) {
+        this.highScoreHi = v;
+        this.mem[a] = v;
+        this.saveHighScoreToStorage();
+        return;
+      }
+      if (a === MMIO_CONSOLE) {
+        this.consoleBuf.push(v);
+        if (this.consoleBuf.length > 4096) this.consoleBuf.shift();
+        return;
+      }
+      return; // other MMIO regs are read-only
+    }
+    this.mem[a] = v;
+  }
+
+  getPair(p) {
+    const idx = (p & 3) << 1;
+    return this.R[idx] | (this.R[idx + 1] << 8);
+  }
+
+  setPair(p, val16) {
+    const idx = (p & 3) << 1;
+    this.R[idx] = val16 & 255;
+    this.R[idx + 1] = (val16 >> 8) & 255;
+  }
+
+  getFlagsByte() {
+    return (this.F.Z) | (this.F.C << 1) | (this.F.N << 2) | (this.F.V << 3);
+  }
+
+  setFlagsFromALU(res) {
+    this.F.Z = res.Z;
+    this.F.C = res.C;
+    this.F.N = res.N;
+    this.F.V = res.V;
+  }
+
+  step() {
+    if (this.halted || this.waitingFrame) return false;
+    const rcBefore = getReduceCount();
+    const pc0 = this.PC;
+    const op = this.mem[pc0];
+    const b1 = this.mem[(pc0 + 1) & 0xFFFF];
+    const b2 = this.mem[(pc0 + 2) & 0xFFFF];
+    const b3 = this.mem[(pc0 + 3) & 0xFFFF];
+    let rd, rs, p, rv, addr, res, rel;
+
+    switch (op) {
+      case OP.SAT_OUT:
+        this.PC = aluAdd16(pc0, 1);
+        this.halted = true;
+        break;
+      case OP.SAT_OUT_N:
+        this.PC = aluAdd16(pc0, 1);
+        break;
+      case OP.SAT_OUT_F:
+        this.PC = aluAdd16(pc0, 1);
+        this.waitingFrame = true;
+        break;
+
+      // Data Movement
+      case OP.PASS:
+        this.PC = aluAdd16(pc0, 2);
+        this.R[(b1 >> 4) & 7] = this.R[b1 & 7];
+        break;
+      case OP.PASS_I:
+        this.PC = aluAdd16(pc0, 3);
+        this.R[b1 & 7] = b2;
+        break;
+      case OP.PASS_LD:
+        this.PC = aluAdd16(pc0, 4);
+        this.R[b1 & 7] = this.readMem(b2 | (b3 << 8));
+        break;
+      case OP.PASS_ST:
+        this.PC = aluAdd16(pc0, 4);
+        this.writeMem(b2 | (b3 << 8), this.R[b1 & 7]);
+        break;
+      case OP.PASS_PI:
+        this.PC = aluAdd16(pc0, 4);
+        this.setPair(b1 & 3, b2 | (b3 << 8));
+        break;
+      case OP.PASS_LDP:
+        this.PC = aluAdd16(pc0, 2);
+        this.R[(b1 >> 4) & 7] = this.readMem(this.getPair(b1 & 3));
+        break;
+      case OP.PASS_STP:
+        this.PC = aluAdd16(pc0, 2);
+        this.writeMem(this.getPair((b1 >> 4) & 3), this.R[b1 & 7]);
+        break;
+      case OP.PASS_LDO:
+        this.PC = aluAdd16(pc0, 3);
+        rd = (b1 >> 4) & 7; p = b1 & 3; rs = b2 & 7;
+        addr = aluAdd16(this.getPair(p), this.R[rs]);
+        this.R[rd] = this.readMem(addr);
+        break;
+      case OP.PASS_STO:
+        this.PC = aluAdd16(pc0, 3);
+        p = (b1 >> 4) & 3; rs = b1 & 7; rv = b2 & 7;
+        addr = aluAdd16(this.getPair(p), this.R[rs]);
+        this.writeMem(addr, this.R[rv]);
+        break;
+      case OP.PASS_LDI:
+        this.PC = aluAdd16(pc0, 3);
+        rd = (b1 >> 4) & 7; p = b1 & 3;
+        addr = aluAdd16(this.getPair(p), b2);
+        this.R[rd] = this.readMem(addr);
+        break;
+      case OP.PASS_STI:
+        this.PC = aluAdd16(pc0, 3);
+        p = (b1 >> 4) & 3; rs = b1 & 7;
+        addr = aluAdd16(this.getPair(p), b2);
+        this.writeMem(addr, this.R[rs]);
+        break;
+      case OP.PASS_PUSH:
+        this.PC = aluAdd16(pc0, 2);
+        this.SP = aluSub16(this.SP, 1);
+        this.writeMem(this.SP, this.R[b1 & 7]);
+        break;
+      case OP.PASS_POP:
+        this.PC = aluAdd16(pc0, 2);
+        this.R[b1 & 7] = this.readMem(this.SP);
+        this.SP = aluAdd16(this.SP, 1);
+        break;
+
+      // Arithmetic
+      case OP.WON:
+        this.PC = aluAdd16(pc0, 2);
+        rd = (b1 >> 4) & 7; rs = b1 & 7;
+        res = aluAdd8(this.R[rd], this.R[rs], 0);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.WON_C:
+        this.PC = aluAdd16(pc0, 2);
+        rd = (b1 >> 4) & 7; rs = b1 & 7;
+        res = aluAdd8(this.R[rd], this.R[rs], this.F.C);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.WON_I:
+        this.PC = aluAdd16(pc0, 3);
+        rd = b1 & 7;
+        res = aluAdd8(this.R[rd], b2, 0);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.WON_P:
+        this.PC = aluAdd16(pc0, 2);
+        p = (b1 >> 4) & 3; rs = b1 & 7;
+        this.setPair(p, aluAdd16(this.getPair(p), this.R[rs]));
+        break;
+      case OP.WON_PI:
+        this.PC = aluAdd16(pc0, 3);
+        p = b1 & 3;
+        this.setPair(p, aluAdd16(this.getPair(p), b2));
+        break;
+      case OP.LOST:
+        this.PC = aluAdd16(pc0, 2);
+        rd = (b1 >> 4) & 7; rs = b1 & 7;
+        res = aluSub8(this.R[rd], this.R[rs], 0);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.LOST_C:
+        this.PC = aluAdd16(pc0, 2);
+        rd = (b1 >> 4) & 7; rs = b1 & 7;
+        res = aluSub8(this.R[rd], this.R[rs], this.F.C);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.LOST_I:
+        this.PC = aluAdd16(pc0, 3);
+        rd = b1 & 7;
+        res = aluSub8(this.R[rd], b2, 0);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+
+      // Bitwise
+      case OP.TIED:
+        this.PC = aluAdd16(pc0, 2);
+        rd = (b1 >> 4) & 7; rs = b1 & 7;
+        res = aluBitwise8('AND', this.R[rd], this.R[rs]);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.TIED_I:
+        this.PC = aluAdd16(pc0, 3);
+        rd = b1 & 7;
+        res = aluBitwise8('AND', this.R[rd], b2);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.OTHER:
+        this.PC = aluAdd16(pc0, 2);
+        rd = (b1 >> 4) & 7; rs = b1 & 7;
+        res = aluBitwise8('OR', this.R[rd], this.R[rs]);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.OTHER_I:
+        this.PC = aluAdd16(pc0, 3);
+        rd = b1 & 7;
+        res = aluBitwise8('OR', this.R[rd], b2);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.REFUSED:
+        this.PC = aluAdd16(pc0, 2);
+        rd = (b1 >> 4) & 7; rs = b1 & 7;
+        res = aluBitwise8('XOR', this.R[rd], this.R[rs]);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.REFUSED_I:
+        this.PC = aluAdd16(pc0, 3);
+        rd = b1 & 7;
+        res = aluBitwise8('XOR', this.R[rd], b2);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.NOT_STATED:
+        this.PC = aluAdd16(pc0, 2);
+        rd = b1 & 7;
+        res = aluBitwise8('NOT', this.R[rd], 0);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+
+      // Shifts
+      case OP.NO_DEC_L:
+        this.PC = aluAdd16(pc0, 2);
+        rd = b1 & 7;
+        res = aluShift8('SHL', this.R[rd], 0);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.NO_DEC_R:
+        this.PC = aluAdd16(pc0, 2);
+        rd = b1 & 7;
+        res = aluShift8('SHR', this.R[rd], 0);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.NO_DEC_LC:
+        this.PC = aluAdd16(pc0, 2);
+        rd = b1 & 7;
+        res = aluShift8('SHL', this.R[rd], this.F.C);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+      case OP.NO_DEC_RC:
+        this.PC = aluAdd16(pc0, 2);
+        rd = b1 & 7;
+        res = aluShift8('SHR', this.R[rd], this.F.C);
+        this.R[rd] = res.result; this.setFlagsFromALU(res);
+        break;
+
+      // Compare
+      case OP.FAILED:
+        this.PC = aluAdd16(pc0, 2);
+        rd = (b1 >> 4) & 7; rs = b1 & 7;
+        res = aluSub8(this.R[rd], this.R[rs], 0);
+        this.setFlagsFromALU(res);
+        break;
+      case OP.FAILED_I:
+        this.PC = aluAdd16(pc0, 3);
+        rd = b1 & 7;
+        res = aluSub8(this.R[rd], b2, 0);
+        this.setFlagsFromALU(res);
+        break;
+
+      // Branches & Calls (relative 16-bit target via aluAdd16)
+      case OP.SAFE:
+        this.PC = aluAdd16(pc0, 3);
+        rel = b1 | (b2 << 8);
+        this.PC = aluAdd16(this.PC, rel);
+        break;
+      case OP.SAFE_Z:
+        this.PC = aluAdd16(pc0, 3);
+        if (this.F.Z === 1) this.PC = aluAdd16(this.PC, b1 | (b2 << 8));
+        break;
+      case OP.SAFE_NZ:
+        this.PC = aluAdd16(pc0, 3);
+        if (this.F.Z === 0) this.PC = aluAdd16(this.PC, b1 | (b2 << 8));
+        break;
+      case OP.SAFE_C:
+        this.PC = aluAdd16(pc0, 3);
+        if (this.F.C === 1) this.PC = aluAdd16(this.PC, b1 | (b2 << 8));
+        break;
+      case OP.SAFE_NC:
+        this.PC = aluAdd16(pc0, 3);
+        if (this.F.C === 0) this.PC = aluAdd16(this.PC, b1 | (b2 << 8));
+        break;
+      case OP.SAFE_N:
+        this.PC = aluAdd16(pc0, 3);
+        if (this.F.N === 1) this.PC = aluAdd16(this.PC, b1 | (b2 << 8));
+        break;
+      case OP.SAFE_NN:
+        this.PC = aluAdd16(pc0, 3);
+        if (this.F.N === 0) this.PC = aluAdd16(this.PC, b1 | (b2 << 8));
+        break;
+      case OP.SAFE_GT:
+        this.PC = aluAdd16(pc0, 3);
+        if (this.F.C === 0 && this.F.Z === 0) this.PC = aluAdd16(this.PC, b1 | (b2 << 8));
+        break;
+      case OP.SAFE_LE:
+        this.PC = aluAdd16(pc0, 3);
+        if (this.F.C === 1 || this.F.Z === 1) this.PC = aluAdd16(this.PC, b1 | (b2 << 8));
+        break;
+      case OP.SAFE_CALL: {
+        const retPC = aluAdd16(pc0, 3);
+        this.SP = aluSub16(this.SP, 1);
+        this.writeMem(this.SP, (retPC >> 8) & 255);
+        this.SP = aluSub16(this.SP, 1);
+        this.writeMem(this.SP, retPC & 255);
+        this.PC = aluAdd16(retPC, b1 | (b2 << 8));
+        break;
+      }
+      case OP.SAFE_RET: {
+        const lo = this.readMem(this.SP);
+        this.SP = aluAdd16(this.SP, 1);
+        const hi = this.readMem(this.SP);
+        this.SP = aluAdd16(this.SP, 1);
+        this.PC = lo | (hi << 8);
+        break;
+      }
+
+      default:
+        this.halted = true;
+        throw new Error('Illegal opcode 0x' + op.toString(16).padStart(2, '0') + ' at PC=0x' + pc0.toString(16));
+    }
+
+    this.instrCount += 1;
+    this.lastInstrReduces = getReduceCount() - rcBefore;
+    return true;
+  }
+
+  runUntilFrameOrHalt(maxSteps) {
+    const limit = maxSteps || 50000;
+    let steps = 0;
+    while (!this.halted && !this.waitingFrame && steps < limit) {
+      this.step();
+      steps++;
+    }
+    return steps;
+  }
+
+  getConsoleText() {
+    return this.consoleBuf.map(b => String.fromCharCode(b)).join('');
+  }
+}
+
+// ============================================================================
+// Boot ROM (Phase 3 Seat B Tape + Shapes, verified via SHA-256 & REDUCE)
+// ============================================================================
+
+// LIFT: tapes-report.json tapes.B.digit_string, unchanged
+const BOOT_TAPE_B = '311313133333331213323311113001302331112231123333331311223333323203211232113231332333103113323231230313033131303313130112333132121123123301131132011313331113110301311230331301231311031333312331131310130112113321013130333133111121111330103331113213311213033131130132303333133311133131311113331331331103112113230233110331031303332133120311013310301231133313313333113313233113333310313312333321313132213113112331133131333';
+
+// LIFT: run-report.json shapes, unchanged
+const BOOT_SHAPES = [4,4,4,4,4,4,4,4,4,4,4,4,5,4,5,4,4,4,3,3,3,3,3,4,3,4,4,4,6,3,3,2,3,3,3,3,3,3,3,3,2,3,3,2,3,3,2,3,3,2,2,3,3,3,3,3,4,3,3,3,3,2,2,2,3,2,3,2,3,2,2,2,3,2,2,2,2,2,3,2,2,2,2,2,2,2,3,3,3,3,3,2,2,2,2,3,2,2,3,2,3,2,2,2,2,3,2,2,3,2,3,3,2,2,3,3,3,3,3,2,2,3,2,2,2,3,2,2,2,3,2,5,2,2,3,2,3,3,2,2,3,3,2,3,2,2,2,2,2,3,2,3,3,2,2,2,2,2,2,2,2,3,2,2,2,2,3,2,3,3,2,2,2,2,2,2,2,3,2,2,2,2,2,2,2,2,2,2,2,2,3,2,4,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,4];
+
+const BOOT_EXPECTED_TAPE_SHA256   = '46b55a5972404e6003f2c7f6eb85191e6119b16c8c74c8f9df238d84a2467cba';
+const BOOT_EXPECTED_SHAPES_SHA256 = '576ebccba42407c82ca8f872d2ee71869b23c7582f05f13045229a1cb1443860';
+const BOOT_EXPECTED_OUTPUT_SHA256 = '424d6960ebc4c76782ac1700d72ce46040b940d4e2a97761b034ddf9b493fc57';
+
+// LIFT: recompute.js leftPadToQuad, unchanged
+function leftPadToQuad(digits) {
+  if (typeof digits !== 'string' || !/^[0-3]*$/.test(digits)) {
+    throw new Error('Tape must be a string of base-4 digits 0-3.');
+  }
+  const remainder = digits.length % 4;
+  const padCount = remainder === 0 ? 0 : 4 - remainder;
+  return {
+    padCount,
+    aligned: '0'.repeat(padCount) + digits,
+  };
+}
+
+// LIFT: recompute.js chunkQuads, unchanged
+function chunkQuads(aligned) {
+  const quads = [];
+  for (let offset = 0; offset < aligned.length; offset += 4) {
+    quads.push([
+      aligned.charCodeAt(offset) - 48,
+      aligned.charCodeAt(offset + 1) - 48,
+      aligned.charCodeAt(offset + 2) - 48,
+      aligned.charCodeAt(offset + 3) - 48,
+    ]);
+  }
+  return quads;
+}
+
+// LIFT: recompute.js sliceRegisters, unchanged
+function sliceRegisters(quads, shapeList) {
+  if (!Array.isArray(shapeList)) {
+    throw new Error('Shapes must be an array of non-negative integers.');
+  }
+  const regs = [];
+  let pos = 0;
+  for (let idx = 0; idx < shapeList.length && pos < quads.length; idx++) {
+    const capacity = shapeList[idx];
+    if (!Number.isInteger(capacity) || capacity < 0) {
+      throw new Error('Invalid shape at index ' + idx + ': ' + capacity);
+    }
+    const end = Math.min(pos + capacity, quads.length);
+    const body = quads.slice(pos, end);
+    regs.push({
+      expected: capacity,
+      actual: body.length,
+      isPartial: body.length < capacity,
+      body,
+    });
+    pos = end;
+  }
+  return {
+    regs,
+    leftover: quads.length - pos,
+  };
+}
+
+// LIFT: recompute.js encodeMaskBase4, unchanged
+function encodeMaskBase4(bitmask) {
+  if (!Number.isInteger(bitmask) || bitmask < 0 || bitmask > 15) {
+    throw new Error('Mask out of range [0, 15]: ' + bitmask);
+  }
+  const hi = (bitmask >> 2) & 3;
+  const lo = bitmask & 3;
+  return '' + hi + lo;
+}
+
+// Tiny 3x5 bitmap font for Boot ROM screen display (ASCII uppercase + digits)
+const ROM_FONT_3X5 = {
+  '0': [7,5,5,5,7], '1': [2,6,2,2,7], '2': [7,1,7,4,7], '3': [7,1,7,1,7],
+  '4': [5,5,7,1,1], '5': [7,4,7,1,7], '6': [7,4,7,5,7], '7': [7,1,1,2,2],
+  '8': [7,5,7,5,7], '9': [7,5,7,1,7], 'A': [2,5,7,5,5], 'B': [6,5,6,5,6],
+  'C': [3,4,4,4,3], 'D': [6,5,5,5,6], 'E': [7,4,6,4,7], 'F': [7,4,6,4,4],
+  'G': [3,4,5,5,3], 'H': [5,5,7,5,5], 'I': [7,2,2,2,7], 'K': [5,5,6,5,5],
+  'L': [4,4,4,4,7], 'M': [5,7,5,5,5], 'N': [6,5,5,5,5], 'O': [2,5,5,5,2],
+  'P': [6,5,6,4,4], 'R': [6,5,6,5,5], 'S': [3,4,2,1,6], 'T': [7,2,2,2,2],
+  'U': [5,5,5,5,7], 'V': [5,5,5,5,2], 'W': [5,5,5,7,5], 'X': [5,5,2,5,5],
+  'Y': [5,5,2,2,2], 'Z': [7,1,2,4,7], ':': [0,2,0,2,0], '-': [0,0,7,0,0],
+  ' ': [0,0,0,0,0]
+};
+
+function romDrawText(cpu, x, y, text, color) {
+  const s = String(text).toUpperCase();
+  for (let i = 0; i < s.length; i++) {
+    const glyph = ROM_FONT_3X5[s[i]] || ROM_FONT_3X5[' '];
+    for (let row = 0; row < 5; row++) {
+      const bits = glyph[row];
+      for (let col = 0; col < 3; col++) {
+        if ((bits >> (2 - col)) & 1) {
+          const px = x + i * 4 + col;
+          const py = y + row;
+          if (px >= 0 && px < SCREEN_W && py >= 0 && py < SCREEN_H) {
+            cpu.mem[SCREEN_BASE + py * SCREEN_W + px] = color;
+          }
+        }
+      }
+    }
+  }
+}
+
+function runBootROM(cpu, tapeOverride, shapesOverride) {
+  const tape = tapeOverride !== undefined ? tapeOverride : BOOT_TAPE_B;
+  const shapes = shapesOverride !== undefined ? shapesOverride : BOOT_SHAPES;
+
+  // Clear screen buffer
+  cpu.mem.fill(0, SCREEN_BASE, SCREEN_BASE + SCREEN_SIZE);
+  romDrawText(cpu, 6, 6, 'MURRANARY BOOT ROM', 3);
+  romDrawText(cpu, 6, 14, 'VERIFYING TAPE + SHAPES', 1);
+
+  const tapeSha256 = sha256Hex(tape);
+  if (tapeSha256 !== BOOT_EXPECTED_TAPE_SHA256) {
+    romDrawText(cpu, 6, 26, 'TAPE SHA256 REFUSED', 2);
+    return {
+      ok: false,
+      reason: 'tape_sha256_mismatch',
+      tapeSha256,
+      expectedTapeSha256: BOOT_EXPECTED_TAPE_SHA256
+    };
+  }
+
+  const shapesSha256 = sha256Hex(JSON.stringify(shapes));
+  if (shapesSha256 !== BOOT_EXPECTED_SHAPES_SHA256) {
+    romDrawText(cpu, 6, 26, 'SHAPES SHA256 REFUSED', 2);
+    return {
+      ok: false,
+      reason: 'shapes_sha256_mismatch',
+      shapesSha256,
+      expectedShapesSha256: BOOT_EXPECTED_SHAPES_SHA256
+    };
+  }
+
+  const { padCount, aligned } = leftPadToQuad(tape);
+  const quads = chunkQuads(aligned);
+  const { regs } = sliceRegisters(quads, shapes);
+
+  const masks = [];
+  const maskDigits = [];
+
+  for (let i = 0; i < regs.length; i++) {
+    const m = REDUCE(regs[i].body);
+    const md = encodeMaskBase4(m);
+    masks.push(m);
+    maskDigits.push(md);
+
+    // Render each of the 28 output masks onto the 160x120 screen (7 per row x 4 rows)
+    const col = i % 7;
+    const row = Math.floor(i / 7);
+    const bx = 8 + col * 21;
+    const by = 26 + row * 18;
+    // Draw 4-bit visual bar for the mask
+    for (let bit = 0; bit < 4; bit++) {
+      const set = (m & BIT_WEIGHTS[bit]) !== 0;
+      const c = set ? 3 : 1;
+      for (let dy = 0; dy < 5; dy++) {
+        for (let dx = 0; dx < 3; dx++) {
+          cpu.mem[SCREEN_BASE + (by + dy) * SCREEN_W + (bx + bit * 4 + dx)] = c;
+        }
+      }
+    }
+    romDrawText(cpu, bx + 2, by + 7, md, 2);
+  }
+
+  const outputDigitString = maskDigits.join('');
+  const outputSha256 = sha256Hex(outputDigitString);
+  const ok = outputSha256 === BOOT_EXPECTED_OUTPUT_SHA256;
+
+  romDrawText(cpu, 6, 102, ok ? 'ROM OK' : 'ROM MISMATCH', ok ? 3 : 2);
+  romDrawText(cpu, 6, 110, 'SHA ' + outputSha256.slice(0, 16), 1);
+
+  return {
+    ok,
+    reason: ok ? 'ok' : 'output_sha256_mismatch',
+    padCount,
+    registersRun: regs.length,
+    masks,
+    maskDigits,
+    outputDigitString,
+    outputSha256,
+    tapeSha256,
+    shapesSha256
+  };
+}
+
+
+// ============================================================================
+// 03_assembler.js — Murranary Two-Pass Assembler
+// ============================================================================
+
+function parseRegister(tok, lineNum) {
+  const m = /^[Rr]([0-7])$/.exec(tok);
+  if (!m) throw new Error('Line ' + lineNum + ': Expected register R0..R7, got "' + tok + '"');
+  return parseInt(m[1], 10);
+}
+
+function parsePair(tok, lineNum) {
+  const m = /^[Pp]([0-3])$/.exec(tok);
+  if (!m) throw new Error('Line ' + lineNum + ': Expected register pair P0..P3, got "' + tok + '"');
+  return parseInt(m[1], 10);
+}
+
+function splitOperands(str) {
+  const out = [];
+  let cur = '';
+  let inStr = false;
+  let quote = '';
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    if (inStr) {
+      cur += ch;
+      if (ch === '\\' && i + 1 < str.length) {
+        cur += str[++i];
+      } else if (ch === quote) {
+        inStr = false;
+      }
+    } else if (ch === '"' || ch === "'") {
+      inStr = true;
+      quote = ch;
+      cur += ch;
+    } else if (ch === ',') {
+      out.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.trim().length > 0) out.push(cur.trim());
+  return out;
+}
+
+function stripComment(line) {
+  let inStr = false;
+  let quote = '';
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inStr) {
+      if (ch === '\\' && i + 1 < line.length) { i++; continue; }
+      if (ch === quote) inStr = false;
+    } else {
+      if (ch === '"' || ch === "'") { inStr = true; quote = ch; }
+      else if (ch === ';') return line.slice(0, i);
+    }
+  }
+  return line;
+}
+
+function evalAsmAtom(tok, symbols, lineNum) {
+  const s = tok.trim();
+  if (!s) throw new Error('Line ' + lineNum + ': Empty expression');
+  if (s.startsWith('<')) return evalAsmExpr(s.slice(1), symbols, lineNum) & 0xFF;
+  if (s.startsWith('>')) return (evalAsmExpr(s.slice(1), symbols, lineNum) >> 8) & 0xFF;
+  if (/^0[xX][0-9a-fA-F]+$/.test(s)) return parseInt(s, 16);
+  if (/^0[qQ][RNSLrnsl]{4}$/.test(s)) return strToQuyte(s.slice(2));
+  if (/^0[bB][01]+$/.test(s)) return parseInt(s.slice(2), 2);
+  if (/^-?[0-9]+$/.test(s)) return parseInt(s, 10);
+  if (/^'.'$/.test(s)) return s.charCodeAt(1);
+  if (s === "'\\n'") return 10;
+  if (s === "'\\0'") return 0;
+  if (Object.prototype.hasOwnProperty.call(symbols, s)) return symbols[s];
+  throw new Error('Line ' + lineNum + ': Undefined symbol or invalid literal "' + s + '"');
+}
+
+function evalAsmExpr(expr, symbols, lineNum) {
+  const s = expr.trim();
+  // Support simple + and - chains outside quotes
+  let parts = [];
+  let ops = [];
+  let cur = '';
+  let inQuote = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === "'") inQuote = !inQuote;
+    if (!inQuote && (ch === '+' || ch === '-') && cur.trim().length > 0) {
+      parts.push(cur.trim());
+      ops.push(ch);
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  parts.push(cur.trim());
+  let val = evalAsmAtom(parts[0], symbols, lineNum);
+  for (let i = 0; i < ops.length; i++) {
+    const rhs = evalAsmAtom(parts[i + 1], symbols, lineNum);
+    val = ops[i] === '+' ? (val + rhs) : (val - rhs);
+  }
+  return val;
+}
+
+const INSTR_SPEC = {
+  'SAT_OUT':    { op: OP.SAT_OUT,    size: 1, mode: 'none' },
+  'SAT_OUT.N':  { op: OP.SAT_OUT_N,  size: 1, mode: 'none' },
+  'SAT_OUT.F':  { op: OP.SAT_OUT_F,  size: 1, mode: 'none' },
+  'PASS':       { op: OP.PASS,       size: 2, mode: 'rr' },
+  'PASS.I':     { op: OP.PASS_I,     size: 3, mode: 'ri' },
+  'PASS.LD':    { op: OP.PASS_LD,    size: 4, mode: 'ra' },
+  'PASS.ST':    { op: OP.PASS_ST,    size: 4, mode: 'ar' },
+  'PASS.PI':    { op: OP.PASS_PI,    size: 4, mode: 'pa' },
+  'PASS.LDP':   { op: OP.PASS_LDP,   size: 2, mode: 'rp' },
+  'PASS.STP':   { op: OP.PASS_STP,   size: 2, mode: 'pr' },
+  'PASS.LDO':   { op: OP.PASS_LDO,   size: 3, mode: 'rpr' },
+  'PASS.STO':   { op: OP.PASS_STO,   size: 3, mode: 'prr' },
+  'PASS.LDI':   { op: OP.PASS_LDI,   size: 3, mode: 'rpi' },
+  'PASS.STI':   { op: OP.PASS_STI,   size: 3, mode: 'pir' },
+  'PASS.PUSH':  { op: OP.PASS_PUSH,  size: 2, mode: 'r' },
+  'PASS.POP':   { op: OP.PASS_POP,   size: 2, mode: 'r' },
+  'WON':        { op: OP.WON,        size: 2, mode: 'rr' },
+  'WON.C':      { op: OP.WON_C,      size: 2, mode: 'rr' },
+  'WON.I':      { op: OP.WON_I,      size: 3, mode: 'ri' },
+  'WON.P':      { op: OP.WON_P,      size: 2, mode: 'pr' },
+  'WON.PI':     { op: OP.WON_PI,     size: 3, mode: 'pi' },
+  'LOST':       { op: OP.LOST,       size: 2, mode: 'rr' },
+  'LOST.C':     { op: OP.LOST_C,     size: 2, mode: 'rr' },
+  'LOST.I':     { op: OP.LOST_I,     size: 3, mode: 'ri' },
+  'TIED':       { op: OP.TIED,       size: 2, mode: 'rr' },
+  'TIED.I':     { op: OP.TIED_I,     size: 3, mode: 'ri' },
+  'OTHER':      { op: OP.OTHER,      size: 2, mode: 'rr' },
+  'OTHER.I':    { op: OP.OTHER_I,    size: 3, mode: 'ri' },
+  'REFUSED':    { op: OP.REFUSED,    size: 2, mode: 'rr' },
+  'REFUSED.I':  { op: OP.REFUSED_I,  size: 3, mode: 'ri' },
+  'NOT_STATED': { op: OP.NOT_STATED, size: 2, mode: 'r' },
+  'NO_DEC.L':   { op: OP.NO_DEC_L,   size: 2, mode: 'r' },
+  'NO_DEC.R':   { op: OP.NO_DEC_R,   size: 2, mode: 'r' },
+  'NO_DEC.LC':  { op: OP.NO_DEC_LC,  size: 2, mode: 'r' },
+  'NO_DEC.RC':  { op: OP.NO_DEC_RC,  size: 2, mode: 'r' },
+  'FAILED':     { op: OP.FAILED,     size: 2, mode: 'rr' },
+  'FAILED.I':   { op: OP.FAILED_I,   size: 3, mode: 'ri' },
+  'SAFE':       { op: OP.SAFE,       size: 3, mode: 'rel' },
+  'SAFE.Z':     { op: OP.SAFE_Z,     size: 3, mode: 'rel' },
+  'SAFE.NZ':    { op: OP.SAFE_NZ,    size: 3, mode: 'rel' },
+  'SAFE.C':     { op: OP.SAFE_C,     size: 3, mode: 'rel' },
+  'SAFE.NC':    { op: OP.SAFE_NC,    size: 3, mode: 'rel' },
+  'SAFE.N':     { op: OP.SAFE_N,     size: 3, mode: 'rel' },
+  'SAFE.NN':    { op: OP.SAFE_NN,    size: 3, mode: 'rel' },
+  'SAFE.GT':    { op: OP.SAFE_GT,    size: 3, mode: 'rel' },
+  'SAFE.LE':    { op: OP.SAFE_LE,    size: 3, mode: 'rel' },
+  'SAFE.CALL':  { op: OP.SAFE_CALL,  size: 3, mode: 'rel' },
+  'SAFE.RET':   { op: OP.SAFE_RET,   size: 1, mode: 'none' }
+};
+
+function assemble(source) {
+  const lines = source.split(/\r?\n/);
+  const symbols = Object.create(null);
+  const parsed = [];
+  let pc = 0;
+  let origin = 0;
+  let originSet = false;
+
+  // Pass 1: collect labels, constants, and instruction sizes
+  for (let i = 0; i < lines.length; i++) {
+    const lineNum = i + 1;
+    let raw = stripComment(lines[i]).trim();
+    if (!raw) continue;
+
+    // Handle label prefix(es)
+    while (true) {
+      const lm = /^([A-Za-z_][A-Za-z0-9_]*):(.*)$/.exec(raw);
+      if (!lm) break;
+      const lbl = lm[1];
+      if (Object.prototype.hasOwnProperty.call(symbols, lbl)) {
+        throw new Error('Line ' + lineNum + ': Duplicate label "' + lbl + '"');
+      }
+      symbols[lbl] = pc;
+      raw = lm[2].trim();
+    }
+    if (!raw) continue;
+
+    // Constant assignment: NAME = EXPR or .const NAME = EXPR
+    const cm = /^(?:\.const\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$/.exec(raw);
+    if (cm) {
+      symbols[cm[1]] = evalAsmExpr(cm[2], symbols, lineNum);
+      continue;
+    }
+
+    // Split mnemonic/directive and rest
+    const sp = /^(\.?[A-Za-z_][A-Za-z0-9_.]*)\s*(.*)$/.exec(raw);
+    if (!sp) throw new Error('Line ' + lineNum + ': Syntax error: "' + raw + '"');
+    const head = sp[1];
+    const rest = sp[2].trim();
+    const headLower = head.toLowerCase();
+
+    if (headLower === '.org') {
+      const addr = evalAsmExpr(rest, symbols, lineNum) & 0xFFFF;
+      if (!originSet && parsed.length === 0) {
+        origin = addr;
+        originSet = true;
+      }
+      parsed.push({ kind: 'org', addr, lineNum });
+      pc = addr;
+      continue;
+    }
+    if (headLower === '.byte' || headLower === '.quyte') {
+      const ops = splitOperands(rest);
+      if (ops.length === 0) throw new Error('Line ' + lineNum + ': ' + head + ' requires at least one operand');
+      let size = 0;
+      for (const op of ops) {
+        if (op.startsWith('"') && op.endsWith('"')) {
+          size += JSON.parse(op).length;
+        } else {
+          size += 1;
+        }
+      }
+      parsed.push({ kind: 'byte', ops, pc, size, lineNum });
+      pc = (pc + size) & 0xFFFF;
+      continue;
+    }
+    if (headLower === '.word') {
+      const ops = splitOperands(rest);
+      if (ops.length === 0) throw new Error('Line ' + lineNum + ': .word requires at least one operand');
+      const size = ops.length * 2;
+      parsed.push({ kind: 'word', ops, pc, size, lineNum });
+      pc = (pc + size) & 0xFFFF;
+      continue;
+    }
+    if (headLower === '.space') {
+      const n = evalAsmExpr(rest, symbols, lineNum);
+      if (n < 0 || n > 32768) throw new Error('Line ' + lineNum + ': Invalid .space size ' + n);
+      parsed.push({ kind: 'space', count: n, pc, size: n, lineNum });
+      pc = (pc + n) & 0xFFFF;
+      continue;
+    }
+
+    const mnem = head.toUpperCase();
+    const spec = INSTR_SPEC[mnem];
+    if (!spec) {
+      throw new Error('Line ' + lineNum + ': Unknown mnemonic "' + head + '"');
+    }
+    const ops = rest.length > 0 ? splitOperands(rest) : [];
+    parsed.push({ kind: 'instr', mnem, spec, ops, pc, size: spec.size, lineNum });
+    pc = (pc + spec.size) & 0xFFFF;
+  }
+
+  // Pass 2: emit bytes
+  const endAddr = pc;
+  const outBuf = [];
+  const lineMap = Object.create(null);
+  let curAddr = origin;
+
+  function emitByte(b) {
+    outBuf.push(b & 255);
+    curAddr++;
+  }
+
+  for (const item of parsed) {
+    const ln = item.lineNum;
+    if (item.kind === 'org') {
+      if (item.addr < curAddr) throw new Error('Line ' + ln + ': .org moves backwards');
+      while (curAddr < item.addr) emitByte(0);
+      continue;
+    }
+    lineMap[item.pc] = ln;
+    if (item.kind === 'space') {
+      for (let k = 0; k < item.count; k++) emitByte(0);
+      continue;
+    }
+    if (item.kind === 'byte') {
+      for (const op of item.ops) {
+        if (op.startsWith('"') && op.endsWith('"')) {
+          const str = JSON.parse(op);
+          for (let k = 0; k < str.length; k++) emitByte(str.charCodeAt(k));
+        } else {
+          emitByte(evalAsmExpr(op, symbols, ln) & 255);
+        }
+      }
+      continue;
+    }
+    if (item.kind === 'word') {
+      for (const op of item.ops) {
+        const w = evalAsmExpr(op, symbols, ln) & 0xFFFF;
+        emitByte(w & 255);
+        emitByte((w >> 8) & 255);
+      }
+      continue;
+    }
+
+    const { spec, ops, mnem } = item;
+    const expect = (n) => {
+      if (ops.length !== n) throw new Error('Line ' + ln + ': ' + mnem + ' expects ' + n + ' operand(s), got ' + ops.length);
+    };
+
+    emitByte(spec.op);
+    switch (spec.mode) {
+      case 'none':
+        expect(0);
+        break;
+      case 'r':
+        expect(1);
+        emitByte(parseRegister(ops[0], ln));
+        break;
+      case 'rr':
+        expect(2);
+        emitByte((parseRegister(ops[0], ln) << 4) | parseRegister(ops[1], ln));
+        break;
+      case 'ri':
+        expect(2);
+        emitByte(parseRegister(ops[0], ln));
+        emitByte(evalAsmExpr(ops[1], symbols, ln) & 255);
+        break;
+      case 'ra': {
+        expect(2);
+        const r = parseRegister(ops[0], ln);
+        const a = evalAsmExpr(ops[1], symbols, ln) & 0xFFFF;
+        emitByte(r);
+        emitByte(a & 255);
+        emitByte((a >> 8) & 255);
+        break;
+      }
+      case 'ar': {
+        expect(2);
+        const a = evalAsmExpr(ops[0], symbols, ln) & 0xFFFF;
+        const r = parseRegister(ops[1], ln);
+        emitByte(r);
+        emitByte(a & 255);
+        emitByte((a >> 8) & 255);
+        break;
+      }
+      case 'pa': {
+        expect(2);
+        const p = parsePair(ops[0], ln);
+        const a = evalAsmExpr(ops[1], symbols, ln) & 0xFFFF;
+        emitByte(p);
+        emitByte(a & 255);
+        emitByte((a >> 8) & 255);
+        break;
+      }
+      case 'rp':
+        expect(2);
+        emitByte((parseRegister(ops[0], ln) << 4) | parsePair(ops[1], ln));
+        break;
+      case 'pr':
+        expect(2);
+        emitByte((parsePair(ops[0], ln) << 4) | parseRegister(ops[1], ln));
+        break;
+      case 'pi':
+        expect(2);
+        emitByte(parsePair(ops[0], ln));
+        emitByte(evalAsmExpr(ops[1], symbols, ln) & 255);
+        break;
+      case 'rpr':
+        expect(3);
+        emitByte((parseRegister(ops[0], ln) << 4) | parsePair(ops[1], ln));
+        emitByte(parseRegister(ops[2], ln));
+        break;
+      case 'prr':
+        expect(3);
+        emitByte((parsePair(ops[0], ln) << 4) | parseRegister(ops[1], ln));
+        emitByte(parseRegister(ops[2], ln));
+        break;
+      case 'rpi':
+        expect(3);
+        emitByte((parseRegister(ops[0], ln) << 4) | parsePair(ops[1], ln));
+        emitByte(evalAsmExpr(ops[2], symbols, ln) & 255);
+        break;
+      case 'pir':
+        expect(3);
+        emitByte((parsePair(ops[0], ln) << 4) | parseRegister(ops[2], ln));
+        emitByte(evalAsmExpr(ops[1], symbols, ln) & 255);
+        break;
+      case 'rel': {
+        expect(1);
+        const target = evalAsmExpr(ops[0], symbols, ln) & 0xFFFF;
+        const nextPC = (item.pc + spec.size) & 0xFFFF;
+        const rel16 = (target - nextPC) & 0xFFFF;
+        emitByte(rel16 & 255);
+        emitByte((rel16 >> 8) & 255);
+        break;
+      }
+      default:
+        throw new Error('Line ' + ln + ': Internal assembler mode error: ' + spec.mode);
+    }
+  }
+
+  return {
+    bytes: new Uint8Array(outBuf),
+    symbols,
+    lineMap,
+    origin,
+    endAddr
+  };
+}
+
+
+// ============================================================================
+// 04_safepass_compiler.js — SafePass Structured Language Compiler -> Assembly
+// ============================================================================
+
+const SP_KEYWORDS = new Set([
+  'passed', 'tied', 'won', 'sat_out', 'safe', 'other',
+  'no_decision', 'refused', 'failed'
+]);
+
+function tokenizeSafePass(src) {
+  const tokens = [];
+  let i = 0;
+  let line = 1;
+  const len = src.length;
+
+  while (i < len) {
+    const ch = src[i];
+    if (ch === '\n') { line++; i++; continue; }
+    if (ch === ' ' || ch === '\t' || ch === '\r') { i++; continue; }
+    // Line comments // or ;
+    if ((ch === '/' && src[i + 1] === '/') || ch === ';') {
+      if (ch === '/' && src[i + 1] === '/') {
+        while (i < len && src[i] !== '\n') i++;
+        continue;
+      }
+      // ';' is statement terminator in SafePass
+    }
+    if (ch === '/' && src[i + 1] === '*') {
+      i += 2;
+      while (i < len && !(src[i] === '*' && src[i + 1] === '/')) {
+        if (src[i] === '\n') line++;
+        i++;
+      }
+      if (i >= len) throw new Error('Line ' + line + ': Unterminated block comment');
+      i += 2;
+      continue;
+    }
+
+    // Two-character operators
+    const two = src.slice(i, i + 2);
+    if (two === '==' || two === '!=' || two === '<=' || two === '>=' || two === '<<' || two === '>>') {
+      tokens.push({ type: 'op', val: two, line });
+      i += 2;
+      continue;
+    }
+
+    // Single-character punctuation & operators
+    if ('+-&|^~!<>=(){}[],;'.indexOf(ch) >= 0) {
+      tokens.push({ type: 'punc', val: ch, line });
+      i++;
+      continue;
+    }
+
+    // Character literal
+    if (ch === "'") {
+      if (i + 2 < len && src[i + 1] === '\\' && src[i + 3] === "'") {
+        const esc = src[i + 2];
+        const code = esc === 'n' ? 10 : esc === '0' ? 0 : esc.charCodeAt(0);
+        tokens.push({ type: 'num', val: code, line });
+        i += 4;
+        continue;
+      }
+      if (i + 2 < len && src[i + 2] === "'") {
+        tokens.push({ type: 'num', val: src.charCodeAt(i + 1), line });
+        i += 3;
+        continue;
+      }
+      throw new Error('Line ' + line + ': Invalid character literal');
+    }
+
+    // Numbers: 0xHEX, 0qQUAIT, decimal
+    if (ch >= '0' && ch <= '9') {
+      let start = i;
+      if (ch === '0' && (src[i + 1] === 'x' || src[i + 1] === 'X')) {
+        i += 2;
+        while (i < len && /[0-9a-fA-F]/.test(src[i])) i++;
+        tokens.push({ type: 'num', val: parseInt(src.slice(start, i), 16), line });
+        continue;
+      }
+      if (ch === '0' && (src[i + 1] === 'q' || src[i + 1] === 'Q')) {
+        i += 2;
+        const qStart = i;
+        while (i < len && /[RNSLrnsl]/.test(src[i])) i++;
+        const qStr = src.slice(qStart, i);
+        if (qStr.length !== 4) throw new Error('Line ' + line + ': Quait literal must have 4 letters, got "' + qStr + '"');
+        tokens.push({ type: 'num', val: strToQuyte(qStr), line });
+        continue;
+      }
+      while (i < len && src[i] >= '0' && src[i] <= '9') i++;
+      tokens.push({ type: 'num', val: parseInt(src.slice(start, i), 10), line });
+      continue;
+    }
+
+    // Identifiers and keywords
+    if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === '_') {
+      let start = i;
+      while (i < len && /[A-Za-z0-9_]/.test(src[i])) i++;
+      const word = src.slice(start, i);
+      tokens.push({ type: SP_KEYWORDS.has(word) ? 'kw' : 'id', val: word, line });
+      continue;
+    }
+
+    throw new Error('Line ' + line + ': Unexpected character "' + ch + '"');
+  }
+  tokens.push({ type: 'eof', val: '', line });
+  return tokens;
+}
+
+function compileSafePass(src) {
+  const tokens = tokenizeSafePass(src);
+  let pos = 0;
+
+  function peek(offset) { return tokens[Math.min(pos + (offset || 0), tokens.length - 1)]; }
+  function next() { return tokens[pos++]; }
+  function expect(type, val) {
+    const t = peek();
+    if (t.type !== type || (val !== undefined && t.val !== val)) {
+      throw new Error('Line ' + t.line + ': Expected ' + (val !== undefined ? '"' + val + '"' : type) + ', got "' + t.val + '"');
+    }
+    return next();
+  }
+  function match(type, val) {
+    const t = peek();
+    if (t.type === type && (val === undefined || t.val === val)) {
+      pos++;
+      return true;
+    }
+    return false;
+  }
+
+  // --- Parser ---
+  const consts = Object.create(null);
+  const constArrays = []; // { name, values, line }
+  const globals = [];     // { name, size, initExpr, isArray, line }
+  const funcs = [];       // { name, params, body, line }
+
+  function parseConstExpr() {
+    let neg = false;
+    if (match('punc', '-')) neg = true;
+    const t = peek();
+    let v;
+    if (t.type === 'num') { next(); v = t.val; }
+    else if (t.type === 'id' && Object.prototype.hasOwnProperty.call(consts, t.val)) {
+      next(); v = consts[t.val];
+    } else {
+      throw new Error('Line ' + t.line + ': Expected constant value, got "' + t.val + '"');
+    }
+    return neg ? (-v) : v;
+  }
+
+  function parseExpr() { return parseBitOr(); }
+  function parseBitOr() {
+    let left = parseBitXor();
+    while (match('punc', '|')) left = { kind: 'bin', op: '|', left, right: parseBitXor(), line: peek().line };
+    return left;
+  }
+  function parseBitXor() {
+    let left = parseBitAnd();
+    while (match('punc', '^')) left = { kind: 'bin', op: '^', left, right: parseBitAnd(), line: peek().line };
+    return left;
+  }
+  function parseBitAnd() {
+    let left = parseEq();
+    while (match('punc', '&')) left = { kind: 'bin', op: '&', left, right: parseEq(), line: peek().line };
+    return left;
+  }
+  function parseEq() {
+    let left = parseRel();
+    while (peek().type === 'op' && (peek().val === '==' || peek().val === '!=')) {
+      const op = next().val;
+      left = { kind: 'bin', op, left, right: parseRel(), line: peek().line };
+    }
+    return left;
+  }
+  function parseRel() {
+    let left = parseShift();
+    while ((peek().type === 'punc' && (peek().val === '<' || peek().val === '>')) ||
+           (peek().type === 'op' && (peek().val === '<=' || peek().val === '>='))) {
+      const op = next().val;
+      left = { kind: 'bin', op, left, right: parseShift(), line: peek().line };
+    }
+    return left;
+  }
+  function parseShift() {
+    let left = parseAdd();
+    while (peek().type === 'op' && (peek().val === '<<' || peek().val === '>>')) {
+      const op = next().val;
+      left = { kind: 'bin', op, left, right: parseAdd(), line: peek().line };
+    }
+    return left;
+  }
+  function parseAdd() {
+    let left = parseUnary();
+    while (peek().type === 'punc' && (peek().val === '+' || peek().val === '-')) {
+      const op = next().val;
+      left = { kind: 'bin', op, left, right: parseUnary(), line: peek().line };
+    }
+    return left;
+  }
+  function parseUnary() {
+    const t = peek();
+    if (t.type === 'punc' && (t.val === '~' || t.val === '-' || t.val === '!')) {
+      next();
+      return { kind: 'unary', op: t.val, arg: parseUnary(), line: t.line };
+    }
+    return parsePrimary();
+  }
+  function parsePrimary() {
+    const t = peek();
+    if (t.type === 'num') {
+      next();
+      return { kind: 'num', val: t.val, line: t.line };
+    }
+    if (match('punc', '(')) {
+      const e = parseExpr();
+      expect('punc', ')');
+      return e;
+    }
+    if (t.type === 'id') {
+      next();
+      if (match('punc', '(')) {
+        const args = [];
+        if (!match('punc', ')')) {
+          do { args.push(parseExpr()); } while (match('punc', ','));
+          expect('punc', ')');
+        }
+        return { kind: 'call', name: t.val, args, line: t.line };
+      }
+      if (match('punc', '[')) {
+        const idx = parseExpr();
+        expect('punc', ']');
+        return { kind: 'index', name: t.val, idx, line: t.line };
+      }
+      return { kind: 'var', name: t.val, line: t.line };
+    }
+    throw new Error('Line ' + t.line + ': Unexpected token "' + t.val + '" in expression');
+  }
+
+  function parseBlock() {
+    expect('punc', '{');
+    const stmts = [];
+    while (!match('punc', '}')) {
+      if (peek().type === 'eof') throw new Error('Line ' + peek().line + ': Unclosed block "{"');
+      stmts.push(parseStmt());
+    }
+    return stmts;
+  }
+
+  function parseStmt() {
+    const t = peek();
+    if (t.type === 'kw' && t.val === 'passed') {
+      next();
+      const nameTok = expect('id');
+      let init = null;
+      if (match('punc', '=')) init = parseExpr();
+      expect('punc', ';');
+      return { kind: 'local', name: nameTok.val, init, line: t.line };
+    }
+    if (t.type === 'kw' && t.val === 'safe') {
+      next();
+      expect('punc', '(');
+      const cond = parseExpr();
+      expect('punc', ')');
+      const thenBody = parseBlock();
+      let elseBody = null;
+      if (match('kw', 'other')) {
+        if (peek().type === 'kw' && peek().val === 'safe') {
+          elseBody = [parseStmt()];
+        } else {
+          elseBody = parseBlock();
+        }
+      }
+      return { kind: 'if', cond, thenBody, elseBody, line: t.line };
+    }
+    if (t.type === 'kw' && t.val === 'no_decision') {
+      next();
+      expect('punc', '(');
+      const cond = parseExpr();
+      expect('punc', ')');
+      const body = parseBlock();
+      return { kind: 'while', cond, body, line: t.line };
+    }
+    if (t.type === 'kw' && t.val === 'sat_out') {
+      next();
+      let expr = null;
+      if (!match('punc', ';')) {
+        expr = parseExpr();
+        expect('punc', ';');
+      }
+      return { kind: 'return', expr, line: t.line };
+    }
+    if (t.type === 'kw' && t.val === 'refused') {
+      next();
+      expect('punc', ';');
+      return { kind: 'break', line: t.line };
+    }
+    if (t.type === 'kw' && t.val === 'failed') {
+      next();
+      expect('punc', ';');
+      return { kind: 'continue', line: t.line };
+    }
+    if (t.type === 'id') {
+      // Assignment, array assignment, or call
+      const nameTok = next();
+      if (match('punc', '=')) {
+        const val = parseExpr();
+        expect('punc', ';');
+        return { kind: 'assign', name: nameTok.val, val, line: nameTok.line };
+      }
+      if (match('punc', '[')) {
+        const idx = parseExpr();
+        expect('punc', ']');
+        expect('punc', '=');
+        const val = parseExpr();
+        expect('punc', ';');
+        return { kind: 'arr_assign', name: nameTok.val, idx, val, line: nameTok.line };
+      }
+      if (match('punc', '(')) {
+        const args = [];
+        if (!match('punc', ')')) {
+          do { args.push(parseExpr()); } while (match('punc', ','));
+          expect('punc', ')');
+        }
+        expect('punc', ';');
+        return { kind: 'call_stmt', name: nameTok.val, args, line: nameTok.line };
+      }
+      throw new Error('Line ' + nameTok.line + ': Expected "=", "[", or "(" after "' + nameTok.val + '"');
+    }
+    throw new Error('Line ' + t.line + ': Unexpected token "' + t.val + '" in statement');
+  }
+
+  // Top-level declarations
+  while (peek().type !== 'eof') {
+    const t = peek();
+    if (t.type === 'kw' && t.val === 'tied') {
+      next();
+      const nameTok = expect('id');
+      if (match('punc', '[')) {
+        expect('punc', ']');
+        expect('punc', '=');
+        expect('punc', '{');
+        const values = [];
+        if (!match('punc', '}')) {
+          do { values.push(parseConstExpr() & 255); } while (match('punc', ','));
+          expect('punc', '}');
+        }
+        expect('punc', ';');
+        constArrays.push({ name: nameTok.val, values, line: nameTok.line });
+      } else {
+        expect('punc', '=');
+        const val = parseConstExpr();
+        expect('punc', ';');
+        consts[nameTok.val] = val;
+      }
+    } else if (t.type === 'kw' && t.val === 'passed') {
+      next();
+      const nameTok = expect('id');
+      if (match('punc', '[')) {
+        const sz = parseConstExpr();
+        expect('punc', ']');
+        expect('punc', ';');
+        if (sz <= 0 || sz > 4096) throw new Error('Line ' + nameTok.line + ': Invalid array size ' + sz);
+        globals.push({ name: nameTok.val, size: sz, isArray: true, initExpr: null, line: nameTok.line });
+      } else {
+        let initExpr = null;
+        if (match('punc', '=')) initExpr = parseExpr();
+        expect('punc', ';');
+        globals.push({ name: nameTok.val, size: 1, isArray: false, initExpr, line: nameTok.line });
+      }
+    } else if (t.type === 'kw' && t.val === 'won') {
+      next();
+      const nameTok = expect('id');
+      expect('punc', '(');
+      const params = [];
+      if (!match('punc', ')')) {
+        do { params.push(expect('id').val); } while (match('punc', ','));
+        expect('punc', ')');
+      }
+      const body = parseBlock();
+      funcs.push({ name: nameTok.val, params, body, line: nameTok.line });
+    } else {
+      throw new Error('Line ' + t.line + ': Expected top-level declaration (tied, passed, won), got "' + t.val + '"');
+    }
+  }
+
+  // --- Code Generation ---
+  const asm = [];
+  let labelCounter = 0;
+  function newLabel(prefix) { return '__' + prefix + '_' + (labelCounter++); }
+
+  const globalMap = Object.create(null);
+  const constArrMap = Object.create(null);
+  const funcMap = Object.create(null);
+  for (const f of funcs) {
+    if (funcMap[f.name]) throw new Error('Line ' + f.line + ': Duplicate function "' + f.name + '"');
+    funcMap[f.name] = f;
+  }
+  if (!funcMap['main']) {
+    throw new Error('Line 1: SafePass program must define a "won main()" function');
+  }
+
+  // Allocate RAM addresses starting at 0x8000
+  let ramPtr = 0x8000;
+  function allocRam(size) {
+    const a = ramPtr;
+    ramPtr += size;
+    if (ramPtr > 0x9FFF) throw new Error('Out of SafePass RAM (exceeded 0x9FFF)');
+    return a;
+  }
+
+  for (const g of globals) {
+    if (globalMap[g.name] || Object.prototype.hasOwnProperty.call(consts, g.name)) {
+      throw new Error('Line ' + g.line + ': Duplicate global "' + g.name + '"');
+    }
+    const addr = allocRam(g.size);
+    globalMap[g.name] = { addr, isArray: g.isArray, size: g.size };
+  }
+  for (const ca of constArrays) {
+    if (constArrMap[ca.name] || globalMap[ca.name]) {
+      throw new Error('Line ' + ca.line + ': Duplicate constant array "' + ca.name + '"');
+    }
+    constArrMap[ca.name] = { label: '__carr_' + ca.name, len: ca.values.length };
+  }
+
+  // Allocate per-function param & local slots in RAM
+  const funcLocals = Object.create(null);
+  for (const f of funcs) {
+    const locals = Object.create(null);
+    for (const p of f.params) {
+      locals[p] = allocRam(1);
+    }
+    function scanLocals(stmts) {
+      for (const s of stmts) {
+        if (s.kind === 'local') {
+          if (!Object.prototype.hasOwnProperty.call(locals, s.name)) {
+            locals[s.name] = allocRam(1);
+          }
+        } else if (s.kind === 'if') {
+          scanLocals(s.thenBody);
+          if (s.elseBody) scanLocals(s.elseBody);
+        } else if (s.kind === 'while') {
+          scanLocals(s.body);
+        }
+      }
+    }
+    scanLocals(f.body);
+    funcLocals[f.name] = locals;
+  }
+
+  // Emit header & startup
+  asm.push('; Compiled by SafePass Compiler');
+  asm.push('.org 0x0000');
+  // Emit global variable symbols for readability
+  for (const g of globals) {
+    asm.push('.const g_' + g.name + ' = 0x' + globalMap[g.name].addr.toString(16));
+  }
+  asm.push('__start:');
+  // Initialize globals with initializers
+  for (const g of globals) {
+    if (!g.isArray && g.initExpr) {
+      emitExpr(g.initExpr, Object.create(null));
+      asm.push('  PASS.ST 0x' + globalMap[g.name].addr.toString(16) + ', R0');
+    }
+  }
+  asm.push('  SAFE.CALL fn_main');
+  asm.push('  SAT_OUT');
+
+  // Helper: resolve variable address
+  function resolveVar(name, locals, line) {
+    if (Object.prototype.hasOwnProperty.call(locals, name)) return { kind: 'ram', addr: locals[name] };
+    if (globalMap[name]) {
+      if (globalMap[name].isArray) throw new Error('Line ' + line + ': Array "' + name + '" used without index');
+      return { kind: 'ram', addr: globalMap[name].addr };
+    }
+    if (Object.prototype.hasOwnProperty.call(consts, name)) return { kind: 'const', val: consts[name] };
+    throw new Error('Line ' + line + ': Undeclared identifier "' + name + '"');
+  }
+
+  function resolveArray(name, line) {
+    if (globalMap[name] && globalMap[name].isArray) return { kind: 'ram', addr: '0x' + globalMap[name].addr.toString(16) };
+    if (constArrMap[name]) return { kind: 'rom', addr: constArrMap[name].label };
+    throw new Error('Line ' + line + ': "' + name + '" is not an array');
+  }
+
+  // Helper: try constant folding
+  function tryConst(node) {
+    if (node.kind === 'num') return node.val;
+    if (node.kind === 'var' && Object.prototype.hasOwnProperty.call(consts, node.name)) return consts[node.name];
+    return null;
+  }
+
+  // Emit expression -> result in R0
+  function emitExpr(node, locals) {
+    if (node.kind === 'num') {
+      asm.push('  PASS.I R0, ' + (node.val & 255));
+      return;
+    }
+    if (node.kind === 'var') {
+      const v = resolveVar(node.name, locals, node.line);
+      if (v.kind === 'const') asm.push('  PASS.I R0, ' + (v.val & 255));
+      else asm.push('  PASS.LD R0, 0x' + v.addr.toString(16));
+      return;
+    }
+    if (node.kind === 'index') {
+      const arr = resolveArray(node.name, node.line);
+      emitExpr(node.idx, locals);
+      asm.push('  PASS R2, R0');
+      asm.push('  PASS.PI P0, ' + arr.addr);
+      asm.push('  PASS.LDO R0, P0, R2');
+      return;
+    }
+    if (node.kind === 'unary') {
+      emitExpr(node.arg, locals);
+      if (node.op === '~') {
+        asm.push('  NOT_STATED R0');
+      } else if (node.op === '-') {
+        asm.push('  PASS R1, R0');
+        asm.push('  PASS.I R0, 0');
+        asm.push('  LOST R0, R1');
+      } else if (node.op === '!') {
+        const lTrue = newLabel('not_t');
+        const lEnd = newLabel('not_e');
+        asm.push('  FAILED.I R0, 0');
+        asm.push('  SAFE.Z ' + lTrue);
+        asm.push('  PASS.I R0, 0');
+        asm.push('  SAFE ' + lEnd);
+        asm.push(lTrue + ':');
+        asm.push('  PASS.I R0, 1');
+        asm.push(lEnd + ':');
+      }
+      return;
+    }
+    if (node.kind === 'call') {
+      emitCall(node.name, node.args, locals, node.line);
+      return;
+    }
+    if (node.kind === 'bin') {
+      const cRight = tryConst(node.right);
+      // Fast paths for constant RHS
+      if (cRight !== null && (node.op === '+' || node.op === '-' || node.op === '&' || node.op === '|' || node.op === '^')) {
+        emitExpr(node.left, locals);
+        const imm = cRight & 255;
+        if (node.op === '+') asm.push('  WON.I R0, ' + imm);
+        else if (node.op === '-') asm.push('  LOST.I R0, ' + imm);
+        else if (node.op === '&') asm.push('  TIED.I R0, ' + imm);
+        else if (node.op === '|') asm.push('  OTHER.I R0, ' + imm);
+        else if (node.op === '^') asm.push('  REFUSED.I R0, ' + imm);
+        return;
+      }
+      if (cRight !== null && (node.op === '<<' || node.op === '>>')) {
+        emitExpr(node.left, locals);
+        const cnt = Math.min(8, Math.max(0, cRight));
+        const mnem = node.op === '<<' ? 'NO_DEC.L R0' : 'NO_DEC.R R0';
+        for (let k = 0; k < cnt; k++) asm.push('  ' + mnem);
+        return;
+      }
+      if (cRight !== null && (node.op === '==' || node.op === '!=' || node.op === '<' || node.op === '>' || node.op === '<=' || node.op === '>=')) {
+        emitExpr(node.left, locals);
+        asm.push('  FAILED.I R0, ' + (cRight & 255));
+        emitCmpResult(node.op);
+        return;
+      }
+
+      // General binary op: eval left, push R0, eval right -> R1, pop left -> R0
+      emitExpr(node.left, locals);
+      asm.push('  PASS.PUSH R0');
+      emitExpr(node.right, locals);
+      asm.push('  PASS R1, R0');
+      asm.push('  PASS.POP R0');
+
+      if (node.op === '+') asm.push('  WON R0, R1');
+      else if (node.op === '-') asm.push('  LOST R0, R1');
+      else if (node.op === '&') asm.push('  TIED R0, R1');
+      else if (node.op === '|') asm.push('  OTHER R0, R1');
+      else if (node.op === '^') asm.push('  REFUSED R0, R1');
+      else if (node.op === '<<' || node.op === '>>') {
+        const lLoop = newLabel('sh_lp');
+        const lDone = newLabel('sh_dn');
+        const mnem = node.op === '<<' ? 'NO_DEC.L R0' : 'NO_DEC.R R0';
+        asm.push(lLoop + ':');
+        asm.push('  FAILED.I R1, 0');
+        asm.push('  SAFE.Z ' + lDone);
+        asm.push('  ' + mnem);
+        asm.push('  LOST.I R1, 1');
+        asm.push('  SAFE ' + lLoop);
+        asm.push(lDone + ':');
+      } else {
+        asm.push('  FAILED R0, R1');
+        emitCmpResult(node.op);
+      }
+      return;
+    }
+    throw new Error('Line ' + node.line + ': Unsupported expression node ' + node.kind);
+  }
+
+  function emitCmpResult(op) {
+    const lTrue = newLabel('cmp_t');
+    const lEnd = newLabel('cmp_e');
+    const br = {
+      '==': 'SAFE.Z',
+      '!=': 'SAFE.NZ',
+      '<':  'SAFE.C',
+      '>=': 'SAFE.NC',
+      '>':  'SAFE.GT',
+      '<=': 'SAFE.LE'
+    }[op];
+    asm.push('  ' + br + ' ' + lTrue);
+    asm.push('  PASS.I R0, 0');
+    asm.push('  SAFE ' + lEnd);
+    asm.push(lTrue + ':');
+    asm.push('  PASS.I R0, 1');
+    asm.push(lEnd + ':');
+  }
+
+  function emitCall(name, args, locals, line) {
+    // Built-in intrinsics (named from codebook labels)
+    if (name === 'not_stated') {
+      if (args.length === 1) {
+        const cAddr = tryConst(args[0]);
+        if (cAddr === null) throw new Error('Line ' + line + ': 1-arg not_stated(addr) requires a 16-bit constant');
+        asm.push('  PASS.LD R0, 0x' + (cAddr & 0xFFFF).toString(16));
+        return;
+      }
+      if (args.length === 2) {
+        emitExpr(args[0], locals); // hi
+        asm.push('  PASS.PUSH R0');
+        emitExpr(args[1], locals); // lo -> R0
+        asm.push('  PASS.POP R1'); // hi -> R1, P0 = R0:R1
+        asm.push('  PASS.LDP R0, P0');
+        return;
+      }
+      throw new Error('Line ' + line + ': not_stated expects 1 or 2 args');
+    }
+    if (name === 'lost') {
+      if (args.length === 2) {
+        const cAddr = tryConst(args[0]);
+        if (cAddr === null) throw new Error('Line ' + line + ': 2-arg lost(addr, val) requires a 16-bit constant');
+        emitExpr(args[1], locals);
+        asm.push('  PASS.ST 0x' + (cAddr & 0xFFFF).toString(16) + ', R0');
+        return;
+      }
+      if (args.length === 3) {
+        emitExpr(args[0], locals); // hi
+        asm.push('  PASS.PUSH R0');
+        emitExpr(args[1], locals); // lo
+        asm.push('  PASS.PUSH R0');
+        emitExpr(args[2], locals); // val -> R2
+        asm.push('  PASS R2, R0');
+        asm.push('  PASS.POP R0'); // lo
+        asm.push('  PASS.POP R1'); // hi
+        asm.push('  PASS.STP P0, R2');
+        return;
+      }
+      throw new Error('Line ' + line + ': lost expects 2 or 3 args');
+    }
+    if (name === 'lost_off') {
+      // lost_off(hi, lo, offset8, val) -> mem[(hi<<8)|lo + offset8] = val
+      if (args.length !== 4) throw new Error('Line ' + line + ': lost_off expects 4 args (hi, lo, off, val)');
+      emitExpr(args[0], locals); asm.push('  PASS.PUSH R0');
+      emitExpr(args[1], locals); asm.push('  PASS.PUSH R0');
+      emitExpr(args[2], locals); asm.push('  PASS.PUSH R0');
+      emitExpr(args[3], locals); asm.push('  PASS R3, R0');
+      asm.push('  PASS.POP R2'); // off
+      asm.push('  PASS.POP R0'); // lo
+      asm.push('  PASS.POP R1'); // hi
+      asm.push('  PASS.STO P0, R2, R3');
+      return;
+    }
+    if (name === 'passed_out') {
+      if (args.length !== 1) throw new Error('Line ' + line + ': passed_out expects 1 arg');
+      emitExpr(args[0], locals);
+      asm.push('  PASS.ST 0xAF0C, R0');
+      return;
+    }
+    if (name === 'sat_out_frame') {
+      if (args.length !== 0) throw new Error('Line ' + line + ': sat_out_frame expects 0 args');
+      asm.push('  SAT_OUT.F');
+      return;
+    }
+    if (name === 'sat_out_halt') {
+      if (args.length !== 0) throw new Error('Line ' + line + ': sat_out_halt expects 0 args');
+      asm.push('  SAT_OUT');
+      return;
+    }
+
+    const fn = funcMap[name];
+    if (!fn) throw new Error('Line ' + line + ': Undeclared function "' + name + '"');
+    if (args.length !== fn.params.length) {
+      throw new Error('Line ' + line + ': Function "' + name + '" expects ' + fn.params.length + ' arg(s), got ' + args.length);
+    }
+    const targetLocals = funcLocals[name];
+    // Evaluate all args onto stack first (in case an arg calls another function)
+    for (let k = 0; k < args.length; k++) {
+      emitExpr(args[k], locals);
+      asm.push('  PASS.PUSH R0');
+    }
+    for (let k = args.length - 1; k >= 0; k--) {
+      asm.push('  PASS.POP R0');
+      asm.push('  PASS.ST 0x' + targetLocals[fn.params[k]].toString(16) + ', R0');
+    }
+    asm.push('  SAFE.CALL fn_' + name);
+  }
+
+  function emitStmts(stmts, locals, loopStack) {
+    for (const s of stmts) {
+      if (s.kind === 'local') {
+        if (s.init) {
+          emitExpr(s.init, locals);
+          asm.push('  PASS.ST 0x' + locals[s.name].toString(16) + ', R0');
+        }
+      } else if (s.kind === 'assign') {
+        const v = resolveVar(s.name, locals, s.line);
+        if (v.kind === 'const') throw new Error('Line ' + s.line + ': Cannot assign to constant "' + s.name + '"');
+        emitExpr(s.val, locals);
+        asm.push('  PASS.ST 0x' + v.addr.toString(16) + ', R0');
+      } else if (s.kind === 'arr_assign') {
+        const arr = resolveArray(s.name, s.line);
+        if (arr.kind === 'rom') throw new Error('Line ' + s.line + ': Cannot write to constant array "' + s.name + '"');
+        emitExpr(s.idx, locals);
+        asm.push('  PASS.PUSH R0');
+        emitExpr(s.val, locals);
+        asm.push('  PASS R3, R0');
+        asm.push('  PASS.POP R2');
+        asm.push('  PASS.PI P0, ' + arr.addr);
+        asm.push('  PASS.STO P0, R2, R3');
+      } else if (s.kind === 'call_stmt') {
+        emitCall(s.name, s.args, locals, s.line);
+      } else if (s.kind === 'return') {
+        if (s.expr) emitExpr(s.expr, locals);
+        asm.push('  SAFE.RET');
+      } else if (s.kind === 'if') {
+        const lElse = newLabel('else');
+        const lEnd = newLabel('endif');
+        emitExpr(s.cond, locals);
+        asm.push('  FAILED.I R0, 0');
+        asm.push('  SAFE.Z ' + (s.elseBody ? lElse : lEnd));
+        emitStmts(s.thenBody, locals, loopStack);
+        if (s.elseBody) {
+          asm.push('  SAFE ' + lEnd);
+          asm.push(lElse + ':');
+          emitStmts(s.elseBody, locals, loopStack);
+        }
+        asm.push(lEnd + ':');
+      } else if (s.kind === 'while') {
+        const lTop = newLabel('wh_top');
+        const lEnd = newLabel('wh_end');
+        asm.push(lTop + ':');
+        emitExpr(s.cond, locals);
+        asm.push('  FAILED.I R0, 0');
+        asm.push('  SAFE.Z ' + lEnd);
+        loopStack.push({ top: lTop, end: lEnd });
+        emitStmts(s.body, locals, loopStack);
+        loopStack.pop();
+        asm.push('  SAFE ' + lTop);
+        asm.push(lEnd + ':');
+      } else if (s.kind === 'break') {
+        if (loopStack.length === 0) throw new Error('Line ' + s.line + ': "refused" (break) outside loop');
+        asm.push('  SAFE ' + loopStack[loopStack.length - 1].end);
+      } else if (s.kind === 'continue') {
+        if (loopStack.length === 0) throw new Error('Line ' + s.line + ': "failed" (continue) outside loop');
+        asm.push('  SAFE ' + loopStack[loopStack.length - 1].top);
+      }
+    }
+  }
+
+  for (const f of funcs) {
+    asm.push('');
+    asm.push('fn_' + f.name + ':');
+    emitStmts(f.body, funcLocals[f.name], []);
+    asm.push('  SAFE.RET');
+  }
+
+  // Emit constant byte arrays in ROM
+  if (constArrays.length > 0) {
+    asm.push('');
+    asm.push('; Constant arrays');
+    for (const ca of constArrays) {
+      asm.push(constArrMap[ca.name].label + ':');
+      for (let k = 0; k < ca.values.length; k += 16) {
+        asm.push('  .byte ' + ca.values.slice(k, k + 16).join(', '));
+      }
+    }
+  }
+
+  return asm.join('\n');
+}
+
+
+// ============================================================================
+// 05_programs.js — SafeFall (Falling-Block Game in SafePass) + 3 Examples
+// ============================================================================
+
+// --- Program 1: SafeFall (Complete Falling-Block Game written in SafePass) ---
+const GAME_SAFEFALL_SRC = `// SafeFall — Falling-Block Puzzle in SafePass (100% executed on Murranary REDUCE CPU)
+// Controls: Left/Right move (DAS/ARR), Down soft drop, Space hard drop,
+//           X/Up rotate CW, Z rotate CCW, C/Shift hold, P pause, Esc restart.
+
+tied MMIO_KEY_ST_LO  = 0xAF00;
+tied MMIO_KEY_ST_HI  = 0xAF01;
+tied MMIO_KEY_EV_LO  = 0xAF02;
+tied MMIO_KEY_EV_HI  = 0xAF03;
+tied MMIO_ENTROPY_0  = 0xAF06;
+tied MMIO_ENTROPY_1  = 0xAF07;
+tied MMIO_ENTROPY_2  = 0xAF08;
+tied MMIO_ENTROPY_3  = 0xAF09;
+tied MMIO_HISCORE_LO = 0xAF0A;
+tied MMIO_HISCORE_HI = 0xAF0B;
+
+tied WELL_X = 55;
+tied WELL_Y = 10;
+
+// 7 pieces x 4 rotations x 4 cells = 112 entries each
+// Pieces: 0=I, 1=O, 2=T, 3=S, 4=Z, 5=J, 6=L
+tied piece_dx[] = {
+  // 0: I
+  0,1,2,3,  2,2,2,2,  0,1,2,3,  1,1,1,1,
+  // 1: O
+  1,2,1,2,  1,2,1,2,  1,2,1,2,  1,2,1,2,
+  // 2: T
+  1,0,1,2,  1,1,2,1,  0,1,2,1,  1,0,1,1,
+  // 3: S
+  1,2,0,1,  1,1,2,2,  1,2,0,1,  0,0,1,1,
+  // 4: Z
+  0,1,1,2,  2,1,2,1,  0,1,1,2,  1,0,1,0,
+  // 5: J
+  0,0,1,2,  1,2,1,1,  0,1,2,2,  1,1,0,1,
+  // 6: L
+  2,0,1,2,  1,1,1,2,  0,1,2,0,  0,1,1,1
+};
+
+tied piece_dy[] = {
+  // 0: I
+  1,1,1,1,  0,1,2,3,  2,2,2,2,  0,1,2,3,
+  // 1: O
+  0,0,1,1,  0,0,1,1,  0,0,1,1,  0,0,1,1,
+  // 2: T
+  0,1,1,1,  0,1,1,2,  1,1,1,2,  0,1,1,2,
+  // 3: S
+  0,0,1,1,  0,1,1,2,  1,1,2,2,  0,1,1,2,
+  // 4: Z
+  0,0,1,1,  0,1,1,2,  1,1,2,2,  0,1,1,2,
+  // 5: J
+  0,1,1,1,  0,0,1,2,  1,1,1,2,  0,1,2,2,
+  // 6: L
+  0,1,1,1,  0,1,2,2,  1,1,1,2,  0,0,1,2
+};
+
+// Wall-kick offsets (biased by +4: 4=0, 3=-1, 5=+1, 2=-2, 6=+2)
+tied kick_dx[] = { 4, 3, 5, 2, 6, 4, 3, 5 };
+tied kick_dy[] = { 4, 4, 4, 4, 4, 3, 3, 3 };
+
+// Gravity table (frames per row for levels 1..15)
+tied grav_tbl[] = { 60, 48, 38, 30, 24, 18, 14, 10, 7, 5, 4, 3, 2, 2, 1 };
+tied row_mul10[] = { 0,10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200,210 };
+tied mul5[] = { 0,5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95 };
+
+// Row start addresses in screen buffer (0xB000 + y*160) for y = 0..119
+tied scr_hi[] = {
+  0xB0,0xB0,0xB1,0xB1,0xB2,0xB3,0xB3,0xB4,0xB5,0xB5,
+  0xB6,0xB6,0xB7,0xB8,0xB8,0xB9,0xBA,0xBA,0xBB,0xBB,
+  0xBC,0xBD,0xBD,0xBE,0xBF,0xBF,0xC0,0xC0,0xC1,0xC2,
+  0xC2,0xC3,0xC4,0xC4,0xC5,0xC5,0xC6,0xC7,0xC7,0xC8,
+  0xC9,0xC9,0xCA,0xCA,0xCB,0xCC,0xCC,0xCD,0xCE,0xCE,
+  0xCF,0xCF,0xD0,0xD1,0xD1,0xD2,0xD3,0xD3,0xD4,0xD4,
+  0xD5,0xD6,0xD6,0xD7,0xD8,0xD8,0xD9,0xD9,0xDA,0xDB,
+  0xDB,0xDC,0xDD,0xDD,0xDE,0xDE,0xDF,0xE0,0xE0,0xE1,
+  0xE2,0xE2,0xE3,0xE3,0xE4,0xE5,0xE5,0xE6,0xE7,0xE7,
+  0xE8,0xE8,0xE9,0xEA,0xEA,0xEB,0xEC,0xEC,0xED,0xED,
+  0xEE,0xEF,0xEF,0xF0,0xF1,0xF1,0xF2,0xF2,0xF3,0xF4,
+  0xF4,0xF5,0xF6,0xF6,0xF7,0xF7,0xF8,0xF9,0xF9,0xFA
+};
+tied scr_lo[] = {
+  0x00,0xA0,0x40,0xE0,0x80,0x20,0xC0,0x60,0x00,0xA0,
+  0x40,0xE0,0x80,0x20,0xC0,0x60,0x00,0xA0,0x40,0xE0,
+  0x80,0x20,0xC0,0x60,0x00,0xA0,0x40,0xE0,0x80,0x20,
+  0xC0,0x60,0x00,0xA0,0x40,0xE0,0x80,0x20,0xC0,0x60,
+  0x00,0xA0,0x40,0xE0,0x80,0x20,0xC0,0x60,0x00,0xA0,
+  0x40,0xE0,0x80,0x20,0xC0,0x60,0x00,0xA0,0x40,0xE0,
+  0x80,0x20,0xC0,0x60,0x00,0xA0,0x40,0xE0,0x80,0x20,
+  0xC0,0x60,0x00,0xA0,0x40,0xE0,0x80,0x20,0xC0,0x60,
+  0x00,0xA0,0x40,0xE0,0x80,0x20,0xC0,0x60,0x00,0xA0,
+  0x40,0xE0,0x80,0x20,0xC0,0x60,0x00,0xA0,0x40,0xE0,
+  0x80,0x20,0xC0,0x60,0x00,0xA0,0x40,0xE0,0x80,0x20,
+  0xC0,0x60,0x00,0xA0,0x40,0xE0,0x80,0x20,0xC0,0x60
+};
+
+// 3x5 font glyphs: 0-9, A-F, H, L, N, O, P, R, S, T, U, V, X, G, M, I, D (indexed 0..31)
+// 0..9 = digits, 10..15 = A..F, 16=H, 17=L, 18=N, 19=O, 20=P, 21=R, 22=S, 23=T, 24=U, 25=V, 26=X, 27=G, 28=M, 29=I, 30=space
+tied font_rows[] = {
+  7,5,5,5,7,  2,6,2,2,7,  7,1,7,4,7,  7,1,7,1,7,  5,5,7,1,1, // 0-4
+  7,4,7,1,7,  7,4,7,5,7,  7,1,1,2,2,  7,5,7,5,7,  7,5,7,1,7, // 5-9
+  2,5,7,5,5,  6,5,6,5,6,  3,4,4,4,3,  6,5,5,5,6,  7,4,6,4,7, // A-E (10-14)
+  7,4,6,4,4,  5,5,7,5,5,  4,4,4,4,7,  6,5,5,5,5,  2,5,5,5,2, // F,H,L,N,O (15-19)
+  6,5,6,4,4,  6,5,6,5,5,  3,4,2,1,6,  7,2,2,2,2,  5,5,5,5,7, // P,R,S,T,U (20-24)
+  5,5,5,5,2,  5,5,2,5,5,  3,4,5,5,3,  5,7,5,5,5,  7,2,2,2,7, // V,X,G,M,I (25-29)
+  0,0,0,0,0                                                  // space (30)
+};
+
+// Game state in RAM
+passed board[220];   // 10 cols x 22 rows (rows 0..1 hidden, 2..21 visible)
+passed queue[14];    // 2 bags of 7 pieces
+passed q_head = 0;
+
+passed rng_lo = 1;
+passed rng_hi = 0;
+passed seed_lo = 0;
+passed seed_hi = 0;
+
+passed cur_p = 0;    // current piece 0..6
+passed cur_rot = 0;  // 0..3
+passed cur_x = 7;    // biased by +4 (actual col = cur_x - 4)
+passed cur_y = 2;    // row 0..21
+passed ghost_y = 2;
+
+passed hold_p = 255; // 255 = empty, 0..6 = piece
+passed hold_used = 0;
+
+passed score_lo = 0;
+passed score_hi = 0;
+passed hiscore_lo = 0;
+passed hiscore_hi = 0;
+passed lines = 0;
+passed level = 1;
+
+passed grav_cnt = 0;
+passed lock_cnt = 0;
+passed lock_resets = 0;
+passed on_ground = 0;
+
+passed das_dir = 0;  // 0=none, 1=left, 2=right
+passed das_cnt = 0;
+
+passed paused = 0;
+passed game_over = 0;
+
+// --- Low-level Screen Drawing ---
+won put_px(x, y, c) {
+  lost_off(scr_hi[y], scr_lo[y], x, c);
+}
+
+won clear_screen() {
+  passed y = 0;
+  no_decision (y < 120) {
+    passed hi = scr_hi[y];
+    passed lo = scr_lo[y];
+    passed x = 0;
+    no_decision (x < 160) {
+      lost_off(hi, lo, x, 0);
+      x = x + 1;
+    }
+    y = y + 1;
+  }
+}
+
+won draw_glyph(x, y, gidx, c) {
+  passed base = gidx + gidx + gidx + gidx + gidx;
+  passed r = 0;
+  no_decision (r < 5) {
+    passed bits = font_rows[base + r];
+    passed py = y + r;
+    passed hi = scr_hi[py];
+    passed lo = scr_lo[py];
+    safe ((bits & 4) != 0) { lost_off(hi, lo, x, c); } other { lost_off(hi, lo, x, 0); }
+    safe ((bits & 2) != 0) { lost_off(hi, lo, x + 1, c); } other { lost_off(hi, lo, x + 1, 0); }
+    safe ((bits & 1) != 0) { lost_off(hi, lo, x + 2, c); } other { lost_off(hi, lo, x + 2, 0); }
+    r = r + 1;
+  }
+}
+
+won draw_hex8(x, y, val, c) {
+  draw_glyph(x, y, (val >> 4) & 15, c);
+  draw_glyph(x + 4, y, val & 15, c);
+}
+
+won draw_dec3(x, y, val, c) {
+  passed d2 = 0;
+  passed d1 = 0;
+  passed v = val;
+  no_decision (v >= 100) { v = v - 100; d2 = d2 + 1; }
+  no_decision (v >= 10)  { v = v - 10;  d1 = d1 + 1; }
+  draw_glyph(x, y, d2, c);
+  draw_glyph(x + 4, y, d1, c);
+  draw_glyph(x + 8, y, v, c);
+}
+
+// Draw 16-bit unsigned decimal (5 digits)
+passed tmp_lo = 0;
+passed tmp_hi = 0;
+
+won sub16_ge(sub_lo, sub_hi) {
+  safe (tmp_hi > sub_hi) { sat_out 1; }
+  safe (tmp_hi < sub_hi) { sat_out 0; }
+  safe (tmp_lo >= sub_lo) { sat_out 1; }
+  sat_out 0;
+}
+
+won sub16_do(sub_lo, sub_hi) {
+  passed borrow = 0;
+  safe (tmp_lo < sub_lo) { borrow = 1; }
+  tmp_lo = tmp_lo - sub_lo;
+  tmp_hi = tmp_hi - sub_hi - borrow;
+}
+
+won draw_dec16(x, y, lo, hi, c) {
+  tmp_lo = lo;
+  tmp_hi = hi;
+  passed d = 0;
+  // 10000 = 0x2710
+  no_decision (sub16_ge(0x10, 0x27)) { sub16_do(0x10, 0x27); d = d + 1; }
+  draw_glyph(x, y, d, c);
+  // 1000 = 0x03E8
+  d = 0;
+  no_decision (sub16_ge(0xE8, 0x03)) { sub16_do(0xE8, 0x03); d = d + 1; }
+  draw_glyph(x + 4, y, d, c);
+  // 100 = 0x0064
+  d = 0;
+  no_decision (sub16_ge(0x64, 0x00)) { sub16_do(0x64, 0x00); d = d + 1; }
+  draw_glyph(x + 8, y, d, c);
+  // 10
+  d = 0;
+  no_decision (tmp_lo >= 10) { tmp_lo = tmp_lo - 10; d = d + 1; }
+  draw_glyph(x + 12, y, d, c);
+  draw_glyph(x + 16, y, tmp_lo, c);
+}
+
+// Draw one well cell (col 0..9, row 2..21)
+// mode: 0=empty(R), 1=ghost(N outline), 2=active(S), 3=locked(L)
+won draw_cell(col, row, mode) {
+  safe (row < 2) { sat_out; }
+  passed vr = row - 2;
+  passed px = WELL_X + mul5[col];
+  passed py = WELL_Y + mul5[vr];
+  passed r = 0;
+  no_decision (r < 4) {
+    passed hi = scr_hi[py + r];
+    passed lo = scr_lo[py + r];
+    safe (mode == 1) {
+      // Ghost hollow outline in N (1)
+      safe ((r == 0) | (r == 3)) {
+        lost_off(hi, lo, px, 1);
+        lost_off(hi, lo, px + 1, 1);
+        lost_off(hi, lo, px + 2, 1);
+        lost_off(hi, lo, px + 3, 1);
+      } other {
+        lost_off(hi, lo, px, 1);
+        lost_off(hi, lo, px + 1, 0);
+        lost_off(hi, lo, px + 2, 0);
+        lost_off(hi, lo, px + 3, 1);
+      }
+    } other {
+      lost_off(hi, lo, px, mode);
+      lost_off(hi, lo, px + 1, mode);
+      lost_off(hi, lo, px + 2, mode);
+      lost_off(hi, lo, px + 3, mode);
+    }
+    r = r + 1;
+  }
+}
+
+won draw_mini_piece(bx, by, p, c) {
+  // Clear 12x12 box first
+  passed dy = 0;
+  no_decision (dy < 12) {
+    passed hi = scr_hi[by + dy];
+    passed lo = scr_lo[by + dy];
+    passed dx = 0;
+    no_decision (dx < 12) {
+      lost_off(hi, lo, bx + dx, 0);
+      dx = dx + 1;
+    }
+    dy = dy + 1;
+  }
+  safe (p >= 7) { sat_out; }
+  passed base = p << 4;
+  passed k = 0;
+  no_decision (k < 4) {
+    passed cx = piece_dx[base + k];
+    passed cy = piece_dy[base + k];
+    passed px = bx + cx + cx + cx;
+    passed py = by + cy + cy + cy;
+    passed hi0 = scr_hi[py];
+    passed lo0 = scr_lo[py];
+    lost_off(hi0, lo0, px, c);
+    lost_off(hi0, lo0, px + 1, c);
+    passed hi1 = scr_hi[py + 1];
+    passed lo1 = scr_lo[py + 1];
+    lost_off(hi1, lo1, px, c);
+    lost_off(hi1, lo1, px + 1, c);
+    k = k + 1;
+  }
+}
+
+won draw_well_border() {
+  passed y = 9;
+  no_decision (y <= 110) {
+    put_px(54, y, 1);
+    put_px(105, y, 1);
+    y = y + 1;
+  }
+  passed x = 54;
+  no_decision (x <= 105) {
+    put_px(x, 9, 1);
+    put_px(x, 110, 1);
+    x = x + 1;
+  }
+}
+
+won draw_hud_labels() {
+  // HOLD (16,19,17,13)
+  draw_glyph(8, 10, 16, 2); draw_glyph(12, 10, 19, 2); draw_glyph(16, 10, 17, 2); draw_glyph(20, 10, 13, 2);
+  // SEED (22,14,14,13)
+  draw_glyph(8, 40, 22, 1); draw_glyph(12, 40, 14, 1); draw_glyph(16, 40, 14, 1); draw_glyph(20, 40, 13, 1);
+  // SCR (22,12,21)
+  draw_glyph(8, 62, 22, 2); draw_glyph(12, 62, 12, 2); draw_glyph(16, 62, 21, 2);
+  // HI (16,29)
+  draw_glyph(8, 84, 16, 1); draw_glyph(12, 84, 29, 1);
+  // NEXT (18,14,26,23)
+  draw_glyph(114, 10, 18, 2); draw_glyph(118, 10, 14, 2); draw_glyph(122, 10, 26, 2); draw_glyph(126, 10, 23, 2);
+  // LIN (17,29,18)
+  draw_glyph(114, 70, 17, 2); draw_glyph(118, 70, 29, 2); draw_glyph(122, 70, 18, 2);
+  // LVL (17,25,17)
+  draw_glyph(114, 90, 17, 1); draw_glyph(118, 90, 25, 1); draw_glyph(122, 90, 17, 1);
+}
+
+won draw_status_banner(mode) {
+  // mode: 0=clear, 1=PAUSED, 2=GAME OVER
+  passed x = 55;
+  no_decision (x < 105) {
+    passed r = 0;
+    no_decision (r < 5) {
+      put_px(x, 113 + r, 0);
+      r = r + 1;
+    }
+    x = x + 1;
+  }
+  safe (mode == 1) {
+    // PAUSED: 20,10,24,22,14,13
+    draw_glyph(66, 113, 20, 2); draw_glyph(70, 113, 10, 2); draw_glyph(74, 113, 24, 2);
+    draw_glyph(78, 113, 22, 2); draw_glyph(82, 113, 14, 2); draw_glyph(86, 113, 13, 2);
+  } other safe (mode == 2) {
+    // GAME OVER: 27,10,28,14,30,19,25,14,21
+    draw_glyph(60, 113, 27, 3); draw_glyph(64, 113, 10, 3); draw_glyph(68, 113, 28, 3); draw_glyph(72, 113, 14, 3);
+    draw_glyph(80, 113, 19, 3); draw_glyph(84, 113, 25, 3); draw_glyph(88, 113, 14, 3); draw_glyph(92, 113, 21, 3);
+  }
+}
+
+won draw_score_hud() {
+  draw_dec16(8, 70, score_lo, score_hi, 3);
+}
+won draw_hiscore_hud() {
+  draw_dec16(8, 92, hiscore_lo, hiscore_hi, 2);
+}
+won draw_lines_hud() {
+  draw_dec3(114, 78, lines, 3);
+  draw_dec3(114, 98, level, 3);
+}
+won draw_hud_values() {
+  draw_score_hud();
+  draw_hiscore_hud();
+  draw_lines_hud();
+}
+
+won draw_next_queue() {
+  draw_mini_piece(114, 18, queue[q_head], 3);
+  draw_mini_piece(114, 34, queue[q_head + 1], 2);
+  draw_mini_piece(114, 50, queue[q_head + 2], 1);
+}
+
+won draw_hold_box() {
+  draw_mini_piece(8, 18, hold_p, 3);
+}
+
+// --- PRNG (16-bit Xorshift) & 7-Bag ---
+won prng_next() {
+  passed lo = rng_lo;
+  passed hi = rng_hi;
+  // x ^= x << 7
+  hi = hi ^ ((hi << 7) | (lo >> 1));
+  lo = lo ^ (lo << 7);
+  // x ^= x >> 9
+  lo = lo ^ (hi >> 1);
+  // x ^= x << 8
+  hi = hi ^ lo;
+  rng_lo = lo;
+  rng_hi = hi;
+  sat_out lo;
+}
+
+won fill_bag(off) {
+  passed i = 0;
+  no_decision (i < 7) {
+    queue[off + i] = i;
+    i = i + 1;
+  }
+  i = 6;
+  no_decision (i > 0) {
+    passed r = prng_next() & 7;
+    passed m = i + 1;
+    no_decision (r >= m) { r = r - m; }
+    passed tmp = queue[off + i];
+    queue[off + i] = queue[off + r];
+    queue[off + r] = tmp;
+    i = i - 1;
+  }
+}
+
+won pop_next_piece() {
+  passed p = queue[q_head];
+  q_head = q_head + 1;
+  safe (q_head >= 7) {
+    passed i = 0;
+    no_decision (i < 7) {
+      queue[i] = queue[7 + i];
+      i = i + 1;
+    }
+    fill_bag(7);
+    q_head = 0;
+  }
+  sat_out p;
+}
+
+// --- Board & Piece Logic ---
+
+won can_place(p, rot, bx, by) {
+  passed base = (p << 4) + (rot << 2);
+  passed k = 0;
+  no_decision (k < 4) {
+    passed cx = bx + piece_dx[base + k];
+    passed cy = by + piece_dy[base + k];
+    safe ((cx < 4) | (cx >= 14)) { sat_out 0; }
+    safe (cy >= 22) { sat_out 0; }
+    passed idx = row_mul10[cy] + (cx - 4);
+    safe (board[idx] != 0) { sat_out 0; }
+    k = k + 1;
+  }
+  sat_out 1;
+}
+
+won compute_ghost() {
+  passed base = (cur_p << 4) + (cur_rot << 2);
+  passed c0 = (cur_x + piece_dx[base]) - 4;
+  passed c1 = (cur_x + piece_dx[base + 1]) - 4;
+  passed c2 = (cur_x + piece_dx[base + 2]) - 4;
+  passed c3 = (cur_x + piece_dx[base + 3]) - 4;
+  passed d0 = piece_dy[base];
+  passed d1 = piece_dy[base + 1];
+  passed d2 = piece_dy[base + 2];
+  passed d3 = piece_dy[base + 3];
+  passed gy = cur_y;
+  no_decision (1) {
+    passed ny = gy + 1;
+    passed r0 = ny + d0;
+    safe (r0 >= 22) { refused; }
+    passed r1 = ny + d1;
+    safe (r1 >= 22) { refused; }
+    passed r2 = ny + d2;
+    safe (r2 >= 22) { refused; }
+    passed r3 = ny + d3;
+    safe (r3 >= 22) { refused; }
+    safe (board[row_mul10[r0] + c0] != 0) { refused; }
+    safe (board[row_mul10[r1] + c1] != 0) { refused; }
+    safe (board[row_mul10[r2] + c2] != 0) { refused; }
+    safe (board[row_mul10[r3] + c3] != 0) { refused; }
+    gy = ny;
+  }
+  ghost_y = gy;
+}
+
+won draw_piece_cells(p, rot, bx, by, mode) {
+  passed base = (p << 4) + (rot << 2);
+  passed k = 0;
+  no_decision (k < 4) {
+    passed col = (bx + piece_dx[base + k]) - 4;
+    passed row = by + piece_dy[base + k];
+    draw_cell(col, row, mode);
+    k = k + 1;
+  }
+}
+
+won erase_active_and_ghost() {
+  draw_piece_cells(cur_p, cur_rot, cur_x, ghost_y, 0);
+  draw_piece_cells(cur_p, cur_rot, cur_x, cur_y, 0);
+}
+
+won draw_active_and_ghost() {
+  compute_ghost();
+  safe (ghost_y == cur_y) { on_ground = 1; } other { on_ground = 0; }
+  draw_piece_cells(cur_p, cur_rot, cur_x, ghost_y, 1);
+  draw_piece_cells(cur_p, cur_rot, cur_x, cur_y, 2);
+}
+
+won redraw_full_well() {
+  passed r = 2;
+  no_decision (r < 22) {
+    passed ro = row_mul10[r];
+    passed c = 0;
+    no_decision (c < 10) {
+      safe (board[ro + c] != 0) { draw_cell(c, r, 3); }
+      other { draw_cell(c, r, 0); }
+      c = c + 1;
+    }
+    r = r + 1;
+  }
+}
+
+won add_score(add_lo, add_hi) {
+  passed old = score_lo;
+  score_lo = score_lo + add_lo;
+  safe (score_lo < old) { score_hi = score_hi + 1; }
+  score_hi = score_hi + add_hi;
+  // Update high score if beaten
+  passed beat = 0;
+  safe (score_hi > hiscore_hi) { beat = 1; }
+  other safe ((score_hi == hiscore_hi) & (score_lo > hiscore_lo)) { beat = 1; }
+  draw_score_hud();
+  safe (beat != 0) {
+    hiscore_lo = score_lo;
+    hiscore_hi = score_hi;
+    lost(MMIO_HISCORE_LO, hiscore_lo);
+    lost(MMIO_HISCORE_HI, hiscore_hi);
+    draw_hiscore_hud();
+  }
+}
+
+won spawn_piece(p) {
+  cur_p = p;
+  cur_rot = 0;
+  cur_x = 7; // col 3 + bias 4
+  cur_y = 2;
+  grav_cnt = 0;
+  lock_cnt = 0;
+  lock_resets = 0;
+  safe (!can_place(cur_p, cur_rot, cur_x, cur_y)) {
+    game_over = 1;
+    draw_status_banner(2);
+    sat_out;
+  }
+  draw_active_and_ghost();
+  draw_next_queue();
+}
+
+won lock_and_clear() {
+  // Stamp piece onto board
+  passed base = (cur_p << 4) + (cur_rot << 2);
+  passed k = 0;
+  no_decision (k < 4) {
+    passed col = (cur_x + piece_dx[base + k]) - 4;
+    passed row = cur_y + piece_dy[base + k];
+    board[row_mul10[row] + col] = 1;
+    draw_cell(col, row, 3);
+    k = k + 1;
+  }
+  // Check full lines
+  passed cleared = 0;
+  passed r = 21;
+  no_decision (r >= 2) {
+    passed ro = row_mul10[r];
+    passed full = 1;
+    passed c = 0;
+    no_decision (c < 10) {
+      safe (board[ro + c] == 0) { full = 0; refused; }
+      c = c + 1;
+    }
+    safe (full != 0) {
+      cleared = cleared + 1;
+      // Shift rows above down by 1
+      passed sr = r;
+      no_decision (sr > 0) {
+        passed dst = row_mul10[sr];
+        passed src = row_mul10[sr - 1];
+        passed cc = 0;
+        no_decision (cc < 10) {
+          board[dst + cc] = board[src + cc];
+          cc = cc + 1;
+        }
+        sr = sr - 1;
+      }
+      passed cc2 = 0;
+      no_decision (cc2 < 10) { board[cc2] = 0; cc2 = cc2 + 1; }
+    } other {
+      r = r - 1;
+    }
+  }
+  safe (cleared > 0) {
+    // Score: 100/300/500/800 * level (add in a loop of level)
+    passed pts_lo = 100;
+    passed pts_hi = 0;
+    safe (cleared == 2) { pts_lo = 0x2C; pts_hi = 0x01; } // 300
+    other safe (cleared == 3) { pts_lo = 0xF4; pts_hi = 0x01; } // 500
+    other safe (cleared >= 4) { pts_lo = 0x20; pts_hi = 0x03; } // 800
+    passed lv = 0;
+    no_decision (lv < level) {
+      add_score(pts_lo, pts_hi);
+      lv = lv + 1;
+    }
+    lines = lines + cleared;
+    // Update level = 1 + (lines / 10)
+    passed nl = 1;
+    passed rem = lines;
+    no_decision (rem >= 10) { rem = rem - 10; nl = nl + 1; }
+    safe (nl > 15) { nl = 15; }
+    level = nl;
+    draw_lines_hud();
+    redraw_full_well();
+  }
+  hold_used = 0;
+  spawn_piece(pop_next_piece());
+}
+
+won try_move(dx_b, dy_b) {
+  // dx_b, dy_b biased by +4
+  passed nx = (cur_x + dx_b) - 4;
+  passed ny = (cur_y + dy_b) - 4;
+  safe (can_place(cur_p, cur_rot, nx, ny)) {
+    erase_active_and_ghost();
+    cur_x = nx;
+    cur_y = ny;
+    draw_active_and_ghost();
+    safe ((lock_cnt > 0) & (lock_resets < 15)) {
+      lock_cnt = 0;
+      lock_resets = lock_resets + 1;
+    }
+    sat_out 1;
+  }
+  sat_out 0;
+}
+
+won try_rotate(dir) {
+  // dir: 1 = CW, 3 = CCW
+  passed nrot = (cur_rot + dir) & 3;
+  passed k = 0;
+  no_decision (k < 8) {
+    passed nx = (cur_x + kick_dx[k]) - 4;
+    passed ny = (cur_y + kick_dy[k]) - 4;
+    safe (can_place(cur_p, nrot, nx, ny)) {
+      erase_active_and_ghost();
+      cur_rot = nrot;
+      cur_x = nx;
+      cur_y = ny;
+      draw_active_and_ghost();
+      safe ((lock_cnt > 0) & (lock_resets < 15)) {
+        lock_cnt = 0;
+        lock_resets = lock_resets + 1;
+      }
+      sat_out 1;
+    }
+    k = k + 1;
+  }
+  sat_out 0;
+}
+
+won do_hold() {
+  safe (hold_used != 0) { sat_out; }
+  erase_active_and_ghost();
+  hold_used = 1;
+  safe (hold_p == 255) {
+    hold_p = cur_p;
+    draw_hold_box();
+    spawn_piece(pop_next_piece());
+  } other {
+    passed tmp = hold_p;
+    hold_p = cur_p;
+    draw_hold_box();
+    spawn_piece(tmp);
+  }
+}
+
+won do_hard_drop() {
+  erase_active_and_ghost();
+  passed dist = ghost_y - cur_y;
+  cur_y = ghost_y;
+  safe (dist > 0) {
+    add_score(dist + dist, 0);
+  }
+  lock_and_clear();
+}
+
+won init_game() {
+  // Read entropy seed once at game start
+  passed e0 = not_stated(MMIO_ENTROPY_0);
+  passed e1 = not_stated(MMIO_ENTROPY_1);
+  passed e2 = not_stated(MMIO_ENTROPY_2);
+  passed e3 = not_stated(MMIO_ENTROPY_3);
+  seed_lo = e0;
+  seed_hi = e1;
+  rng_lo = e0 ^ e2;
+  rng_hi = e1 ^ e3;
+  safe ((rng_lo | rng_hi) == 0) { rng_lo = 0x5A; rng_hi = 0xA5; }
+
+  hiscore_lo = not_stated(MMIO_HISCORE_LO);
+  hiscore_hi = not_stated(MMIO_HISCORE_HI);
+
+  // Clear board
+  passed i = 0;
+  no_decision (i < 220) { board[i] = 0; i = i + 1; }
+
+  score_lo = 0;
+  score_hi = 0;
+  lines = 0;
+  level = 1;
+  hold_p = 255;
+  hold_used = 0;
+  paused = 0;
+  game_over = 0;
+  das_dir = 0;
+  das_cnt = 0;
+  q_head = 0;
+
+  fill_bag(0);
+  fill_bag(7);
+
+  redraw_full_well();
+  draw_well_border();
+  draw_hud_labels();
+  draw_hold_box();
+  draw_hex8(8, 48, seed_hi, 3);
+  draw_hex8(16, 48, seed_lo, 3);
+  draw_hud_values();
+  draw_status_banner(0);
+  spawn_piece(pop_next_piece());
+}
+
+won main() {
+  init_game();
+  no_decision (1) {
+    sat_out_frame();
+
+    passed ev_lo = not_stated(MMIO_KEY_EV_LO);
+    passed ev_hi = not_stated(MMIO_KEY_EV_HI);
+    passed st_lo = not_stated(MMIO_KEY_ST_LO);
+    // Clear edge events
+    lost(MMIO_KEY_EV_LO, 0);
+    lost(MMIO_KEY_EV_HI, 0);
+
+    // Esc (hi bit 2) always restarts
+    safe ((ev_hi & 4) != 0) {
+      init_game();
+      failed;
+    }
+
+    safe (game_over != 0) {
+      // Enter (hi bit 3) restarts from game over (Esc also restarts above)
+      safe ((ev_hi & 8) != 0) {
+        init_game();
+      }
+      failed;
+    }
+
+    // P (hi bit 1) toggles pause
+    safe ((ev_hi & 2) != 0) {
+      paused = paused ^ 1;
+      draw_status_banner(paused);
+    }
+    safe (paused != 0) { failed; }
+
+    // Hold: C (lo bit 7) or Shift (hi bit 0)
+    safe (((ev_lo & 128) != 0) | ((ev_hi & 1) != 0)) {
+      do_hold();
+      failed;
+    }
+
+    // Rotate CW: X (lo bit 6) or Up (lo bit 3)
+    safe (((ev_lo & 64) != 0) | ((ev_lo & 8) != 0)) {
+      try_rotate(1);
+    }
+    // Rotate CCW: Z (lo bit 5)
+    safe ((ev_lo & 32) != 0) {
+      try_rotate(3);
+    }
+
+    // Left (bit 0) / Right (bit 1) with DAS=10, ARR=3
+    safe ((ev_lo & 1) != 0) {
+      try_move(3, 4);
+      das_dir = 1;
+      das_cnt = 0;
+    } other safe ((ev_lo & 2) != 0) {
+      try_move(5, 4);
+      das_dir = 2;
+      das_cnt = 0;
+    } other {
+      safe ((das_dir == 1) & ((st_lo & 1) != 0)) {
+        das_cnt = das_cnt + 1;
+        safe (das_cnt >= 10) {
+          das_cnt = 7; // ARR = 3
+          try_move(3, 4);
+        }
+      } other safe ((das_dir == 2) & ((st_lo & 2) != 0)) {
+        das_cnt = das_cnt + 1;
+        safe (das_cnt >= 10) {
+          das_cnt = 7;
+          try_move(5, 4);
+        }
+      } other {
+        das_dir = 0;
+        das_cnt = 0;
+      }
+    }
+
+    // Hard drop: Space (lo bit 4)
+    safe ((ev_lo & 16) != 0) {
+      do_hard_drop();
+      failed;
+    }
+
+    // Gravity & Soft drop (Down = lo bit 2)
+    passed g_lim = grav_tbl[level - 1];
+    passed soft = 0;
+    safe ((st_lo & 4) != 0) {
+      soft = 1;
+      safe (g_lim > 2) { g_lim = 2; }
+    }
+    grav_cnt = grav_cnt + 1;
+    safe (grav_cnt >= g_lim) {
+      grav_cnt = 0;
+      safe (try_move(4, 5)) {
+        safe (soft != 0) {
+          add_score(1, 0);
+        }
+      }
+    }
+
+    // Lock delay (30 frames on ground, using cached on_ground from compute_ghost)
+    safe (on_ground != 0) {
+      lock_cnt = lock_cnt + 1;
+      safe (lock_cnt >= 30) {
+        lock_and_clear();
+      }
+    } other {
+      lock_cnt = 0;
+    }
+  }
+}
+`;
+
+// --- Example 1: Quait Checker & Bitwise Test (SafePass) ---
+const EXAMPLE_QUAICHECK_SRC = `// Example 1 (SafePass): Quait Pattern + Expression Verification
+// Draws a 4-color quait mosaic on screen and outputs verified values to console.
+
+tied SCR_HI_0 = 0xB0;
+passed vals[8];
+
+won compute_mix(a, b) {
+  passed s = (a + b) & 0xFF;
+  passed x = (a ^ b) | 1;
+  sat_out (s + x) >> 1;
+}
+
+won main() {
+  passed i = 0;
+  no_decision (i < 8) {
+    vals[i] = compute_mix(i << 2, i + 3);
+    passed_out(vals[i]);
+    i = i + 1;
+  }
+
+  // Draw 4-color quait checker bands on the top 16 rows
+  passed y = 0;
+  no_decision (y < 16) {
+    passed lo1 = y << 5;
+    passed hi1 = y >> 3;
+    passed lo2 = y << 7;
+    passed hi2 = y >> 1;
+    passed lo = lo1 + lo2;
+    passed hi = SCR_HI_0 + hi1 + hi2;
+    safe (lo < lo1) { hi = hi + 1; }
+    passed x = 0;
+    no_decision (x < 64) {
+      passed c = ((x >> 3) + (y >> 2)) & 3;
+      lost_off(hi, lo, x, c);
+      x = x + 1;
+    }
+    y = y + 1;
+  }
+  sat_out_halt();
+}
+`;
+
+// --- Example 2: Fibonacci Sequence (Murranary Assembly) ---
+const EXAMPLE_FIB_ASM = `; Example 2 (Assembly): Compute first 12 Fibonacci numbers on REDUCE CPU
+; Outputs each Fibonacci quyte to MMIO_CONSOLE (0xAF0C) and draws bars on screen.
+
+.const CONSOLE = 0xAF0C
+.const SCR0    = 0xB000
+.org 0x0000
+
+main:
+  PASS.I R0, 0          ; fib(0) = 0
+  PASS.I R1, 1          ; fib(1) = 1
+  PASS.I R4, 12         ; count = 12
+  PASS.PI P3, SCR0      ; P3 (R6:R7) = screen pointer
+
+loop:
+  PASS.ST CONSOLE, R0   ; emit current fib value
+  SAFE.CALL draw_bar    ; draw bar of length R0 on screen
+  WON.PI P3, 160        ; next screen row (P3 += 160)
+  PASS R2, R0           ; R2 = a
+  WON R2, R1            ; R2 = a + b (REDUCE ADD8)
+  PASS R0, R1           ; a = b
+  PASS R1, R2           ; b = next
+  LOST.I R4, 1          ; count--
+  FAILED.I R4, 0
+  SAFE.NZ loop
+  SAT_OUT               ; halt
+
+draw_bar:
+  PASS.PUSH R0
+  PASS.PUSH R3
+  PASS.I R3, 0
+bar_lp:
+  FAILED R3, R0
+  SAFE.NC bar_dn        ; if R3 >= R0, done
+  FAILED.I R3, 150
+  SAFE.NC bar_dn        ; clamp to screen width
+  PASS.I R5, 3          ; color L (3)
+  PASS.STO P3, R3, R5   ; mem[P3 + R3] = 3
+  WON.I R3, 1
+  SAFE bar_lp
+bar_dn:
+  PASS.POP R3
+  PASS.POP R0
+  SAFE.RET
+`;
+
+// --- Example 3: Interactive Quait Painter (SafePass) ---
+const EXAMPLE_PAINTER_SRC = `// Example 3 (SafePass): Interactive Quait Pixel Painter
+// Arrows move cursor, Space paints, Z/X cycle quait color (R/N/S/L), C clears.
+
+tied MMIO_KEY_EV_LO = 0xAF02;
+tied MMIO_KEY_ST_LO = 0xAF00;
+
+passed cx = 40;
+passed cy = 30;
+passed col = 3;
+
+won plot(x, y, c) {
+  // Compute 0xB000 + y*160 + x using 8-bit arithmetic
+  passed lo1 = y << 5;
+  passed hi1 = y >> 3;
+  passed lo2 = y << 7;
+  passed hi2 = y >> 1;
+  passed lo = lo1 + lo2;
+  passed hi = 0xB0 + hi1 + hi2;
+  safe (lo < lo1) { hi = hi + 1; }
+  lost_off(hi, lo, x, c);
+}
+
+won main() {
+  plot(cx, cy, col);
+  passed_out(col);
+  no_decision (1) {
+    sat_out_frame();
+    passed ev = not_stated(MMIO_KEY_EV_LO);
+    passed st = not_stated(MMIO_KEY_ST_LO);
+    lost(MMIO_KEY_EV_LO, 0);
+
+    safe (((ev & 1) != 0) & (cx > 1))   { cx = cx - 1; }
+    safe (((ev & 2) != 0) & (cx < 158)) { cx = cx + 1; }
+    safe (((ev & 8) != 0) & (cy > 1))   { cy = cy - 1; }
+    safe (((ev & 4) != 0) & (cy < 118)) { cy = cy + 1; }
+    safe ((ev & 32) != 0) { col = (col + 3) & 3; passed_out(col); }
+    safe ((ev & 64) != 0) { col = (col + 1) & 3; passed_out(col); }
+    safe (((ev & 16) != 0) | ((st & 16) != 0)) {
+      plot(cx, cy, col);
+      plot(cx + 1, cy, col);
+      plot(cx, cy + 1, col);
+      plot(cx + 1, cy + 1, col);
+    }
+  }
+}
+`;
+
+const BUILTIN_PROGRAMS = [
+  { id: 'safefall', name: 'SafeFall (Falling-Block Game)', lang: 'safepass', source: GAME_SAFEFALL_SRC },
+  { id: 'quaicheck', name: 'Example 1: Quait Pattern & Math (SafePass)', lang: 'safepass', source: EXAMPLE_QUAICHECK_SRC },
+  { id: 'fibonacci', name: 'Example 2: Fibonacci Bars (Assembly)', lang: 'asm', source: EXAMPLE_FIB_ASM },
+  { id: 'painter', name: 'Example 3: Interactive Quait Painter (SafePass)', lang: 'safepass', source: EXAMPLE_PAINTER_SRC }
+];
+
+
+
+// ============================================================================
+// 06_desktop_ui.js — Offline GUI Desktop (runs only in browser DOM)
+// ============================================================================
+
+const Murranary = {
+  sha256Hex, QUAIT_CHARS, quyteToStr, strToQuyte,
+  REDUCE, getReduceCount, resetReduceCount,
+  GATE_TYPES, evalGate, ALU_NETLISTS, evalNetlist,
+  aluAdd8, aluSub8, aluBitwise8, aluShift8, aluAdd16, aluSub16,
+  MMIO_BASE, MMIO_KEY_ST_LO, MMIO_KEY_ST_HI, MMIO_KEY_EV_LO, MMIO_KEY_EV_HI,
+  MMIO_FRAME_LO, MMIO_FRAME_HI, MMIO_ENTROPY_0, MMIO_ENTROPY_1, MMIO_ENTROPY_2, MMIO_ENTROPY_3,
+  MMIO_HISCORE_LO, MMIO_HISCORE_HI, MMIO_CONSOLE,
+  SCREEN_BASE, SCREEN_W, SCREEN_H, SCREEN_SIZE, STACK_INIT,
+  KEY_BITS_LO, KEY_BITS_HI, PALETTE_RGBA, OP,
+  MurranaryCPU, BOOT_TAPE_B, BOOT_SHAPES,
+  BOOT_EXPECTED_TAPE_SHA256, BOOT_EXPECTED_SHAPES_SHA256, BOOT_EXPECTED_OUTPUT_SHA256,
+  runBootROM, assemble, INSTR_SPEC, compileSafePass, tokenizeSafePass, SP_KEYWORDS,
+  GAME_SAFEFALL_SRC, EXAMPLE_QUAICHECK_SRC, EXAMPLE_FIB_ASM, EXAMPLE_PAINTER_SRC, BUILTIN_PROGRAMS
+};
+
+if (typeof globalThis !== 'undefined') {
+  globalThis.Murranary = Murranary;
+}
+
+if (typeof document !== 'undefined') {
+  (function initDesktop() {
+    const cpu = new MurranaryCPU();
+    const canvas = document.getElementById('screen');
+    const ctx = canvas.getContext('2d');
+    const imgData = ctx.createImageData(SCREEN_W, SCREEN_H);
+
+    const elRegs = document.getElementById('panel-regs');
+    const elFlags = document.getElementById('panel-flags');
+    const elPC = document.getElementById('panel-pc');
+    const elSP = document.getElementById('panel-sp');
+    const elReduceTotal = document.getElementById('panel-reduce-total');
+    const elReduceInstr = document.getElementById('panel-reduce-instr');
+    const elIPS = document.getElementById('panel-ips');
+    const elStatus = document.getElementById('status-bar');
+    const elEditor = document.getElementById('code-editor');
+    const elLang = document.getElementById('lang-select');
+    const elError = document.getElementById('editor-error');
+    const elAsmPreview = document.getElementById('asm-preview');
+    const elProgList = document.getElementById('program-list');
+    const elMemAddr = document.getElementById('mem-addr');
+    const elMemDump = document.getElementById('mem-dump');
+    const elConsole = document.getElementById('console-out');
+    const elRunBtn = document.getElementById('btn-run');
+
+    let running = false;
+    let rafId = null;
+    let lastProgramBytes = null;
+    let ipsWindowStart = performance.now();
+    let ipsInstrStart = 0;
+    let measuredIPS = 0;
+    let memViewBase = 0x0000;
+
+    function renderScreen() {
+      const data = imgData.data;
+      for (let i = 0; i < SCREEN_SIZE; i++) {
+        const q = cpu.mem[SCREEN_BASE + i] & 3;
+        const rgba = PALETTE_RGBA[q];
+        const p = i << 2;
+        data[p]     = rgba[0];
+        data[p + 1] = rgba[1];
+        data[p + 2] = rgba[2];
+        data[p + 3] = rgba[3];
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    function hex2(v) { return (v & 255).toString(16).toUpperCase().padStart(2, '0'); }
+    function hex4(v) { return (v & 0xFFFF).toString(16).toUpperCase().padStart(4, '0'); }
+
+    function renderFrontPanel() {
+      let html = '';
+      for (let i = 0; i < 8; i++) {
+        const v = cpu.R[i];
+        html += '<div class="reg-cell"><span class="reg-name">R' + i + '</span>' +
+                '<span class="reg-quyte">' + quyteToStr(v) + '</span>' +
+                '<span class="reg-hex">0x' + hex2(v) + '</span></div>';
+      }
+      elRegs.innerHTML = html;
+
+      const fb = cpu.getFlagsByte();
+      elFlags.innerHTML =
+        '<span class="flag ' + (cpu.F.Z ? 'on' : '') + '">Z</span>' +
+        '<span class="flag ' + (cpu.F.C ? 'on' : '') + '">C</span>' +
+        '<span class="flag ' + (cpu.F.N ? 'on' : '') + '">N</span>' +
+        '<span class="flag ' + (cpu.F.V ? 'on' : '') + '">V</span>' +
+        ' <span class="mono-dim">' + quyteToStr(fb) + ' (0x' + hex2(fb) + ')</span>';
+
+      elPC.textContent = quyteToStr(cpu.PC >> 8) + ':' + quyteToStr(cpu.PC & 255) + ' (0x' + hex4(cpu.PC) + ')';
+      elSP.textContent = quyteToStr(cpu.SP >> 8) + ':' + quyteToStr(cpu.SP & 255) + ' (0x' + hex4(cpu.SP) + ')';
+      elReduceTotal.textContent = getReduceCount().toLocaleString();
+      elReduceInstr.textContent = String(cpu.lastInstrReduces);
+      elIPS.textContent = measuredIPS.toLocaleString() + ' instr/s';
+
+      if (cpu.consoleBuf.length > 0) {
+        elConsole.textContent = 'Bytes: [' + cpu.consoleBuf.join(', ') + ']';
+      } else {
+        elConsole.textContent = '(empty)';
+      }
+    }
+
+    function renderMemView() {
+      const base = memViewBase & 0xFFF0;
+      let lines = [];
+      for (let row = 0; row < 16; row++) {
+        const addr = (base + row * 16) & 0xFFFF;
+        let hexPart = '';
+        let qPart = '';
+        for (let col = 0; col < 16; col++) {
+          const b = cpu.mem[(addr + col) & 0xFFFF];
+          hexPart += hex2(b) + ' ';
+          if (col < 4) qPart += quyteToStr(b) + ' ';
+        }
+        lines.push(hex4(addr) + ': ' + hexPart + '| ' + qPart.trim());
+      }
+      elMemDump.textContent = lines.join('\n');
+    }
+
+    function setRunning(state) {
+      running = state;
+      elRunBtn.textContent = running ? 'Pause' : 'Run';
+      if (running) {
+        ipsWindowStart = performance.now();
+        ipsInstrStart = cpu.instrCount;
+        if (!rafId) rafId = requestAnimationFrame(frameLoop);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function frameLoop() {
+      rafId = null;
+      if (!running) return;
+      cpu.advanceFrame();
+      cpu.runUntilFrameOrHalt(120000);
+      renderScreen();
+
+      const now = performance.now();
+      const dt = now - ipsWindowStart;
+      if (dt >= 400) {
+        measuredIPS = Math.round(((cpu.instrCount - ipsInstrStart) * 1000) / dt);
+        ipsWindowStart = now;
+        ipsInstrStart = cpu.instrCount;
+      }
+      renderFrontPanel();
+      if (cpu.halted) {
+        setRunning(false);
+        elStatus.textContent = 'CPU HALTED (SAT_OUT) after ' + cpu.instrCount.toLocaleString() + ' instructions.';
+        renderMemView();
+        return;
+      }
+      rafId = requestAnimationFrame(frameLoop);
+    }
+
+    function compileAndLoad(autoRun) {
+      elError.textContent = '';
+      const src = elEditor.value;
+      const lang = elLang.value;
+      try {
+        let asmSrc = src;
+        if (lang === 'safepass') {
+          asmSrc = compileSafePass(src);
+        }
+        elAsmPreview.textContent = asmSrc;
+        const res = assemble(asmSrc);
+        lastProgramBytes = res.bytes;
+        cpu.refreshEntropy();
+        cpu.loadProgram(res.bytes, res.origin);
+        renderScreen();
+        renderFrontPanel();
+        renderMemView();
+        elStatus.textContent = 'Loaded ' + res.bytes.length + ' quytes (' + lang + ').';
+        if (autoRun) setRunning(true);
+      } catch (err) {
+        setRunning(false);
+        elError.textContent = err.message;
+        elStatus.textContent = 'Build failed — see editor error.';
+      }
+    }
+
+    function replayBootROM() {
+      setRunning(false);
+      cpu.reset(false);
+      resetReduceCount();
+      const res = runBootROM(cpu);
+      renderScreen();
+      renderFrontPanel();
+      renderMemView();
+      if (res.ok) {
+        elStatus.textContent = 'BOOT ROM OK — 28 registers reduced, SHA-256 ' + res.outputSha256.slice(0, 16) + '...';
+      } else {
+        elStatus.textContent = 'BOOT ROM FAILED: ' + res.reason;
+      }
+    }
+
+    // Saved programs in localStorage (wrapped in try/catch per Xinu rules)
+    function loadSavedPrograms() {
+      try {
+        const raw = localStorage.getItem('murranary_saved_programs');
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) { return []; }
+    }
+
+    function saveCurrentProgram() {
+      const name = prompt('Program name to save:');
+      if (!name || !name.trim()) return;
+      try {
+        const list = loadSavedPrograms().filter(p => p.name !== name.trim());
+        list.push({ id: 'saved_' + Date.now(), name: name.trim(), lang: elLang.value, source: elEditor.value });
+        localStorage.setItem('murranary_saved_programs', JSON.stringify(list));
+        buildProgramList();
+        elStatus.textContent = 'Saved "' + name.trim() + '" to localStorage.';
+      } catch (_) {
+        elStatus.textContent = 'Could not access localStorage.';
+      }
+    }
+
+    function buildProgramList() {
+      elProgList.innerHTML = '';
+      const bootBtn = document.createElement('button');
+      bootBtn.className = 'prog-btn boot';
+      bootBtn.textContent = 'Boot ROM Replay (Seat B Tape)';
+      bootBtn.onclick = replayBootROM;
+      elProgList.appendChild(bootBtn);
+
+      for (const p of BUILTIN_PROGRAMS) {
+        const b = document.createElement('button');
+        b.className = 'prog-btn';
+        b.textContent = p.name;
+        b.onclick = () => {
+          setRunning(false);
+          elLang.value = p.lang;
+          elEditor.value = p.source;
+          compileAndLoad(true);
+        };
+        elProgList.appendChild(b);
+      }
+
+      const saved = loadSavedPrograms();
+      for (const p of saved) {
+        const b = document.createElement('button');
+        b.className = 'prog-btn saved';
+        b.textContent = '[Saved] ' + p.name;
+        b.onclick = () => {
+          setRunning(false);
+          elLang.value = p.lang;
+          elEditor.value = p.source;
+          compileAndLoad(false);
+        };
+        elProgList.appendChild(b);
+      }
+    }
+
+    // Button bindings
+    elRunBtn.onclick = () => {
+      if (cpu.halted && lastProgramBytes) {
+        cpu.refreshEntropy();
+        cpu.loadProgram(lastProgramBytes);
+      }
+      setRunning(!running);
+    };
+    document.getElementById('btn-step').onclick = () => {
+      setRunning(false);
+      if (cpu.waitingFrame) cpu.advanceFrame();
+      if (!cpu.halted) cpu.step();
+      renderScreen();
+      renderFrontPanel();
+      renderMemView();
+    };
+    document.getElementById('btn-reset').onclick = () => {
+      setRunning(false);
+      cpu.refreshEntropy();
+      if (lastProgramBytes) cpu.loadProgram(lastProgramBytes);
+      else cpu.reset(false);
+      renderScreen();
+      renderFrontPanel();
+      renderMemView();
+      elStatus.textContent = 'CPU reset.';
+    };
+    document.getElementById('btn-build').onclick = () => compileAndLoad(true);
+    document.getElementById('btn-save').onclick = saveCurrentProgram;
+
+    document.getElementById('btn-mem-go').onclick = () => {
+      const v = parseInt(elMemAddr.value.replace(/^0x/i, ''), 16);
+      if (!isNaN(v)) { memViewBase = v & 0xFFFF; renderMemView(); }
+    };
+    document.getElementById('btn-mem-prev').onclick = () => { memViewBase = (memViewBase - 256) & 0xFFFF; elMemAddr.value = '0x' + hex4(memViewBase); renderMemView(); };
+    document.getElementById('btn-mem-next').onclick = () => { memViewBase = (memViewBase + 256) & 0xFFFF; elMemAddr.value = '0x' + hex4(memViewBase); renderMemView(); };
+    document.querySelectorAll('.mem-quick').forEach(btn => {
+      btn.onclick = () => {
+        memViewBase = parseInt(btn.dataset.addr, 16) & 0xFFFF;
+        elMemAddr.value = '0x' + hex4(memViewBase);
+        renderMemView();
+      };
+    });
+
+    // Keyboard routing (when not typing in editor/input)
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
+      if (KEY_BITS_LO[e.code] || KEY_BITS_HI[e.code]) {
+        e.preventDefault();
+        cpu.setKeyDown(e.code);
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (KEY_BITS_LO[e.code] || KEY_BITS_HI[e.code]) {
+        cpu.setKeyUp(e.code);
+      }
+    });
+
+    // Initial boot: load SafeFall into editor, run Boot ROM on power-on
+    buildProgramList();
+    elLang.value = 'safepass';
+    elEditor.value = GAME_SAFEFALL_SRC;
+    replayBootROM();
+  })();
+}
+
+</script>
+</body>
+</html>
