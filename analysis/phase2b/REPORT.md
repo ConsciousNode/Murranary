@@ -1,0 +1,41 @@
+# Phase 2b Seat Arithmetic Pipeline — Build & Verification Report (`REPORT.md`)
+
+Every statement below is labelled **Measured:** (directly observed from code inspection or executed tests on synthetic data) or **Hypothesis:** (expected behavior on unseen real data). No real data was used or inspected.
+
+## What Was Built
+
+- **Measured:** `pipeline.js` is a zero-dependency Node.js CLI implementing `--mode explore`, `--mode confirm`, and `--mode tapes`, using only Node built-ins (`fs`, `path`, `crypto`).
+- **Measured:** `pipeline.js` fixes all binding constants (`SEED = 20261129`, `PERMUTATIONS = 10000`, `BOOTSTRAP_RESAMPLES = 2000`, `ALPHA = 0.05`, digit values `R=0, N=1, S=2, L=3`, missing mark `·`), reads all seat and regular names strictly from `seats.json`, and contains zero hardcoded Joker, guest, or seat-specific branches.
+- **Measured:** `pipeline.js` writes one JSON report and one programmatically generated Markdown report per mode (`explore-report.{json,md}`, `confirm-report.{json,md}`, `tapes-report.{json,md}`), per-seat balanced tapes (`balanced-tape-<seat>.jsonl`) in `tapes` mode, and appends one provenance record per run to `results.jsonl`.
+- **Measured:** `recompute.js` is an independent zero-dependency implementation of T1 and T2 (observed statistics, permutation p-values, and T2 95% bootstrap CI) with no `require` of `pipeline.js` and only the two allowed lifts (`createRng` and `applyDerivedSafe`) lifted separately from `radix.js`.
+- **Measured:** `synth.js` is a zero-dependency seeded synthetic data generator using invented Joker names (`Alvarez`, `Benson`, `Castillo`, `Donovan`, plus synthetic guest names) with configurable per-seat digit probabilities, guest rate, ineligible episodes, punishment rules (`argmax`, `random`, fixed seat, `none`), carry effect, and between-half drift.
+- **Measured:** `LIFTS.md` catalogues every `// LIFT:` provenance comment across `pipeline.js`, `recompute.js`, and `synth.js`.
+
+## What the Tests Exercise (`test.js`, Synthetic Data Only)
+
+All 13 test suites in `test.js` executed and passed under Node.js v18.20.4:
+
+1. **Measured:** **Test 1 (Lift oracle)** verified 652 generated rows (including 70 derived-safe rows and `BritishInvasion`) against `radix.js` `step1IngestCollection` matched by `radix.js` row key; 100% of outcomes and derived flags matched identically.
+2. **Measured:** **Test 2 (T1 power and size)** detected a planted focal seat at `p = 0.00010` (`< 0.01`) and produced `1/20` false positives below `0.05` across 20 identical-seat generator seeds (passing the `≤ 4/20` criterion).
+3. **Measured:** **Test 3 (T2)** confirmed `argmax` punishment yields hit share `1`, `random` punishment yields share `0.3750` inside its null 95% range `[0.3000, 0.5750]`, and a hand-built 3-episode case (+ 1 invalid-punished excluded episode) yields exact share `2/3`, lists the excluded episode, and computes flagged (`0.5`) and unflagged (`1`) descriptive shares accurately.
+4. **Measured:** **Test 4 (T3)** detected a planted carry effect at `p = 0.00010` (`< 0.01`), produced `3/20` false positives below `0.05` across 20 no-carry seeds (`≤ 4/20`), and returned `status = "undefined"` (`observed = null`, `p_value = null`) when a group is empty.
+5. **Measured:** **Test 5 (T4)** detected a planted between-half drift at `p = 0.00010` (`< 0.01`) and produced `1/20` false positives below `0.05` across 20 no-drift seeds (`≤ 4/20`).
+6. **Measured:** **Test 6 (TVD and Holm)** verified `TVD = 0.2` on hand-computed distributions and verified Holm step-down multiplication and monotonicity enforcement on two hand-computed 4-test vectors.
+7. **Measured:** **Test 7 (Tapes)** verified `base4ToHex("0123") === "1b"`, `base4ToHex("123") === "1b"`, the SHA-256 digest of `"0123"`, and that each seat's balanced tape final row equals `counts - n * b` within `1e-12`.
+8. **Measured:** **Test 8 (Half blindness)** confirmed `explore-report.json` and `explore-report.md` are byte-identical when every confirmation episode is scrambled, confirmed `confirm` T1–T3 raw statistics, raw p-values, and T2 CI are identical when every exploration episode is scrambled, and confirmed that deliberately broken leaking variants of both modes are caught by the test.
+9. **Measured:** **Test 9 (Halves & duplicates)** confirmed refusal on wrong exploration hash, wrong confirmation hash, overlapping halves, missing episodes, and conflicting duplicate episodes, while accepting an identical duplicate episode once.
+10. **Measured:** **Test 10 (Seat eligibility)** verified all 5 hand-built cases: regular in seat G (eligible), one guest in seat G (eligible), two guests (ineligible), absent non-guest regular (ineligible), and 3 Jokers (ineligible).
+11. **Measured:** **Test 11 (Blind recompute)** confirmed exact (`===`) equality between `recompute.js` and `pipeline.js` on T1 observed, T1 p-value, T2 observed, T2 p-value, and T2 CI bounds, confirmed the mechanical independence check passes (`0` disallowed shared function names, no cross-`require`), and confirmed a copy of `pipeline.js` renamed to `recompute.js` fails the independence check (`37` disallowed shared function names).
+12. **Measured:** **Test 12 (Determinism)** confirmed 2 independent CLI runs of `explore`, `confirm`, and `tapes` produce byte-identical outputs across all 11 generated files (`explore-report.{json,md}`, `confirm-report.{json,md}`, `tapes-report.{json,md}`, 4 `balanced-tape-*.jsonl` files, and 3-line `results.jsonl`).
+13. **Measured:** **Test 13 (Codebook)** parsed `CODEBOOK.md` from disk, confirmed all 10 outcome names match the pipeline's digit table plus stopping outcomes (`failed`, `other`), and confirmed both `failed` and `other` throw errors naming the offending row.
+
+## Items Not Fixed by the Binding Prompt (Documented Instead of Silently Chosen)
+
+- **Measured:** **Kept-key list ordering for `kept_keys_sha256`:** The prompt requires reporting the SHA-256 of the kept key list but does not specify whether kept keys are ordered as in `halves.json` or in air order. The pipeline sorts kept episodes in air order before computing `sha256(keptKeys.join("\n"))`.
+- **Measured:** **Holm adjustment when T3 (or any test) is `undefined`:** The prompt does not specify whether `m` remains 4 or drops to the count of defined tests when T3 is undefined. The pipeline adjusts over the `m` defined tests and sets `adjusted_p = null` and `significant = null` for any undefined test, using strict `< 0.05` for significance.
+- **Measured:** **T2 bootstrap 95% percentile interpolation:** The prompt specifies "95% percentile" without naming a quantile estimator. Both `pipeline.js` (via lifted `quantile`) and `recompute.js` (via independent `blindLinearPercentile`) use linear interpolation at index `p * (n - 1)` for `p = 0.025, 0.975`.
+- **Measured:** **T3 permutation draws with an empty group:** If a redrawn punished set in a permutation yields 0 non-missing rows in either group, the pipeline counts it in `undefined_null_draws` and does not count it toward `null_ge_count`.
+- **Measured:** **Shuffle control episode scope and participant ordering:** The prompt specifies shuffling digits within each challenge across its Jokers with one fresh stream (seed `20261129`) to re-run T1 and T3. To preserve half-blindness, the shuffle control iterates over confirmation episodes in air order and sorts each challenge's participants by UTF-16 code point before Fisher–Yates shuffling their coded digits (including missing marks).
+- **Measured:** **Floating-point equality in `null statistic ≥ observed`:** The prompt does not specify a floating-point tolerance; both `pipeline.js` and `recompute.js` evaluate IEEE-754 `>=` directly.
+- **Measured:** **Balanced tape JSONL schema:** The prompt specifies writing the balanced tape as JSONL for `k = 1…n` with `c_k[d] = count - k * b[d]`. Each seat is written to `balanced-tape-<seat>.jsonl` with lines `{"k": k, "digit": d, "value": v, "c": {"R": ..., "N": ..., "S": ..., "L": ...}}`.
+- **Hypothesis:** When run on the real collection by the studio, all CLI validation guards, half-blindness boundaries, and blind-recompute checks will enforce the same preregistered invariants verified above on synthetic data.
