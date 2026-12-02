@@ -1,0 +1,750 @@
+{
+  "schemaVersion": "phase2b-explore-v1",
+  "mode": "explore",
+  "kept_episodes": 144,
+  "dropped_episodes": 143,
+  "kept_keys_sha256": "584692f73b742eb22845a116a281c5e7420f9349d931dc1f37bbe501fe379942",
+  "seats_config": {
+    "seats": [
+      "G",
+      "B",
+      "C",
+      "D"
+    ],
+    "regulars": {
+      "G": "Gatto",
+      "B": "Murray",
+      "C": "Quinn",
+      "D": "Vulcano"
+    },
+    "guest_seat": "G",
+    "focal": "B"
+  },
+  "seat_eligibility": {
+    "eligible_count": 113,
+    "ineligible_count": 31,
+    "ineligible_episodes": [
+      {
+        "episodeKey": "S9E20",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S9E21",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S9E22",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S9E25",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S10E1",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S10E3",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S10E4",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S10E8",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S10E12",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S10E13",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S10E14",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S10E15",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S10E17",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S11E2",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S11E4",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S11E8",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S11E13",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S11E16",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S11E18",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S12E1",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S12E2",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S12E5",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S12E6",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S12E8",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S12E10",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S12E12",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S12E16",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S12E18",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S13E2",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S13E4",
+        "reason": "joker_count_not_4 (count=3)"
+      },
+      {
+        "episodeKey": "S13E6",
+        "reason": "joker_count_not_4 (count=3)"
+      }
+    ]
+  },
+  "seat_counts": {
+    "G": {
+      "R": 13,
+      "N": 73,
+      "S": 31,
+      "L": 79,
+      "missing": 97
+    },
+    "B": {
+      "R": 23,
+      "N": 68,
+      "S": 24,
+      "L": 105,
+      "missing": 73
+    },
+    "C": {
+      "R": 14,
+      "N": 73,
+      "S": 27,
+      "L": 77,
+      "missing": 102
+    },
+    "D": {
+      "R": 16,
+      "N": 62,
+      "S": 22,
+      "L": 106,
+      "missing": 87
+    }
+  },
+  "seat_distributions": {
+    "G": {
+      "R": 0.0663265306122449,
+      "N": 0.37244897959183676,
+      "S": 0.15816326530612246,
+      "L": 0.4030612244897959
+    },
+    "B": {
+      "R": 0.10454545454545454,
+      "N": 0.3090909090909091,
+      "S": 0.10909090909090909,
+      "L": 0.4772727272727273
+    },
+    "C": {
+      "R": 0.07329842931937172,
+      "N": 0.38219895287958117,
+      "S": 0.14136125654450263,
+      "L": 0.4031413612565445
+    },
+    "D": {
+      "R": 0.07766990291262135,
+      "N": 0.30097087378640774,
+      "S": 0.10679611650485436,
+      "L": 0.5145631067961165
+    }
+  },
+  "balance_point": {
+    "R": 0.10454545454545454,
+    "N": 0.3090909090909091,
+    "S": 0.10909090909090909,
+    "L": 0.4772727272727273
+  },
+  "other_seats_vs_balance": {
+    "G": {
+      "tvd": 0.11243042671614104,
+      "deviation": {
+        "R": -0.038218923933209636,
+        "N": 0.06335807050092768,
+        "S": 0.04907235621521337,
+        "L": -0.07421150278293137
+      }
+    },
+    "C": {
+      "tvd": 0.10537839124226563,
+      "deviation": {
+        "R": -0.031247025226082817,
+        "N": 0.07310804378867208,
+        "S": 0.03227034745359354,
+        "L": -0.07413136601618281
+      }
+    },
+    "D": {
+      "tvd": 0.037290379523389226,
+      "deviation": {
+        "R": -0.026875551632833186,
+        "N": -0.008120035304501338,
+        "S": -0.0022947925860547225,
+        "L": 0.037290379523389205
+      }
+    }
+  },
+  "per_season_tvd": {
+    "1": {
+      "G": {
+        "counts": {
+          "R": 0,
+          "N": 5,
+          "S": 1,
+          "L": 12,
+          "missing": 15
+        },
+        "tvd_from_b": 0.18939393939393936
+      },
+      "B": {
+        "counts": {
+          "R": 2,
+          "N": 8,
+          "S": 4,
+          "L": 11,
+          "missing": 8
+        },
+        "tvd_from_b": 0.061818181818181835
+      },
+      "C": {
+        "counts": {
+          "R": 1,
+          "N": 4,
+          "S": 5,
+          "L": 10,
+          "missing": 13
+        },
+        "tvd_from_b": 0.16363636363636364
+      },
+      "D": {
+        "counts": {
+          "R": 1,
+          "N": 7,
+          "S": 2,
+          "L": 9,
+          "missing": 14
+        },
+        "tvd_from_b": 0.05933014354066987
+      }
+    },
+    "2": {
+      "G": {
+        "counts": {
+          "R": 0,
+          "N": 7,
+          "S": 11,
+          "L": 11,
+          "missing": 16
+        },
+        "tvd_from_b": 0.2702194357366771
+      },
+      "B": {
+        "counts": {
+          "R": 2,
+          "N": 7,
+          "S": 9,
+          "L": 16,
+          "missing": 11
+        },
+        "tvd_from_b": 0.1556149732620321
+      },
+      "C": {
+        "counts": {
+          "R": 4,
+          "N": 10,
+          "S": 6,
+          "L": 9,
+          "missing": 16
+        },
+        "tvd_from_b": 0.1669278996865204
+      },
+      "D": {
+        "counts": {
+          "R": 0,
+          "N": 5,
+          "S": 8,
+          "L": 17,
+          "missing": 15
+        },
+        "tvd_from_b": 0.24696969696969695
+      }
+    },
+    "3": {
+      "G": {
+        "counts": {
+          "R": 3,
+          "N": 11,
+          "S": 5,
+          "L": 7,
+          "missing": 9
+        },
+        "tvd_from_b": 0.20804195804195807
+      },
+      "B": {
+        "counts": {
+          "R": 5,
+          "N": 8,
+          "S": 3,
+          "L": 14,
+          "missing": 5
+        },
+        "tvd_from_b": 0.06212121212121212
+      },
+      "C": {
+        "counts": {
+          "R": 1,
+          "N": 9,
+          "S": 6,
+          "L": 6,
+          "missing": 13
+        },
+        "tvd_from_b": 0.26363636363636367
+      },
+      "D": {
+        "counts": {
+          "R": 2,
+          "N": 6,
+          "S": 4,
+          "L": 14,
+          "missing": 9
+        },
+        "tvd_from_b": 0.10594405594405591
+      }
+    },
+    "4": {
+      "G": {
+        "counts": {
+          "R": 4,
+          "N": 7,
+          "S": 0,
+          "L": 7,
+          "missing": 10
+        },
+        "tvd_from_b": 0.19747474747474747
+      },
+      "B": {
+        "counts": {
+          "R": 3,
+          "N": 8,
+          "S": 2,
+          "L": 6,
+          "missing": 9
+        },
+        "tvd_from_b": 0.165311004784689
+      },
+      "C": {
+        "counts": {
+          "R": 1,
+          "N": 6,
+          "S": 2,
+          "L": 9,
+          "missing": 10
+        },
+        "tvd_from_b": 0.04898989898989897
+      },
+      "D": {
+        "counts": {
+          "R": 3,
+          "N": 5,
+          "S": 0,
+          "L": 10,
+          "missing": 10
+        },
+        "tvd_from_b": 0.1404040404040404
+      }
+    },
+    "5": {
+      "G": {
+        "counts": {
+          "R": 1,
+          "N": 10,
+          "S": 2,
+          "L": 8,
+          "missing": 10
+        },
+        "tvd_from_b": 0.1670995670995671
+      },
+      "B": {
+        "counts": {
+          "R": 4,
+          "N": 8,
+          "S": 1,
+          "L": 8,
+          "missing": 10
+        },
+        "tvd_from_b": 0.1577922077922078
+      },
+      "C": {
+        "counts": {
+          "R": 1,
+          "N": 8,
+          "S": 4,
+          "L": 7,
+          "missing": 11
+        },
+        "tvd_from_b": 0.18181818181818185
+      },
+      "D": {
+        "counts": {
+          "R": 2,
+          "N": 10,
+          "S": 1,
+          "L": 9,
+          "missing": 9
+        },
+        "tvd_from_b": 0.14545454545454545
+      }
+    },
+    "6": {
+      "G": {
+        "counts": {
+          "R": 1,
+          "N": 9,
+          "S": 3,
+          "L": 9,
+          "missing": 11
+        },
+        "tvd_from_b": 0.1272727272727273
+      },
+      "B": {
+        "counts": {
+          "R": 2,
+          "N": 9,
+          "S": 0,
+          "L": 15,
+          "missing": 7
+        },
+        "tvd_from_b": 0.13671328671328667
+      },
+      "C": {
+        "counts": {
+          "R": 1,
+          "N": 11,
+          "S": 1,
+          "L": 8,
+          "missing": 12
+        },
+        "tvd_from_b": 0.21471861471861475
+      },
+      "D": {
+        "counts": {
+          "R": 1,
+          "N": 6,
+          "S": 2,
+          "L": 18,
+          "missing": 6
+        },
+        "tvd_from_b": 0.18939393939393936
+      }
+    },
+    "7": {
+      "G": {
+        "counts": {
+          "R": 1,
+          "N": 9,
+          "S": 2,
+          "L": 7,
+          "missing": 10
+        },
+        "tvd_from_b": 0.1645933014354067
+      },
+      "B": {
+        "counts": {
+          "R": 3,
+          "N": 8,
+          "S": 1,
+          "L": 10,
+          "missing": 7
+        },
+        "tvd_from_b": 0.08636363636363639
+      },
+      "C": {
+        "counts": {
+          "R": 3,
+          "N": 6,
+          "S": 2,
+          "L": 8,
+          "missing": 10
+        },
+        "tvd_from_b": 0.06004784688995217
+      },
+      "D": {
+        "counts": {
+          "R": 2,
+          "N": 8,
+          "S": 1,
+          "L": 11,
+          "missing": 7
+        },
+        "tvd_from_b": 0.07727272727272727
+      }
+    },
+    "8": {
+      "G": {
+        "counts": {
+          "R": 3,
+          "N": 8,
+          "S": 1,
+          "L": 8,
+          "missing": 9
+        },
+        "tvd_from_b": 0.13636363636363638
+      },
+      "B": {
+        "counts": {
+          "R": 2,
+          "N": 4,
+          "S": 1,
+          "L": 12,
+          "missing": 10
+        },
+        "tvd_from_b": 0.15502392344497606
+      },
+      "C": {
+        "counts": {
+          "R": 2,
+          "N": 7,
+          "S": 0,
+          "L": 9,
+          "missing": 11
+        },
+        "tvd_from_b": 0.10909090909090909
+      },
+      "D": {
+        "counts": {
+          "R": 3,
+          "N": 5,
+          "S": 2,
+          "L": 8,
+          "missing": 11
+        },
+        "tvd_from_b": 0.06414141414141415
+      }
+    },
+    "9": {
+      "G": {
+        "counts": {
+          "R": 0,
+          "N": 4,
+          "S": 2,
+          "L": 6,
+          "missing": 6
+        },
+        "tvd_from_b": 0.10454545454545452
+      },
+      "B": {
+        "counts": {
+          "R": 0,
+          "N": 5,
+          "S": 3,
+          "L": 6,
+          "missing": 4
+        },
+        "tvd_from_b": 0.15324675324675327
+      },
+      "C": {
+        "counts": {
+          "R": 0,
+          "N": 6,
+          "S": 1,
+          "L": 7,
+          "missing": 4
+        },
+        "tvd_from_b": 0.1422077922077922
+      },
+      "D": {
+        "counts": {
+          "R": 2,
+          "N": 5,
+          "S": 2,
+          "L": 5,
+          "missing": 4
+        },
+        "tvd_from_b": 0.12012987012987014
+      }
+    },
+    "11": {
+      "G": {
+        "counts": {
+          "R": 0,
+          "N": 1,
+          "S": 3,
+          "L": 1,
+          "missing": 1
+        },
+        "tvd_from_b": 0.49090909090909096
+      },
+      "B": {
+        "counts": {
+          "R": 0,
+          "N": 1,
+          "S": 0,
+          "L": 3,
+          "missing": 2
+        },
+        "tvd_from_b": 0.2727272727272727
+      },
+      "C": {
+        "counts": {
+          "R": 0,
+          "N": 2,
+          "S": 0,
+          "L": 2,
+          "missing": 2
+        },
+        "tvd_from_b": 0.21363636363636362
+      },
+      "D": {
+        "counts": {
+          "R": 0,
+          "N": 1,
+          "S": 0,
+          "L": 4,
+          "missing": 1
+        },
+        "tvd_from_b": 0.32272727272727275
+      }
+    },
+    "13": {
+      "G": {
+        "counts": {
+          "R": 0,
+          "N": 1,
+          "S": 1,
+          "L": 0,
+          "missing": 0
+        },
+        "tvd_from_b": 0.5818181818181818
+      },
+      "B": {
+        "counts": {
+          "R": 0,
+          "N": 1,
+          "S": 0,
+          "L": 1,
+          "missing": 0
+        },
+        "tvd_from_b": 0.21363636363636362
+      },
+      "C": {
+        "counts": {
+          "R": 0,
+          "N": 2,
+          "S": 0,
+          "L": 0,
+          "missing": 0
+        },
+        "tvd_from_b": 0.6909090909090909
+      },
+      "D": {
+        "counts": {
+          "R": 0,
+          "N": 2,
+          "S": 0,
+          "L": 0,
+          "missing": 0
+        },
+        "tvd_from_b": 0.6909090909090909
+      }
+    },
+    "BritishInvasion": {
+      "G": {
+        "counts": {
+          "R": 0,
+          "N": 1,
+          "S": 0,
+          "L": 3,
+          "missing": 0
+        },
+        "tvd_from_b": 0.2727272727272727
+      },
+      "B": {
+        "counts": {
+          "R": 0,
+          "N": 1,
+          "S": 0,
+          "L": 3,
+          "missing": 0
+        },
+        "tvd_from_b": 0.2727272727272727
+      },
+      "C": {
+        "counts": {
+          "R": 0,
+          "N": 2,
+          "S": 0,
+          "L": 2,
+          "missing": 0
+        },
+        "tvd_from_b": 0.21363636363636362
+      },
+      "D": {
+        "counts": {
+          "R": 0,
+          "N": 2,
+          "S": 0,
+          "L": 1,
+          "missing": 1
+        },
+        "tvd_from_b": 0.35757575757575755
+      }
+    }
+  }
+}
