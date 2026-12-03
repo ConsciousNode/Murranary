@@ -20,6 +20,10 @@ It's a reply to the questions *what is logic? what is mathematics? what is compu
 
 "Balanced" here means *measured against Murr's baseline* (addendum 1). It doesn't mean the number-system sense, which radix 4 can't satisfy.
 
+> *"Base 4 is just try-hard binary, and we committed to it."* — Kham
+>
+> It's literally true: every quait is exactly two bits wearing a trench coat. Murr's chaos was binary all along.
+
 ## Where things are
 
 - `index.html`: the Murranary fantasy computer (Phase 4, accepted). Boot ROM, desktop, assembler, SafePass, SafeFall.
