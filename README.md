@@ -6,7 +6,14 @@ Finally, Balanced Murranary in a browser tab!
 
 A computer derived, step by step, from James S. Murray's challenge results on *Impractical Jokers*. It started as a pun ("balanced ternary" → "Balanced James S. Murranary"). Kham's rule was that the pun needed real rigor to be more than a pun. So every step was preregistered before the data it governs, and every build was audited before it was trusted.
 
-It's a reply to the questions *what is logic? what is mathematics? what is computation?* The reply: **logic is logic**, and here's a demonstration. It's surrealist abstractism computational folk art. Its sibling is the [JM Convergence Engine](https://github.com/ConsciousNode/JM-Convergence-Engine).
+It's a reply to the questions *what is logic? what is mathematics? what is computation?* The reply: **logic is logic**, and here's a demonstration.
+
+> **Logic is logic.** What exists is consistent with itself.
+> **Mathematics is logic made arbitrary** (arbitrated, not random). We choose the rules and commit to them.
+> **Computation is mathematics automated into complexity.** Run the rules enough times and you get a falling-block game out of Murr.
+>
+> — Kham. "Logic" here means the coherence of what exists, not any particular formal logic: those are arbitrated systems, so they count as mathematics.
+ It's surrealist abstractism computational folk art. Its sibling is the [JM Convergence Engine](https://github.com/ConsciousNode/JM-Convergence-Engine).
 
 ## What the data said
 
