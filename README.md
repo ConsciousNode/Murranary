@@ -44,3 +44,7 @@ It's a reply to the questions *what is logic? what is mathematics? what is compu
 Concept and method: Kham (ConsciousNode SoftWorks). Framing: Ren Interim. Preregistrations, specs and audits: Kehai Interim. Builds: Gemini Neon. James S. Murray: unwitting computational substrate. Brian Quinn, Sal Vulcano, Joe Gatto and the guest Jokers: unwitting control group. The fans who keep the episode records: the reason there's any data at all.
 
 Facts only: no clips, frames, quotes or transcripts from the show are published here.
+
+---
+
+> ⚠️ **NOTICE TO THE ADEPTUS MINISTORUM:** This is a non-evil quaternary punishment machine. It contains no penitents, no chainblades and no stimms. Its only sacred function is producing punishment masks and a falling-block game. Requisition denied. The Omnissiah would like everyone to just have a nice time.
