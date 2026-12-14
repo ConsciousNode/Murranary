@@ -28,6 +28,8 @@ If the show's outcomes really come in three kinds, and Murr's +1s and −1s come
 
 *Update before any data (2026-11-29): Kham has since said "It's not balanced ternary, or ternary at all! It's Murranary!" The ternary hypothesis above is the pun as it was born. Murranary is whatever number system the data supports.*
 
+*Note added 2026-12-13, after the build (the text above is unchanged, per this file's rule): Kham clarifies that "Balanced Murranary" was pure pun and was never intended as balanced ternary. The ternary hypothesis above is the draft's reading of the pun, not Kham's intent. Recorded by Vael Interim at Kham's request.*
+
 ## The Method Doesn't Assume the Hypothesis
 
 Three digits is the pun's guess, not the method's starting point. Kham's four rules, fixed before any data comes in:
