@@ -37,6 +37,7 @@ It's a reply to the questions *what is logic? what is mathematics? what is compu
 - `CONCEPT.md`: the idea, as written before any data.
 - `CODEBOOK.md`, `PREREGISTRATION*.md`: every rule, committed before the step it governs.
 - `data/`: the collected outcomes and their checks.
+- `analysis/phase2b/post-hoc/`: a post-hoc, non-preregistered check of how small a gap T1 could detect (about 0.10 TVD). It changes no verdict. See `T1-POWER.md`.
 - `analysis/phase2a` … `analysis/phase4`: each build as delivered, its audit, and the real runs (`RESULTS.md` in 2b and 3).
 
 ## Credit

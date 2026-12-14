@@ -1,0 +1,24 @@
+NULL TVD (identical seats): mean 0.0521 median 0.0485 95th 0.0972  | observed real = 0.0325
+P(null TVD >= 0.0325) = 0.778 (real run p = 0.704)
+false-positive rate at delta=0: 0.015
+direction N->L
+  planted TVD 0.04 -> power 0.17
+  planted TVD 0.06 -> power 0.30
+  planted TVD 0.08 -> power 0.56
+  planted TVD 0.10 -> power 0.72
+  planted TVD 0.12 -> power 0.89
+  planted TVD 0.15 -> power 0.95
+direction N->R
+  planted TVD 0.04 -> power 0.17
+  planted TVD 0.06 -> power 0.37
+  planted TVD 0.08 -> power 0.61
+  planted TVD 0.10 -> power 0.82
+  planted TVD 0.12 -> power 0.93
+  planted TVD 0.15 -> power 1.00
+direction L->S
+  planted TVD 0.04 -> power 0.12
+  planted TVD 0.06 -> power 0.33
+  planted TVD 0.08 -> power 0.54
+  planted TVD 0.10 -> power 0.78
+  planted TVD 0.12 -> power 0.94
+  planted TVD 0.15 -> power 0.99
